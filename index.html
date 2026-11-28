@@ -10263,7 +10263,7 @@ try{ eval('const __t=()=>1;'); }catch(e){
     cnt.textContent=online?((d.onlineCount||0)+' / '+(d.max||0)):'—';
     ver.textContent=d.version||'—';
     tps.textContent=(online&&d.tps!==null&&d.tps!==undefined)?d.tps:'—';
-    upd.textContent=ago(d.receivedAt);
+    upd.textContent=(online&&d.reason==='ping')?'插件上报延迟，状态由服务器直连探测':ago(d.receivedAt);
     var mem=document.getElementById('javaMem'), msp=document.getElementById('javaMspt'), ent=document.getElementById('javaEnt');
     var pf=d.perf||null;
     if(mem) mem.textContent=(pf&&pf.mem)?(pf.mem+' / '+(pf.memmax||'?')+' MB'):'—';
