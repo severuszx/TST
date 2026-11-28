@@ -3149,7 +3149,7 @@ html[data-theme="dark"] .ver-both{color:#a1a1aa;border-color:#a1a1aa;background:
 
 <button class="nav-link" data-nav="rule">玩家公约</button>
 
-<button class="nav-link" data-nav="wiki" type="button">服务器 Wiki</button>
+<button class="nav-link" data-nav="wiki" data-href="/wiki" type="button">服务器 Wiki</button>
 
 <div class="nav-more" id="navMore">
 
@@ -3205,7 +3205,7 @@ html[data-theme="dark"] .ver-both{color:#a1a1aa;border-color:#a1a1aa;background:
 <button class="nav-link" data-nav="rank" type="button">潮汐排行榜</button>
 <button class="nav-link" data-nav="treehole" type="button">匿名树洞</button>
 <button class="nav-link" data-nav="appeal" type="button">封禁申诉</button>
-<button class="nav-link" data-nav="report" type="button">月度报告</button><button class="nav-link" data-nav="wiki" type="button">服务器 Wiki</button>
+<button class="nav-link" data-nav="report" type="button">月度报告</button><button class="nav-link" data-nav="wiki" data-href="/wiki" type="button">服务器 Wiki</button>
 <div class="mm-group">玩法</div>
 <button class="nav-link" data-nav="hogwarts" type="button">霍格沃茨</button>
 <button class="nav-link" data-nav="planning" type="button">服务器策划</button>
@@ -3244,7 +3244,7 @@ html[data-theme="dark"] .ver-both{color:#a1a1aa;border-color:#a1a1aa;background:
         if(!id||seen[id]) return;
         seen[id]=1;
         var b=document.createElement('button'); b.type='button'; b.textContent=(item.textContent||'').trim();
-        b.addEventListener('click',function(){ drawer.classList.remove('open'); var target=document.querySelector('[data-nav="'+id+'"]'); if(target) target.click(); });
+        b.addEventListener('click',function(){ drawer.classList.remove('open'); var href=item.getAttribute('data-href'); if(href){ location.href=href; return; } var target=document.querySelector('[data-nav="'+id+'"]'); if(target) target.click(); });
         list.appendChild(b);
       }
       nav.querySelectorAll('[data-nav]').forEach(function(item){ addNav(item); });
@@ -6960,13 +6960,15 @@ function switchPage(pid){
     var b=e.target.closest('[data-nav]');
     if(!b || b.classList.contains('nav-disabled')) return;
     var id=b.getAttribute('data-nav');
+    var href=b.getAttribute('data-href');
+    if(href){ location.href=href; return; }
     if(!id) return;
     e.stopPropagation();
     if(typeof switchPage==='function') switchPage(id);
     mm.classList.remove('open');
   }, true);
 })();
-navBtns.forEach(b=>{ b.onclick=()=>switchPage(b.dataset.nav); });
+navBtns.forEach(b=>{ b.onclick=()=>{ if(b.dataset.href){ location.href=b.dataset.href; return; } switchPage(b.dataset.nav); }; });
 
 (function(){
   var acc=document.getElementById('pfAccount'), bind=document.getElementById('pfBind');
