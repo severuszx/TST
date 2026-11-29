@@ -23,17 +23,31 @@ async function sha256hex(s) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
+async function verifyToken(tk) {
+  const parts = String(tk || '').split('.');
+  if (parts.length !== 2) return null;
+  try {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('tst-auth-slowtide-2026'), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('HMAC', key, b64d(parts[1]), b64d(parts[0]));
+    if (!ok) return null;
+    const p = JSON.parse(new TextDecoder().decode(b64d(parts[0])));
+    if (p.exp && p.exp < Math.floor(Date.now() / 1000)) return null;
+    return p;
+  } catch (e) { return null; }
+}
 async function upstreamAdmin(tk, env) {
   const kv = env.SITE_CACHE || null;
   let key = '';
   try { key = 'adm:' + (await sha256hex(tk)); if (kv && await kv.get(key)) return true; } catch (e) {}
   try {
-    const r = await fetch('https://theslowtidefk.pages.dev/api/me', { headers: { Authorization: 'Bearer ' + tk }, cf: { cacheTtl: 0 } });
-    if (!r.ok) return false;
-    const j = await r.json();
-    const u = j.user || j.data || j;
-    const lvl = Number(u.admin_level ?? u.adminLevel ?? u.level ?? j.admin_level ?? 0);
-    const pass = lvl >= 1 || !!(u.is_admin || u.isAdmin || j.is_admin || j.isAdmin);
+    const r = await fetch('https://theslowtidefk.pages.dev/api/admin-users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
+      body: JSON.stringify({ action: 'whoami' }),
+      cf: { cacheTtl: 0 }
+    });
+    const j = await r.json().catch(function () { return null; });
+    const pass = !!(j && j.ok && Number(j.admin_level || 0) >= 1);
     if (pass && kv && key) { try { await kv.put(key, '1', { expirationTtl: 900 }); } catch (e) {} }
     return pass;
   } catch (e) { return false; }
@@ -43,18 +57,8 @@ export async function adminOK(request, env) {
   const want = env.SITE_ADMIN_PWD || 'WYJQQNDYWHM';
   if (pw && pw === want) return true;
   const tk = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!tk) return false;
-  if (await upstreamAdmin(tk, env)) return true;
-  const parts = tk.split('.');
-  if (parts.length !== 3) return false;
-  try {
-    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('tst-auth-slowtide-2026'), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
-    const ok = await crypto.subtle.verify('HMAC', key, b64d(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
-    if (!ok) return false;
-    const p = JSON.parse(new TextDecoder().decode(b64d(parts[1])));
-    if (p.exp && p.exp < Math.floor(Date.now() / 1000)) return false;
-    return true;
-  } catch (e) { return false; }
+  if (!tk || !(await verifyToken(tk))) return false;
+  return upstreamAdmin(tk, env);
 }
 export function serverOK(request, env) {
   const k = String(request.headers.get('x-server-token') || request.headers.get('x-tst-key') || '');
