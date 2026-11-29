@@ -1,1 +1,1 @@
-{"url":"https://aka.doubaocdn.com/s/9lwSfMPrWV","versionCode":31,"versionName":"1.6.4","note":"1.6.4：修复已登录但首页仍显示未登录，根因是设置面板未打开时刷新账号直接提前返回；加载动画恢复 1.6.1 的圆环进度样式，不再用草方块镐子。","force":false}
+{"url":"https://aka.doubaocdn.com/s/Q5uhbSSBJl","versionCode":32,"versionName":"1.6.5","note":"1.6.5：修复 1.6.4 启动闪退，原因是账号刷新补丁里同一寄存器先当视图后当整数，类校验失败；登录状态刷新与圆环加载动画的改动保留。","force":false}
