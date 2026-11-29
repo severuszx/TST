@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人机验证</title>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}#ts{transform:scale(.92);transform-origin:center}</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+<div id="ts"></div>
+<script>
+function boot(){
+  if(!window.turnstile){ setTimeout(boot,250); return; }
+  try{
+    window.tstWidget=turnstile.render('#ts',{
+      sitekey:'0x4AAAAAAF87PD8Qrt_rOM15',
+      size:'compact',
+      theme:'light',
+      callback:function(t){ try{TstTurnstile.onToken(t)}catch(e){} },
+      'error-callback':function(){ try{TstTurnstile.onError('error')}catch(e){} },
+      'expired-callback':function(){ try{TstTurnstile.onError('expired')}catch(e){} }
+    });
+  }catch(e){ try{TstTurnstile.onError(e.message)}catch(x){} }
+}
+boot();
+window.resetTurnstile=function(){ try{ if(window.tstWidget) turnstile.reset(window.tstWidget); }catch(e){} };
+</script>
+</body>
+</html>
