@@ -52,12 +52,12 @@ export async function onRequest(context) {
 var btn=document.getElementById('tstPluginPanelBtn'),mask=document.getElementById('tstPluginMask');
 function tk(){try{return localStorage.getItem('tst_token')||'';}catch(e){return '';}}
 function q(id){return document.getElementById(id);}
-function lines(el){return String(el.value||'').split(/\\r?\\n/).map(function(x){return x;});}
+function lines(el){return String(el.value||'').split(/\r?\n/).map(function(x){return x;});}
 function open(){mask.classList.add('on');q('pcMsg').textContent='读取中…';
  fetch('/api/plugin/config?server=theslowtide',{headers:{'Authorization':'Bearer '+tk()},cache:'no-store'}).then(function(r){if(r.status===403)throw new Error('没有管理员权限');return r.json();}).then(function(c){
   c=c&&c.config||c||{};var t=c.tab||{},s=c.scoreboard||{},b=c.bossbar||{};
-  q('pcTabOn').checked=t.enabled!==false;q('pcTabHead').value=t.header||'';q('pcTabFoot').value=t.footer||'';q('pcTabAnn').value=(t.announcements||[]).join('\\n');
-  q('pcBoardOn').checked=s.enabled!==false;q('pcBoardTitle').value=s.title||'';q('pcBoardLines').value=(s.lines||[]).join('\\n');
+  q('pcTabOn').checked=t.enabled!==false;q('pcTabHead').value=t.header||'';q('pcTabFoot').value=t.footer||'';q('pcTabAnn').value=(t.announcements||[]).join('\n');
+  q('pcBoardOn').checked=s.enabled!==false;q('pcBoardTitle').value=s.title||'';q('pcBoardLines').value=(s.lines||[]).join('\n');
   q('pcBarOn').checked=!!b.enabled;q('pcBarTitle').value=b.title||'';q('pcBarSec').value=b.seconds||600;q('pcBarColor').value=b.color||'RED';q('pcBarStyle').value=b.style||'SOLID';
   q('pcMsg').textContent='';
  }).catch(function(e){q('pcMsg').textContent=String(e.message||e);});}
