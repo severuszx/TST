@@ -8,6 +8,22 @@ export async function onRequestGet({ request, env }) {
       if (raw) rec = JSON.parse(raw);
     }
   } catch (e) {}
+  if (!rec || !rec.perf || !rec.max) {
+    try {
+      const db = env.TST_DB;
+      if (db) {
+        const row = await db.prepare('SELECT ts,tps1,tps5,tps15,mspt,mem,memmax,online,maxp,chunks,entities,uptime FROM perf ORDER BY ts DESC LIMIT 1').first();
+        if (row && row.ts) {
+          rec = rec || {};
+          rec.receivedAt = Number(row.ts) * 1000;
+          rec.online = Number(row.online) || 0;
+          rec.max = Number(row.maxp) || 0;
+          rec.tps = Number(row.tps1) || 0;
+          rec.perf = { tps1: Number(row.tps1) || 0, tps5: Number(row.tps5) || 0, tps15: Number(row.tps15) || 0, mspt: Number(row.mspt) || 0, mem: Number(row.mem) || 0, memmax: Number(row.memmax) || 0, chunks: Number(row.chunks) || 0, entities: Number(row.entities) || 0, uptime: Number(row.uptime) || 0 };
+        }
+      }
+    } catch (e) {}
+  }
   if (!rec) return new Response(JSON.stringify({ ok: true, online: false, reason: 'no_data' }), { headers });
   const age = Date.now() - Number(rec.receivedAt || 0);
   const online = !rec.shutdown && age < 420000;
