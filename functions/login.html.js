@@ -31,7 +31,7 @@ renderTs();
 </script>`;
   if (!html.includes('challenges.cloudflare.com/turnstile')) html = html.replace('</head>', head + '</head>');
   if (!html.includes('id="tsBox"')) html = html.replace('<div class="view show" id="viewLogin">', box + '<div class="view show" id="viewLogin">');
-  if (!html.includes('rawFetch')) html = html.replace('</body>', boot + '</body>');
+  html = html.replace('</body>', boot + '\n</body>');
   const h = new Headers(res.headers);
   h.set('content-type', 'text/html; charset=utf-8');
   h.set('cache-control', 'no-store');
