@@ -1,1 +1,1 @@
-{"url":"https://aka.doubaocdn.com/s/L0kmKF9Esw","versionCode":28,"versionName":"1.6.1","note":"1.6.1：登录页改回原生表单，人机验证只嵌 Cloudflare 验证控件，不再整页拉起官网；顶部导航选中态改深色，白色文字问题修复；页面切换补回左滑入场动效；Wiki、公约、赞助、协议、隐私用官网原文；皮肤补回 3D；检查更新改读官网 version.json；安装包内旧功能 HTML 已清掉。","force":false}
+{"url":"https://aka.doubaocdn.com/s/XUiOggqxV4","versionCode":28,"versionName":"1.6.1","note":"1.6.1：加载动画改回简洁圆环，不再显示草方块；皮肤页把贴图直接转成内嵌图片再喂给 3D 画布，不再出现纯白模型；登录页为原生表单，只有 Cloudflare 验证控件；顶部导航选中态深色；页面左滑入场；协议/Wiki/公约/赞助用官网原文；旧功能 HTML 已清掉。","force":false}
