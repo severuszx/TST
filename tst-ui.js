@@ -1,4 +1,3 @@
-
 (function () {
   var overlay = null, pending = null;
 
@@ -145,4 +144,32 @@
     },
     close: close
   };
+})();
+
+(function () {
+  function connectGuide() {
+    var sec = document.getElementById('wk-connect');
+    if (!sec) return;
+    sec.setAttribute('data-kw', '连接 加入 地址 登录 服务器 进入 版本 java 多人游戏 添加服务器 视频 教程');
+    sec.innerHTML = '<h2>怎么进服 <span class="ver-tag ver-both">通用</span></h2>'
+      + '<p>Java 版直接加服务器地址；网易版用 Realms 邀请链接。地址都在首页服务器状态卡里，点旁边的「复制」最稳。</p>'
+      + '<ol class="wk-steps">'
+      + '<li>装 Java 版 1.21.1 客户端，用正版账号登录。版本不对会提示「不兼容的客户端」。</li>'
+      + '<li>回到首页，在「Java 版 · the slow tide」那张卡里点「复制」，拿到地址。</li>'
+      + '<li>进游戏 →「多人游戏」→「添加服务器」→ 服务器名称随便填，地址栏粘贴刚复制的地址 →「完成」。</li>'
+      + '<li>列表里出现服务器后双击进服。第一次进服先去主城领新手礼包，再出去跑。</li>'
+      + '</ol>'
+      + '<p class="wk-note">进不去先看地址有没有粘全，冒号和端口不能少；还不行就看首页状态卡是不是「离线」。</p>'
+      + '<div class="wk-video-wrap"><video class="wk-video" controls preload="metadata" playsinline src="https://aka.doubaocdn.com/s/TxfALlitFf"></video>'
+      + '<p class="wk-video-cap">21 秒实机演示：从官网复制地址到游戏里添加服务器</p></div>';
+  }
+  function connectStyle() {
+    if (document.getElementById('wkVideoStyle')) return;
+    var s = document.createElement('style');
+    s.id = 'wkVideoStyle';
+    s.textContent = '#wk .wk-steps{margin:0 0 12px;padding-left:22px;}#wk .wk-steps li{font-size:13.5px;line-height:1.95;margin-bottom:8px;}#wk .wk-video-wrap{margin:14px 0 4px;max-width:760px;}#wk .wk-video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--border);border-radius:8px;}#wk .wk-video-cap{font-size:12px;color:var(--text-secondary);margin:6px 0 0;line-height:1.6;}';
+    document.head.appendChild(s);
+  }
+  connectStyle();
+  connectGuide();
 })();
