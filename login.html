@@ -105,6 +105,7 @@ html[data-theme="dark"] .spinner.dark{border-color:rgba(161,161,170,.3);border-t
 .modal .close:hover{background:var(--accent-soft);}
 @media (max-width:520px){.card{padding:20px 16px;}}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
 <div id="glbLoad" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;display:none;align-items:center;gap:10px;background:rgba(0,0,0,.6);border-radius:12px;padding:16px 22px;color:#fff;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);"><span style="width:26px;height:26px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:gspin .8s linear infinite;display:inline-block;"></span><span>处理中…</span></div>
@@ -129,6 +130,7 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
 <div class="sub">设置密码注册账号，登录可用密码或邮箱验证码；忘记密码可邮箱重置。</div>
 
 
+<div id="tsBox" style="display:flex;justify-content:center;margin:2px 0 10px;"></div>
 <div class="view show" id="viewLogin">
 <form id="loginForm" onsubmit="doLogin();return false;" novalidate>
   <div class="mode-row" id="loginModeRow">
@@ -329,8 +331,46 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
 <script>
 (function(){
   var AUTH='https://theslowtidefk.pages.dev/api';
+  var tsToken='', tsWidget=null;
+  function renderTs(){
+    if(!window.turnstile){ setTimeout(renderTs,250); return; }
+    if(tsWidget!==null) return;
+    try{
+      tsWidget=turnstile.render('#tsBox',{
+        sitekey:'0x4AAAAAAF87PD8Qrt_rOM15',
+        theme:(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'),
+        size:'flexible',
+        callback:function(t){ tsToken=t; var h=document.getElementById('loginHint'); if(h&&h.textContent.indexOf('人机验证')>=0){h.textContent='';} },
+        'expired-callback':function(){ tsToken=''; },
+        'error-callback':function(){ tsToken=''; }
+      });
+    }catch(e){ setTimeout(function(){ tsWidget=null; renderTs(); },500); }
+  }
+  function resetTs(){
+    tsToken='';
+    try{ if(window.turnstile && tsWidget!==null) turnstile.reset(tsWidget); }catch(e){}
+  }
+  var _fetch=window.fetch;
+  window.fetch=function(url,opt){
+    try{
+      if(opt && opt.method==='POST' && String(url).indexOf(AUTH)===0 && opt.body){
+        var b=JSON.parse(opt.body);
+        b.turnstile=tsToken||'';
+        opt=Object.assign({},opt,{body:JSON.stringify(b)});
+      }
+    }catch(e){}
+    return _fetch.call(window,url,opt).then(function(r){ resetTs(); return r; },function(e){ resetTs(); throw e; });
+  };
+  renderTs();
   var $=function(id){return document.getElementById(id);};
   var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function safeNext(){
+    try{
+      var n=new URLSearchParams(location.search).get('next')||'';
+      if(n.charAt(0)==='/' && n.charAt(1)!=='/' && n.indexOf('\\')<0 && n.indexOf(':')<0) return n;
+    }catch(e){}
+    return '/profile';
+  }
 
   try{
     var mode=localStorage.getItem('tst-theme');
@@ -460,6 +500,7 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
       clearErr($('lc'), $('lcHint'));
       url=AUTH+'/verify'; body={email:email,code:code};
     }
+    if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }
     var btn=$('loginBtn');
     btn.disabled=true; btn.innerHTML='<span class="spinner"></span>登录中…';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -471,7 +512,7 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
           if(d.email)localStorage.setItem('tst_email',d.email);
           if(d.uid)localStorage.setItem('tst_uid',d.uid);
           toast('登录成功，欢迎回来','ok');
-          setTimeout(function(){ location.href='profile.html'; },900);
+          setTimeout(function(){ location.href=safeNext(); },900);
         }else{
           showLoginFail(d);
         }
@@ -508,7 +549,7 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
           if(d.email)localStorage.setItem('tst_email',d.email);
           if(d.uid)localStorage.setItem('tst_uid',d.uid);
           toast('注册成功，欢迎加入 The Slow Tide','ok');
-          setTimeout(function(){ location.href='profile.html'; },900);
+          setTimeout(function(){ location.href=safeNext(); },900);
         }else{
           toast((d&&d.msg)||'注册失败','err');
           $('regHint').textContent=(d&&d.msg)||'注册失败';
