@@ -24,11 +24,12 @@ export async function onRequestGet({ request, env }) {
       }
     } catch (e) {}
   }
-  if (!rec) return new Response(JSON.stringify({ ok: true, online: false, reason: 'no_data' }), { headers });
+  if (!rec) return new Response(JSON.stringify({ ok: true, route: 'state-v3', online: false, reason: 'no_data' }), { headers });
   const age = Date.now() - Number(rec.receivedAt || 0);
   const online = !rec.shutdown && age < 420000;
   const out = {
     ok: true,
+    route: 'state-v3',
     online: online,
     reason: online ? 'live' : (rec.shutdown ? 'shutdown' : 'stale'),
     name: rec.name || 'The Slow Tide',
