@@ -1,1 +1,1 @@
-{"url":"https://aka.doubaocdn.com/s/4rgPNm4WpU","versionCode":29,"versionName":"1.6.2","note":"1.6.2：加载动画恢复旧版 PCL2 式镐子挖草方块，带进度和裂纹，不再用圆环；皮肤页把贴图转成内嵌图片再喂给 3D 画布，模型不再纯白；登录页为原生表单，只嵌 Cloudflare 验证控件；顶部导航深色选中态；页面左滑入场；协议/Wiki/公约/赞助用官网原文。","force":false}
+{"url":"https://aka.doubaocdn.com/s/S2PJI7ZhrC","versionCode":30,"versionName":"1.6.3","note":"1.6.3：修复种子页上报和我种子的接口域，举报改走主站接口，终端积分读取改走账号站；下载当前版与终端 latest 不再写死旧包，改为读取 version.json。","force":false}
