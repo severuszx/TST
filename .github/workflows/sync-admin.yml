@@ -1,0 +1,18 @@
+name: sync-admin
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download patched admin
+        run: curl -fsSL -o admin.html "https://aka.doubaocdn.com/s/gaQTvmPTbW"
+      - name: Commit
+        run: |
+          git config user.name "tst-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add admin.html
+          git diff --cached --quiet || git commit -m "fix: admin plugin panel inline"
+          git push
