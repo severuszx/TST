@@ -1,1 +1,1 @@
-{"url":"https://aka.doubaocdn.com/s/XUiOggqxV4","versionCode":28,"versionName":"1.6.1","note":"1.6.1：加载动画改回简洁圆环，不再显示草方块；皮肤页把贴图直接转成内嵌图片再喂给 3D 画布，不再出现纯白模型；登录页为原生表单，只有 Cloudflare 验证控件；顶部导航选中态深色；页面左滑入场；协议/Wiki/公约/赞助用官网原文；旧功能 HTML 已清掉。","force":false}
+{"url":"https://aka.doubaocdn.com/s/4rgPNm4WpU","versionCode":29,"versionName":"1.6.2","note":"1.6.2：加载动画恢复旧版 PCL2 式镐子挖草方块，带进度和裂纹，不再用圆环；皮肤页把贴图转成内嵌图片再喂给 3D 画布，模型不再纯白；登录页为原生表单，只嵌 Cloudflare 验证控件；顶部导航深色选中态；页面左滑入场；协议/Wiki/公约/赞助用官网原文。","force":false}
