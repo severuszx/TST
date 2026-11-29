@@ -1,0 +1,26 @@
+name: sync-login-html
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-login.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download patched login page
+        run: curl -fsSL 'https://aka.doubaocdn.com/s/9WPiykJYlX' -o login.html
+      - name: Verify Turnstile
+        run: grep -q '0x4AAAAAAF87PD8Qrt_rOM15' login.html
+      - name: Commit
+        run: |
+          git config user.name 'tst-bot'
+          git config user.email 'tst-bot@users.noreply.github.com'
+          git add login.html
+          git commit -m 'fix: add Turnstile widget to login page' || exit 0
+          git push
