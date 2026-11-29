@@ -19,12 +19,32 @@ function b64d(s) {
   while (t.length % 4) t += '=';
   return Uint8Array.from(atob(t), c => c.charCodeAt(0));
 }
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function upstreamAdmin(tk, env) {
+  const kv = env.SITE_CACHE || null;
+  let key = '';
+  try { key = 'adm:' + (await sha256hex(tk)); if (kv && await kv.get(key)) return true; } catch (e) {}
+  try {
+    const r = await fetch('https://theslowtidefk.pages.dev/api/me', { headers: { Authorization: 'Bearer ' + tk }, cf: { cacheTtl: 0 } });
+    if (!r.ok) return false;
+    const j = await r.json();
+    const u = j.user || j.data || j;
+    const lvl = Number(u.admin_level ?? u.adminLevel ?? u.level ?? j.admin_level ?? 0);
+    const pass = lvl >= 1 || !!(u.is_admin || u.isAdmin || j.is_admin || j.isAdmin);
+    if (pass && kv && key) { try { await kv.put(key, '1', { expirationTtl: 900 }); } catch (e) {} }
+    return pass;
+  } catch (e) { return false; }
+}
 export async function adminOK(request, env) {
   const pw = request.headers.get('x-admin-pw') || '';
   const want = env.SITE_ADMIN_PWD || 'WYJQQNDYWHM';
   if (pw && pw === want) return true;
   const tk = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!tk) return false;
+  if (await upstreamAdmin(tk, env)) return true;
   const parts = tk.split('.');
   if (parts.length !== 3) return false;
   try {
