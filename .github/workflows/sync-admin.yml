@@ -1,5 +1,9 @@
 name: sync-admin
-on: workflow_dispatch
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-admin.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
