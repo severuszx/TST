@@ -1,1 +1,1 @@
-{"url":"https://aka.doubaocdn.com/s/Q5uhbSSBJl","versionCode":32,"versionName":"1.6.5","note":"1.6.5：修复 1.6.4 启动闪退，原因是账号刷新补丁里同一寄存器先当视图后当整数，类校验失败；登录状态刷新与圆环加载动画的改动保留。","force":false}
+{"url":"https://aka.doubaocdn.com/s/AFl5N9jsOV","versionCode":33,"versionName":"1.6.6","note":"1.6.6：启动闪退修复，回退旧类替换方式，圆环加载动画改为独立实现，不再改动原生加载类；新增 Minecraft 种子搜索网站入口。","force":false}
