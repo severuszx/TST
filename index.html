@@ -3065,67 +3065,144 @@ body:has(.embed-page.active){overflow:hidden;}
 @keyframes tstMkPulse{0%{background-position:220% 0}100%{background-position:-220% 0}}
 </style>
 <style id="wiki-style">
-#wiki{scroll-margin-top:84px;}
-#wk{padding:26px 0 40px;scroll-margin-top:84px;}
-#wk .wk-wrap{max-width:1140px;margin:0 auto;padding:0 18px;}
-#wk .wk-head{border-bottom:2px solid var(--border);padding-bottom:16px;margin-bottom:22px;}
-#wk h1{font-size:24px;font-weight:800;letter-spacing:.5px;margin:0 0 8px;color:var(--text);}
-#wk .wk-sub{font-size:13px;line-height:1.8;color:var(--text-secondary);margin:0 0 14px;max-width:820px;}
-#wk .wk-sub a{color:var(--text);border-bottom:1px solid var(--border);text-decoration:none;}
-#wk .wk-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-#wk #wkQ{flex:1;min-width:220px;max-width:460px;padding:10px 13px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:13.5px;font-family:inherit;outline:none;}
-#wk #wkQ:focus{border-color:var(--text);}
-#wk #wkHint{font-size:12.5px;color:var(--text-secondary);}
-#wk .wk-newbie{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;}
-#wk .wk-newbie b{color:var(--text-secondary);font-weight:600;}
-#wk .wk-newbie a{color:var(--text);border:1px solid var(--border);border-radius:4px;padding:3px 9px;text-decoration:none;}
-#wk .wk-newbie a:hover{border-color:var(--text);}
-#wk .wk-body{display:flex;align-items:flex-start;gap:28px;}
-#wk .wk-toc{position:sticky;top:72px;flex:0 0 168px;display:flex;flex-direction:column;border-left:2px solid var(--border);padding-left:0;max-height:calc(100vh - 120px);overflow-y:auto;}
-#wk .wk-toc a{display:block;padding:7px 12px;font-size:13px;color:var(--text-secondary);text-decoration:none;border-left:2px solid transparent;margin-left:-2px;line-height:1.5;}
-#wk .wk-toc a:hover{color:var(--text);border-left-color:var(--text);background:var(--hover);}
-#wk .wk-main{flex:1;min-width:0;}
-#wk .wk-vers{font-size:13px;color:var(--text);opacity:.75;margin:8px 0 14px;line-height:1.9;}
-#wk .wk-lead{font-size:13.5px;line-height:1.95;color:var(--text);margin:0 0 10px;}
-#wk .wk-sec{padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--border);scroll-margin-top:76px;}
-#wk .wk-sec:last-child{border-bottom:0;}
-#wk .wk-sec h2{font-size:17px;font-weight:800;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--text);line-height:1.4;}
-#wk .wk-sec h3{font-size:14px;font-weight:700;margin:18px 0 8px;color:var(--text);}
-#wk .wk-sec p{font-size:13.5px;line-height:1.95;color:var(--text);margin:0 0 10px;}
-#wk .wk-sec ul{margin:0 0 10px;padding-left:20px;}
-#wk .wk-sec li{font-size:13.5px;line-height:1.95;margin-bottom:3px;}
-#wk .wk-sec strong{font-weight:800;}
-#wk code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;background:var(--hover);white-space:nowrap;}
-#wk .wk-table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
-#wk .wk-table th,#wk .wk-table td{border:1px solid var(--border);padding:8px 11px;text-align:left;line-height:1.7;vertical-align:top;}
-#wk .wk-table th{background:var(--hover);font-weight:700;white-space:nowrap;}
-#wk .wk-table td:first-child{font-weight:600;white-space:nowrap;}
-#wk .wk-note{font-size:12.5px;line-height:1.9;color:var(--text-secondary);border-left:3px solid var(--border);padding:8px 0 8px 12px;margin:12px 0 0;background:transparent;}
-#wk .wk-note code{font-size:12px;}
-#wk .wk-foot{margin-top:8px;padding-top:16px;border-top:2px solid var(--border);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);}
-.ver-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;border:1px solid;line-height:1.5;letter-spacing:.5px;}
-.ver-java{color:#2563eb;border-color:#2563eb;background:rgba(37,99,235,.08);}
-.ver-be{color:#15803d;border-color:#15803d;background:rgba(21,128,61,.08);}
-.ver-both{color:#6b7280;border-color:#6b7280;background:rgba(107,114,128,.08);}
-html[data-theme="dark"] .ver-java{color:#7aa2ff;border-color:#7aa2ff;background:rgba(122,162,255,.1);}
-html[data-theme="dark"] .ver-be{color:#6ee7a0;border-color:#6ee7a0;background:rgba(110,231,160,.1);}
-html[data-theme="dark"] .ver-both{color:#a1a1aa;border-color:#a1a1aa;background:rgba(161,161,170,.1);}
-@media(max-width:900px){
-  #wk .wk-body{flex-direction:column;gap:18px;}
-  #wk .wk-toc{position:static;flex:none;width:100%;flex-direction:row;flex-wrap:wrap;gap:2px;border-left:0;border-bottom:1px solid var(--border);padding:0 0 10px;max-height:none;overflow:visible;}
-  #wk .wk-toc a{border-left:0;border:1px solid var(--border);border-radius:4px;padding:6px 11px;margin:0;}
-  #wk .wk-toc a:hover{border-color:var(--text);}
-  #wk h1{font-size:21px;}
-  #wk .wk-table{font-size:12.5px;}
-  #wk .wk-table th,#wk .wk-table td{padding:7px 9px;}
+#wiki{background:var(--bg);}
+#wiki .wk2{max-width:1240px;margin:0 auto;padding:0 20px 64px;}
+#wiki .wk2-bar{position:sticky;top:57px;z-index:70;background:var(--card);border-bottom:1px solid var(--border);margin:0 -20px;padding:0 20px;}
+#wiki .wk2-barin{max-width:1240px;margin:0 auto;height:52px;display:flex;align-items:center;gap:14px;}
+#wiki .wk2-crumb{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;}
+#wiki .wk2-crumb a{color:var(--text-secondary);text-decoration:none;}
+#wiki .wk2-crumb a:hover{color:var(--text);}
+#wiki .wk2-crumb b{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;}
+#wiki .wk2-crumb span.sep{color:#cbd5e1;}
+#wiki .wk2-sbtn{display:none;}
+#wiki .wk2-search{position:relative;width:300px;flex:none;}
+#wiki .wk2-search input{width:100%;height:34px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;padding:0 46px 0 32px;outline:none;}
+#wiki .wk2-search input:focus{border-color:#94a3b8;background:var(--card);}
+#wiki .wk2-search .ico{position:absolute;left:10px;top:9px;width:14px;height:14px;stroke:var(--text-secondary);fill:none;stroke-width:2;}
+#wiki .wk2-search kbd{position:absolute;right:8px;top:8px;font:inherit;font-size:11px;color:var(--text-secondary);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--card);}
+#wiki .wk2-res{position:absolute;top:40px;left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:0 16px 36px rgba(15,23,42,.14);overflow:auto;max-height:min(440px,70vh);display:none;z-index:90;}
+#wiki .wk2-res.on{display:block;}
+#wiki .wk2-res .ri{padding:10px 12px;border-top:1px solid var(--border);cursor:pointer;}
+#wiki .wk2-res .ri:first-child{border-top:0;}
+#wiki .wk2-res .ri:hover{background:var(--hover);}
+#wiki .wk2-res .rt{font-size:13px;color:var(--text);font-weight:600;display:flex;gap:8px;align-items:center;}
+#wiki .wk2-res .rt em{font-style:normal;font-size:11px;font-weight:400;color:var(--text-secondary);border:1px solid var(--border);border-radius:3px;padding:0 4px;}
+#wiki .wk2-res .rs{font-size:12px;color:var(--text-secondary);margin-top:3px;line-height:1.6;}
+#wiki .wk2-res .rs mark{background:rgba(250,204,21,.35);color:inherit;}
+#wiki .wk2-res .re{padding:12px;font-size:12.5px;color:var(--text-secondary);text-align:center;}
+#wiki .wk2-grid.is-home{grid-template-columns:206px minmax(0,1fr);}
+#wiki .wk2-grid.is-home .wk2-toc{display:none;}
+#wiki .wk2-grid{display:grid;grid-template-columns:206px minmax(0,1fr) 186px;gap:34px;align-items:start;padding-top:22px;}
+#wiki .wk2-side{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto;}
+#wiki .wk2-side .fl{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;}
+#wiki .wk2-side .fl button{font:inherit;font-size:11.5px;padding:3px 8px;border:1px solid var(--border);background:var(--card);color:var(--text-secondary);border-radius:4px;cursor:pointer;}
+#wiki .wk2-side .fl button.on{background:var(--text);border-color:var(--text);color:#fff;}
+#wiki .wk2-side h4{font-size:11px;letter-spacing:.09em;color:#94a3b8;font-weight:700;margin:18px 0 6px;}
+#wiki .wk2-side nav a{display:block;padding:5px 10px;font-size:13.5px;line-height:1.5;color:var(--text-secondary);text-decoration:none;border-left:2px solid transparent;border-radius:0 4px 4px 0;}
+#wiki .wk2-side nav a:hover{background:var(--hover);color:var(--text);}
+#wiki .wk2-side nav a.on{color:var(--text);font-weight:600;border-left-color:var(--text);background:var(--hover);}
+#wiki .wk2-main{min-width:0;}
+#wiki .wk2-home{display:none;}
+#wiki .wk2-home.on{display:block;}
+#wiki .wk2-hero{padding:4px 0 22px;border-bottom:1px solid var(--border);}
+#wiki .wk2-hero h1{font-size:29px;margin:0 0 8px;letter-spacing:-.3px;}
+#wiki .wk2-hero p{margin:0;font-size:14px;line-height:1.85;color:var(--text-secondary);max-width:640px;}
+#wiki .wk2-hero .st{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--text-secondary);}
+#wiki .wk2-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;}
+#wiki .wk2-card{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:16px 18px;}
+#wiki .wk2-card h3{font-size:14.5px;margin:0 0 2px;}
+#wiki .wk2-card .cnt{font-size:12px;color:#94a3b8;margin-bottom:10px;}
+#wiki .wk2-card a{display:block;font-size:13.5px;color:var(--text);text-decoration:none;padding:5px 0;border-top:1px solid var(--border);}
+#wiki .wk2-card a:first-of-type{border-top:0;}
+#wiki .wk2-card a:hover{color:#0f172a;text-decoration:underline;}
+#wiki .wk2-card a span{display:block;font-size:12px;color:var(--text-secondary);margin-top:2px;line-height:1.55;}
+#wiki .wk2-recent{margin-top:26px;}
+#wiki .wk2-recent h2{font-size:15px;margin:0 0 10px;}
+#wiki .wk2-recent table{width:100%;border-collapse:collapse;font-size:13px;}
+#wiki .wk2-recent th{text-align:left;font-weight:600;color:var(--text-secondary);font-size:12px;padding:7px 10px;border-bottom:1px solid var(--border);}
+#wiki .wk2-recent td{padding:8px 10px;border-bottom:1px solid var(--border);}
+#wiki .wk2-recent td a{color:var(--text);text-decoration:none;}
+#wiki .wk2-recent td a:hover{text-decoration:underline;}
+#wiki .wk2-art{display:none;}
+#wiki .wk2-art.on{display:block;}
+#wiki .wk2-art h1{font-size:26px;line-height:1.35;margin:0 0 10px;letter-spacing:-.2px;}
+#wiki .wk2-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:24px;}
+#wiki .wk2-tag{font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid;line-height:1.7;}
+#wiki .wk2-tag.ver-java{background:#f2f7ff;border-color:#c3d8f7;color:#1e5bb8;}
+#wiki .wk2-tag.ver-be{background:#f3fbf6;border-color:#bfe6cd;color:#1c7a45;}
+#wiki .wk2-tag.ver-both{background:#f7f8fa;border-color:#e0e4ea;color:#52525b;}
+#wiki .wk2-meta .cp{margin-left:auto;font:inherit;font-size:12px;color:var(--text-secondary);background:none;border:1px solid var(--border);border-radius:4px;padding:3px 9px;cursor:pointer;}
+#wiki .wk2-meta .cp:hover{color:var(--text);border-color:#cbd5e1;}
+#wiki .wk2-art .lead{font-size:15px;line-height:1.9;color:var(--text);margin:0 0 6px;}
+#wiki .wk2-art h2{font-size:17px;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);scroll-margin-top:130px;}
+#wiki .wk2-art h3{font-size:14.5px;margin:18px 0 8px;scroll-margin-top:130px;}
+#wiki .wk2-art p{font-size:14px;line-height:1.95;margin:0 0 10px;}
+#wiki .wk2-art ul,#wiki .wk2-art ol{margin:0 0 12px;padding-left:22px;}
+#wiki .wk2-art li{font-size:14px;line-height:1.95;margin-bottom:4px;}
+#wiki .wk2-art code{background:#f1f5f9;border:1px solid #e6ebf2;border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1f2937;}
+#wiki .wk2-art table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13.5px;}
+#wiki .wk2-art th{background:#f8fafc;text-align:left;font-weight:600;padding:8px 12px;border:1px solid var(--border);}
+#wiki .wk2-art td{padding:8px 12px;border:1px solid var(--border);line-height:1.7;vertical-align:top;}
+#wiki .wk2-note{border-left:3px solid #cbd5e1;background:#f8fafc;padding:10px 14px;font-size:13px;line-height:1.85;color:#475569;margin:14px 0;border-radius:0 4px 4px 0;}
+#wiki .wk2-tax{margin:18px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:13px;line-height:1.9;}
+#wiki .wk2-tax b{display:block;font-size:12px;color:#94a3b8;letter-spacing:.05em;margin-bottom:4px;}
+#wiki .wk2-tax a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);margin-right:12px;}
+#wiki .wk2-tax a:hover{border-bottom-color:var(--text);}
+#wiki .wk2-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;}
+#wiki .wk2-pn a{border:1px solid var(--border);border-radius:8px;padding:10px 14px;text-decoration:none;background:var(--card);display:block;}
+#wiki .wk2-pn a:hover{border-color:#cbd5e1;}
+#wiki .wk2-pn .lb{display:block;font-size:11.5px;color:#94a3b8;margin-bottom:3px;}
+#wiki .wk2-pn .nm{font-size:13.5px;color:var(--text);}
+#wiki .wk2-pn a.next{text-align:right;}
+#wiki .wk2-dtoc{display:none;}
+#wiki .wk2-toc{position:sticky;top:120px;max-height:calc(100vh - 150px);overflow:auto;font-size:12.5px;}
+#wiki .wk2-toc strong{display:block;font-size:11px;letter-spacing:.09em;color:#94a3b8;margin-bottom:8px;}
+#wiki .wk2-toc a{display:block;padding:4px 0 4px 10px;border-left:1px solid var(--border);color:var(--text-secondary);text-decoration:none;line-height:1.55;}
+#wiki .wk2-toc a:hover{color:var(--text);}
+#wiki .wk2-toc a.on{color:var(--text);border-left-color:var(--text);font-weight:600;}
+#wiki .wk2-toc a.h3{padding-left:22px;font-size:12px;}
+#wiki .wk2-foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-secondary);display:flex;gap:16px;flex-wrap:wrap;}
+#wiki .wk2-toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:12.5px;padding:7px 14px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9999;}
+#wiki .wk2-toast.on{opacity:1;}
+html[data-theme="dark"] #wiki .wk2-art code{background:#1e293b;border-color:#334155;color:#e2e8f0;}
+html[data-theme="dark"] #wiki .wk2-art th{background:#1a2029;}
+html[data-theme="dark"] #wiki .wk2-note{background:#161c24;border-left-color:#334155;color:#94a3b8;}
+html[data-theme="dark"] #wiki .wk2-tag.ver-java{background:#16233a;border-color:#2a4365;color:#93bbf6;}
+html[data-theme="dark"] #wiki .wk2-tag.ver-be{background:#14261c;border-color:#2c4d38;color:#8fd6aa;}
+html[data-theme="dark"] #wiki .wk2-tag.ver-both{background:#1e242c;border-color:#334155;color:#a8b3c1;}
+html[data-theme="dark"] #wiki .wk2-side .fl button.on{background:#e2e8f0;border-color:#e2e8f0;color:#0f172a;}
+@media(max-width:1080px){
+#wiki .wk2-grid{grid-template-columns:196px minmax(0,1fr);gap:26px;}
+#wiki .wk2-toc{display:none;}
 }
-@media(max-width:620px){
-  #wk .wk-sec{scroll-margin-top:66px;}
-  #wk .wk-table{font-size:11.5px;}
-  #wk .wk-table th,#wk .wk-table td{padding:6px 8px;}
-  #wk .wk-table td:first-child{white-space:normal;}
-  #wk code{white-space:normal;word-break:break-all;font-size:11.5px;}
+@media(max-width:820px){
+#wiki .wk2{padding:0 14px 48px;}
+#wiki .wk2-bar{top:57px;margin:0 -14px;padding:0 14px;}
+#wiki .wk2-barin{height:auto;padding:8px 0;flex-wrap:wrap;gap:8px;}
+#wiki .wk2-crumb{font-size:12px;}
+#wiki .wk2-sbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:5px;padding:4px 9px;cursor:pointer;}
+#wiki .wk2-search{width:100%;}
+#wiki .wk2-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-top:14px;}
+#wiki .wk2-side{display:none;position:static;max-height:none;border:1px solid var(--border);border-radius:8px;background:var(--card);padding:10px 12px;margin-bottom:16px;}
+#wiki .wk2-side.open{display:block;}
+#wiki .wk2-side h4{margin:12px 0 4px;}
+#wiki .wk2-side h4:first-of-type{margin-top:8px;}
+#wiki .wk2-side nav a{border-left:0;border-radius:4px;padding:6px 8px;}
+#wiki .wk2-cards{grid-template-columns:1fr;}
+#wiki .wk2-dtoc{display:block;border:1px solid var(--border);border-radius:8px;background:var(--card);padding:0 14px;margin:0 0 20px;font-size:13px;}
+#wiki .wk2-dtoc summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--text);list-style:none;}
+#wiki .wk2-dtoc summary::-webkit-details-marker{display:none;}
+#wiki .wk2-dtoc summary:before{content:"本页目录";}
+#wiki .wk2-dtoc summary:after{content:"▾";float:right;color:#94a3b8;font-size:12px;}
+#wiki .wk2-dtoc a{display:block;padding:6px 0;color:var(--text-secondary);text-decoration:none;border-top:1px solid var(--border);}
+#wiki .wk2-dtoc a.h3{padding-left:14px;font-size:12.5px;}
+#wiki .wk2-art h1{font-size:22px;}
+#wiki .wk2-hero h1{font-size:24px;}
+#wiki .wk2-art table{font-size:12.5px;}
+#wiki .wk2-art th,#wiki .wk2-art td{padding:7px 8px;}
+#wiki .wk2-pn{grid-template-columns:1fr;}
 }
+
 </style>
 </head>
 
@@ -4444,284 +4521,471 @@ html[data-theme="dark"] .ver-both{color:#a1a1aa;border-color:#a1a1aa;background:
 </main>
 
 
-<section id="wiki" class="page">
-<div id="wk">
-<div class="wk-wrap">
-
-<div class="wk-head">
-  <h1>服务器 Wiki</h1>
-  <div class="wk-vers"><span class="ver-tag ver-be">网易</span> 写在网易版（基岩 1.21.50）能用的　<span class="ver-tag ver-java">Java</span> 写在 Java 版（Paper 1.21.1）能用的　<span class="ver-tag ver-both">通用</span> 两边都有</div>
-  <div class="wk-search">
-    <input id="wkQ" type="text" placeholder="搜一下：领地、公会、JEI、横扫之刃、金币" autocomplete="off">
-    <span id="wkHint"></span>
+<section id="wiki" class="page"><!--wk2:begin-->
+<div class="wk2" id="wk2">
+<div class="wk2-bar">
+  <div class="wk2-barin">
+    <div class="wk2-crumb" id="wk2Crumb"><a href="#wiki">Wiki</a><span class="sep">/</span><b>首页</b></div>
+    <button class="wk2-sbtn" id="wk2SBtn" type="button">目录</button>
+    <div class="wk2-search">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="wk2Q" type="text" placeholder="搜索条目：领地、金币、JEI、绑定" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="wk2-res" id="wk2Res"></div>
+    </div>
   </div>
-  <div class="wk-newbie"><b>新手先看</b><a href="#wk-connect">怎么进服</a><a href="#wk-faq-bind">官网怎么绑定角色</a><a href="#rule">规则红线</a></div>
 </div>
 
-<div class="wk-body">
+<div class="wk2-grid">
+  <aside class="wk2-side" id="wk2Side">
+    <div class="fl" id="wk2Filter">
+      <button type="button" data-f="all" class="on">全部</button>
+      <button type="button" data-f="java">Java</button>
+      <button type="button" data-f="be">网易</button>
+      <button type="button" data-f="both">通用</button>
+    </div>
+    <nav id="wk2Nav"></nav>
+  </aside>
 
-<aside class="wk-toc" id="wkToc">
-  <a href="#wk-ver">两个版本的区别</a>
-  <a href="#wk-connect">怎么进服</a>
-  <a href="#wk-java">Java 版能玩什么</a>
-  <a href="#wk-be">网易版能玩什么</a>
-  <a href="#wk-be-shop">系统商店</a>
-  <a href="#wk-be-market">全球市场</a>
-  <a href="#wk-be-land">领地</a>
-  <a href="#wk-be-guild">公会</a>
-  <a href="#wk-be-sign">签到和任务</a>
-  <a href="#wk-be-misc">抽奖 / 公告 / 自动交易</a>
-  <a href="#wk-be-mods">模组</a>
-  <a href="#wk-cmds">指令（Java）</a>
-  <a href="#wk-faq">常见问题</a>
-</aside>
+  <main class="wk2-main" id="wk2Main">
+    <div class="wk2-home" id="wk2Home">
+      <div class="wk2-hero">
+        <h1>服务器 Wiki</h1>
+        <p>服务器怎么进、两个版本各有什么功能、手续费和价格怎么算、指令有哪些。按左边目录找，或者直接搜关键词。</p>
+        <div class="st"><span>13 个条目</span><span>Java 1.21.1 · 基岩 1.21.50</span><span>内容更新 2026-11-19</span></div>
+      </div>
+      <div class="wk2-cards" id="wk2Cards"></div>
+      <div class="wk2-recent">
+        <h2>条目速查</h2>
+        <table><thead><tr><th>条目</th><th>版本</th><th>一句话</th></tr></thead><tbody id="wk2RecentBody"></tbody></table>
+      </div>
+    </div>
 
-<div class="wk-main" id="wkMain">
+    <article class="wk2-art" data-uid="wk-start" data-group="start" data-ver="both" data-title="怎么进服" data-desc="两个版本的连接方式、首次进服要做的事">
+      <h1>怎么进服</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-both">通用</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">Java 版和网易版的进入方式完全不同，先确认自己在哪一边，再照着对应的步骤走。</p>
 
-<section class="wk-sec" id="wk-ver" data-kw="版本 java 网易 基岩 paper 区别 对照 哪个 适用">
-  <h2>两个版本分别在玩什么</h2>
-  <table class="wk-table">
-    <tr><th>想要</th><th>Java 版 · Paper 1.21.1</th><th>网易版 · 基岩 1.21.50</th></tr>
-    <tr><td>打开功能菜单</td><td><code>/menu</code>，一格一个功能</td><td>游戏内「服务器设定」，分模块点</td></tr>
-    <tr><td>和服务器买卖东西</td><td>有，<code>/shop</code></td><td>有，系统商店</td></tr>
-    <tr><td>和玩家买卖东西</td><td>有，<code>/market</code>，成交不收手续费</td><td>有，全球市场，卖出抽 10%</td></tr>
-    <tr><td>保护自己的地盘</td><td>没有自助圈地</td><td>有，领地系统</td></tr>
-    <tr><td>公会</td><td>没有</td><td>有，6 级</td></tr>
-    <tr><td>每日 / 每周任务</td><td>没有</td><td>有</td></tr>
-    <tr><td>签到</td><td>有，每天一次</td><td>有，还能补签</td></tr>
-    <tr><td>抽奖</td><td>在官网网页抽</td><td>游戏内抽</td></tr>
-    <tr><td>连锁采集 / 小地图 / 投影</td><td>没有</td><td>有，7stars 模组</td></tr>
-    <tr><td>查配方（JEI）</td><td>没有</td><td>有</td></tr>
-    <tr><td>横扫之刃</td><td>没有</td><td>有</td></tr>
-    <tr><td>新的末地</td><td>没有</td><td>有</td></tr>
-  </table>
-</section>
+      <h2>先把地址找对</h2>
+      <p>官网首页的服务器状态卡里有两个地址：一条标着「Java 版」，一条是网易版的 Realms 邀请链接。复制的时候看清楚标签，两条别混用。</p>
+      <p class="wk2-note">地址和端口会变，以状态卡显示的为准，别用收藏夹里存的旧地址。</p>
 
-<section class="wk-sec" id="wk-connect" data-kw="连接 加入 地址 登录 服务器 进入 版本">
-  <h2>怎么进服 <span class="ver-tag ver-both">通用</span></h2>
-  <p>首页服务器状态卡里有地址，复制的时候看清楚是哪一条。</p>
-  <ul>
-    <li>Java 版：正版 Java 账号，1.21.1 客户端，地址在状态卡标着「Java 版」的那条，点复制直接抄进启动器</li>
-    <li>网易版：手机或电脑装网易《我的世界》，用 Realms 邀请链接进，链接也在状态卡里</li>
-    <li>第一次进来先去主城领新手礼包，再出去跑</li>
-  </ul>
-</section>
+      <h2>Java 版</h2>
+      <ol>
+        <li>装 1.21.1 客户端，用正版账号登录</li>
+        <li>复制状态卡里标着「Java 版」的那条地址</li>
+        <li>启动器「多人游戏 → 添加服务器」，粘贴地址保存</li>
+        <li>进服后按 <code>T</code> 输入 <code>/menu</code>，功能都在里面</li>
+      </ol>
 
-<section class="wk-sec" id="wk-java" data-kw="菜单 menu 传送 商店 市场 签到 邮箱 指令 java 主城 回家 金币">
-  <h2>Java 版：进服之后做什么 <span class="ver-tag ver-java">Java</span></h2>
-  <p>功能全在 <code>/menu</code> 一个界面里，点进去就是对应的页面。</p>
-  <ul>
-    <li><code>/menu</code> 打开总菜单，一格一个功能</li>
-    <li><code>/menu mail</code> 收邮件，系统发的东西和玩家留言都在里面</li>
-    <li><code>/shop</code> 和服务器买卖，价格随库存浮动；<code>/shop 分类名</code> 直接进某个分类</li>
-    <li><code>/market</code> 玩家市场，<code>/market sell</code> 把手上物品挂上去，<code>/market my</code> 看自己的挂单</li>
-    <li>传送：<code>/spawn</code> 回主城，<code>/home</code> 回家，<code>/sethome</code> 设家，<code>/warp 名字</code> 去公共点，<code>/tpa 玩家</code> 请求传过去</li>
-    <li>签到每天一次，北京时间 0 点换日；当天在线累计满 30 分钟还有一份在线奖励</li>
-  </ul>
-  <p class="wk-note">排行榜读的是定时快照，不是实时余额，别拿它核对自己有多少钱。</p>
-</section>
+      <h2>网易版</h2>
+      <ol>
+        <li>手机或电脑装网易《我的世界》，版本 1.21.50</li>
+        <li>用状态卡里的 Realms 邀请链接进入</li>
+        <li>第一次进服会弹公告，读完关掉即可</li>
+        <li>功能在游戏内「服务器设定」界面，不用输指令</li>
+      </ol>
 
-<section class="wk-sec" id="wk-be" data-kw="网易 经济 金币 系统 概览 能玩什么 贡献币">
-  <h2>网易版：进服之后做什么 <span class="ver-tag ver-be">网易</span></h2>
-  <p>功能都在游戏里的「服务器设定」界面，按模块点，不用输指令。</p>
-  <ul>
-    <li>金币和贡献币是两套货币，别当成一个数换算</li>
-    <li>经济、商店、市场、领地、公会、签到、任务，都在同一个界面里分页</li>
-    <li>界面顶部滚动的那行字是公告，有新公告进服会弹一次</li>
-    <li>排行榜同样是快照，真实余额看个人中心</li>
-  </ul>
-</section>
+      <h2>第一次进来先做三件事</h2>
+      <ul>
+        <li>去主城领新手礼包</li>
+        <li>Java 版先 <code>/sethome</code> 把家设好，死了能 <code>/home</code> 回来</li>
+        <li>看一眼<a href="#rule" data-nav="rule">玩家公约</a>，红线都在里面</li>
+      </ul>
+      <p class="wk2-note">进不去先确认版本号：Java 是 1.21.1，基岩是 1.21.50。版本对不上会直接连不上。</p>
 
-<section class="wk-sec" id="wk-be-shop" data-kw="商店 系统 商品 限购 价格 买卖 回收 绿宝石 钻石">
-  <h2>系统商店 <span class="ver-tag ver-be">网易</span></h2>
-  <p>直接和服务器买卖，价格固定，不像玩家市场会浮动。</p>
-  <ul>
-    <li>每件商品都有买价和卖价，卖价是回收价，通常只有买价的几分之一</li>
-    <li>限购分永久 / 每日 / 每周三种，买完等刷新，不会提前补</li>
-    <li>常见参考：绿宝石 8 买 1.2 卖，钻石 40 买 14 卖，黑曜石 12.8 买 4.8 卖，远古残骸 22.4 买 11.2 卖</li>
-    <li>附魔书按等级定价：锋利 V 44.3、保护 IV 48、经验修补 55，每天限购 1</li>
-    <li>原木、矿物、农作物、稀有战利品都收，每种有自己的限购量</li>
-  </ul>
-  <p class="wk-note">买价和卖价差很多是故意的，别指望在商店里低买高卖赚差价。</p>
-</section>
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/versions" data-wk="wk-ver">两个版本的区别</a><a href="#wiki/java" data-wk="wk-java">Java 版上手</a><a href="#wiki/be" data-wk="wk-be">网易版上手</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
 
-<section class="wk-sec" id="wk-be-market" data-kw="市场 全球 手续费 出售 收购 挂单 撤回">
-  <h2>全球市场 <span class="ver-tag ver-be">网易</span></h2>
-  <p>玩家之间互相买卖，自己定价挂上去等别人来买。</p>
-  <ul>
-    <li>卖东西：挂上去等成交，成交后扣 10%，到手是九成</li>
-    <li>想买东西：也可以挂收购单，成交后扣 15%</li>
-    <li>出售最多同时挂 30 件，收购最多 5 件，都能挂 30 天</li>
-    <li>收购单没成交，手续费退回来</li>
-  </ul>
-  <p class="wk-note">10% 是卖、15% 是买，方向别记反。</p>
-</section>
+    <article class="wk2-art" data-uid="wk-ver" data-group="start" data-ver="both" data-title="两个版本的区别" data-desc="Java 版和网易版功能对照表">
+      <h1>两个版本的区别</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-both">通用</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">同一个服务器，Java 版和网易版是两套实现。有的功能只有一边有，进服前先看清楚，别在 Java 版里找领地菜单。</p>
 
-<section class="wk-sec" id="wk-be-land" data-kw="领地 圈地 保护 成员 维护费 欠费 回收 转让 传送">
-  <h2>领地 <span class="ver-tag ver-be">网易</span></h2>
-  <p>圈一块地，别人在里面不能随便挖、放、开箱子、按开关。</p>
-  <ul>
-    <li>圈地要花钱：前 500 格免费，超出的部分 0.3 金币一格</li>
-    <li>每天扣维护费，1 格 0.01 金币，地越大扣得越多</li>
-    <li>余额不够会欠费，欠满 7 天领地就被收回</li>
-    <li>连续 20 天不上线，领地自动收回</li>
-    <li>改名 1000、转让给队友 3000、传送过去 50</li>
-    <li>自己拆掉领地，能退回七成圈地费</li>
-    <li>末地不能圈</li>
-  </ul>
-  <p class="wk-note">一个人最多 5 块自己的领地，能加入 8 块别人的，每块领地最多 5 个成员。普通玩家圈地需要管理员先加白名单。</p>
-</section>
+      <h2>功能对照</h2>
+      <table>
+        <tr><th>想要</th><th>Java 版 · Paper 1.21.1</th><th>网易版 · 基岩 1.21.50</th></tr>
+        <tr><td>打开功能菜单</td><td><code>/menu</code>，一格一个功能</td><td>游戏内「服务器设定」，分模块点</td></tr>
+        <tr><td>和服务器买卖东西</td><td>有，<code>/shop</code></td><td>有，系统商店</td></tr>
+        <tr><td>和玩家买卖东西</td><td>有，<code>/market</code>，成交不收手续费</td><td>有，全球市场，卖出抽 10%</td></tr>
+        <tr><td>保护自己的地盘</td><td>没有自助圈地</td><td>有，<a href="#wiki/land" data-wk="wk-be-land">领地系统</a></td></tr>
+        <tr><td>公会</td><td>没有</td><td>有，6 级</td></tr>
+        <tr><td>每日 / 每周任务</td><td>没有</td><td>有</td></tr>
+        <tr><td>签到</td><td>有，每天一次</td><td>有，还能补签</td></tr>
+        <tr><td>抽奖</td><td>在官网网页抽</td><td>游戏内抽</td></tr>
+        <tr><td>连锁采集 / 小地图 / 投影</td><td>没有</td><td>有，7stars 模组</td></tr>
+        <tr><td>查配方（JEI）</td><td>没有</td><td>有</td></tr>
+        <tr><td>横扫之刃</td><td>没有</td><td>有</td></tr>
+        <tr><td>新的末地</td><td>没有</td><td>有</td></tr>
+      </table>
+      <p class="wk2-note">两边数据不通，账号和角色也是分开的：Java 角色用 <code>/bind</code> 绑官网，网易版从「服务器设定」里绑。</p>
 
-<section class="wk-sec" id="wk-be-guild" data-kw="公会 等级 人数 贡献币 创建 改名 解散 缴费">
-  <h2>公会 <span class="ver-tag ver-be">网易</span></h2>
-  <p>几个人凑一起，升等级换更多位置。</p>
-  <ul>
-    <li>创建要 10000 金币，改名 1000</li>
-    <li>等级决定人数：Lv1 3 人、Lv2 5 人、Lv3 10 人、Lv4 13 人、Lv5 15 人、Lv6 100 人</li>
-    <li>给公会交钱能换贡献币：每交 100 金币给 1 贡献币</li>
-    <li>公会名会显示在头顶、聊天和暂停菜单里</li>
-    <li>公会成员之间互相打不会掉血</li>
-  </ul>
-  <p class="wk-note">公会钱不够会欠费，欠满 3 天自动解散，记得留钱；最多能提前交 30 天的费用。</p>
-</section>
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/java" data-wk="wk-java">Java 版上手</a><a href="#wiki/be" data-wk="wk-be">网易版上手</a><a href="#wiki/mods" data-wk="wk-be-mods">网易版模组</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
 
-<section class="wk-sec" id="wk-be-sign" data-kw="签到 补签 任务 每日 每周 成长 活动 奖励 领取">
-  <h2>签到和任务 <span class="ver-tag ver-be">网易</span></h2>
-  <h3>签到</h3>
-  <ul>
-    <li>每天点一次就给，通常是金币袋 ×10</li>
-    <li>漏签能补，每月免费补 5 次，只能补本月已经过去的日期</li>
-    <li>累计签满 4 天、7 天、30 天各有额外奖励</li>
-    <li>奖励要自己去领，7 天内有效，过期作废</li>
-  </ul>
-  <h3>任务</h3>
-  <ul>
-    <li>分每日、每周、成长、活动四类</li>
-    <li>目前能看到的有：潮汐采集交 128 个原石、溪滩小息在线 30 分钟、溪滩狩猎击杀 15 只生物</li>
-    <li>做完不会自动发奖，得回任务页领</li>
-  </ul>
-</section>
+    <article class="wk2-art" data-uid="wk-java" data-group="java" data-ver="java" data-title="Java 版上手" data-desc="菜单、传送、商店市场、签到和在线奖励">
+      <h1>Java 版上手</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-java">Java</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">Java 版没有领地、公会、任务，功能集中在 <code>/menu</code> 一个界面和几条指令里，记熟这几条就够用。</p>
 
-<section class="wk-sec" id="wk-be-misc" data-kw="抽奖 公告 自动交易 回收箱 采购机 售货机 手续费">
-  <h2>抽奖、公告和自动交易 <span class="ver-tag ver-be">网易</span></h2>
-  <h3>抽奖</h3>
-  <ul>
-    <li>游戏内直接抽，可以跳过动画</li>
-    <li>抽出大奖会在全服播报</li>
-  </ul>
-  <h3>公告</h3>
-  <ul>
-    <li>有新公告，进服时会弹出来</li>
-    <li>没有未读就不弹，不会每次进服都挡一次</li>
-  </ul>
-  <h3>自动交易</h3>
-  <ul>
-    <li>自动回收箱：不要的东西丢进去直接换钱，不收手续费</li>
-    <li>自动采购机：设定要买什么，别人放进去自动成交，不收手续费</li>
-    <li>售货机：摆出来让别人自助买</li>
-    <li>一个人最多能放 8 台自动采购机</li>
-  </ul>
-</section>
+      <h2>菜单</h2>
+      <ul>
+        <li><code>/menu</code> 打开总菜单，一格一个功能</li>
+        <li><code>/menu mail</code> 收邮件，系统发的东西和玩家留言都在里面</li>
+        <li>商店、市场、签到、传送都能从菜单点进去，不记指令也行</li>
+      </ul>
 
-<section class="wk-sec" id="wk-be-mods" data-kw="7stars jei 按键 连锁 小地图 投影 横扫之刃 末地 模组 快速建造">
-  <h2>网易版的模组 <span class="ver-tag ver-be">网易</span></h2>
-  <p>这些是网易版自带的东西，Java 版没有。</p>
+      <h2>传送</h2>
+      <ul>
+        <li><code>/spawn</code> 回主城，<code>/home</code> 回家，<code>/sethome</code> 设家</li>
+        <li><code>/warp 名字</code> 去公共传送点</li>
+        <li><code>/tpa 玩家</code> 请求传过去，对方 <code>/tpaccept</code> 同意、<code>/tpdeny</code> 拒绝</li>
+        <li><code>/rtp</code> 随机传送，跑图用</li>
+      </ul>
 
-  <h3>7stars</h3>
-  <ul>
-    <li>连锁采集：挖一个方块，整条矿脉或整棵树一起掉</li>
-    <li>移动光源：拿着火把之类的，脚下自动照亮</li>
-    <li>一键整理：背包自动排好；一键合成点箭头会一次用光所有原料</li>
-    <li>小地图、投影、快速建造：建造和探索辅助</li>
-    <li>快速回血、自动替换：血低了自动吃，工具坏了自动换</li>
-    <li>耐久 / 伤害 / 血量 / 饱和度显示：屏幕角落实时数值</li>
-  </ul>
-  <p class="wk-note">「跨存档保存」只有房主能改，一改全场生效；其余开关都是你自己管自己的。</p>
+      <h2>钱和交易</h2>
+      <ul>
+        <li><code>/shop</code> 和服务器买卖，价格随库存浮动；<code>/shop 分类名</code> 直接进某个分类</li>
+        <li><code>/market</code> 玩家市场，<code>/market sell</code> 把手上物品挂上去，<code>/market my</code> 看自己的挂单</li>
+        <li>市场成交不收手续费，挂多少到手多少</li>
+      </ul>
 
-  <h3>JEI 查配方</h3>
-  <ul>
-    <li>鼠标指到物品按 <code>R</code> 查它能做什么，按 <code>U</code> 查它怎么来的</li>
-    <li><code>退格</code> 回上一页，<code>Shift+退格</code> 回首页</li>
-    <li><code>A</code> 把物品加进书签，<code>Ctrl+F</code> 搜索</li>
-    <li>全套按键都能在「自定义模组按键映射」里改，不习惯就自己换</li>
-  </ul>
+      <h2>签到与在线奖励</h2>
+      <ul>
+        <li>签到每天一次，北京时间 0 点换日</li>
+        <li>当天在线累计满 30 分钟还有一份在线奖励</li>
+        <li>奖励在菜单里自己领，不会自动进背包</li>
+      </ul>
+      <p class="wk2-note">排行榜读的是定时快照，不是实时余额，别拿它核对自己有多少钱。</p>
 
-  <h3>横扫之刃</h3>
-  <ul>
-    <li>疾跑和跳跃时也能横扫，空中下落也行</li>
-    <li>攻击范围默认 1.8 格，比原版宽</li>
-    <li>对所有物品生效，不只剑</li>
-  </ul>
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/commands" data-wk="wk-cmds">Java 版指令</a><a href="#wiki/versions" data-wk="wk-ver">两个版本的区别</a><a href="#wiki/faq" data-wk="wk-faq">常见问题</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
 
-  <h3>新的末地</h3>
-  <ul>
-    <li>末地有特殊的树和地形，几个新群系里有新生物</li>
-    <li>末影龙死后，诅咒黑曜石会转化成 BOSS</li>
-    <li>末地有自己的环境粒子和天空雾效</li>
-  </ul>
-</section>
+    <article class="wk2-art" data-uid="wk-cmds" data-group="java" data-ver="java" data-title="Java 版指令" data-desc="指令清单、作用与权限说明">
+      <h1>Java 版指令</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-java">Java</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">网易版没有这些指令，对应功能在游戏里点。</p>
 
-<section class="wk-sec" id="wk-cmds" data-kw="指令 命令 command java 权限 用法">
-  <h2>Java 版指令 <span class="ver-tag ver-java">Java</span></h2>
-  <p>网易版没有这些指令，对应功能在游戏里点。</p>
-  <table class="wk-table">
-    <tr><th>指令</th><th>作用</th><th>谁能用</th></tr>
-    <tr><td><code>/menu</code></td><td>打开主菜单</td><td>所有人</td></tr>
-    <tr><td><code>/menu mail</code></td><td>直接打开邮件箱</td><td>所有人</td></tr>
-    <tr><td><code>/shop</code> / <code>/shop 分类名</code></td><td>打开商店 / 直接进某个分类</td><td>所有人</td></tr>
-    <tr><td><code>/market</code> / <code>sell</code> / <code>my</code></td><td>市场 / 上架手上物品 / 看自己的挂单</td><td>所有人</td></tr>
-    <tr><td><code>/spawn</code> <code>/home</code> <code>/sethome</code></td><td>主城 / 回家 / 设家</td><td>按权限组</td></tr>
-    <tr><td><code>/warp 名字</code></td><td>去公共传送点</td><td>按权限组</td></tr>
-    <tr><td><code>/tpa 玩家</code> <code>/tpaccept</code> <code>/tpdeny</code></td><td>请求互传 / 同意 / 拒绝</td><td>按权限组</td></tr>
-    <tr><td><code>/rtp</code></td><td>随机传送</td><td>按权限组</td></tr>
-    <tr><td><code>/bind 验证码</code></td><td>把游戏角色绑到官网账号（验证码在官网「我的」页生成）</td><td>所有人</td></tr>
-    <tr><td><code>/bind</code></td><td>查看当前绑定状态</td><td>所有人</td></tr>
-  </table>
-  <p class="wk-note">「按权限组」意思是服务器开着这条指令，但你在当前权限组里可能没有权限。点了没反应就问管理员，别反复试。</p>
-</section>
+      <h2>指令表</h2>
+      <table>
+        <tr><th>指令</th><th>作用</th><th>谁能用</th></tr>
+        <tr><td><code>/menu</code></td><td>打开主菜单</td><td>所有人</td></tr>
+        <tr><td><code>/menu mail</code></td><td>直接打开邮件箱</td><td>所有人</td></tr>
+        <tr><td><code>/shop</code> / <code>/shop 分类名</code></td><td>打开商店 / 直接进某个分类</td><td>所有人</td></tr>
+        <tr><td><code>/market</code> / <code>sell</code> / <code>my</code></td><td>市场 / 上架手上物品 / 看自己的挂单</td><td>所有人</td></tr>
+        <tr><td><code>/spawn</code> <code>/home</code> <code>/sethome</code></td><td>主城 / 回家 / 设家</td><td>按权限组</td></tr>
+        <tr><td><code>/warp 名字</code></td><td>去公共传送点</td><td>按权限组</td></tr>
+        <tr><td><code>/tpa 玩家</code> <code>/tpaccept</code> <code>/tpdeny</code></td><td>请求互传 / 同意 / 拒绝</td><td>按权限组</td></tr>
+        <tr><td><code>/rtp</code></td><td>随机传送</td><td>按权限组</td></tr>
+        <tr><td><code>/bind 验证码</code></td><td>把游戏角色绑到官网账号（验证码在官网「我的」页生成）</td><td>所有人</td></tr>
+        <tr><td><code>/bind</code></td><td>查看当前绑定状态</td><td>所有人</td></tr>
+      </table>
+      <p class="wk2-note">「按权限组」意思是服务器开着这条指令，但你在当前权限组里可能没有权限。点了没反应就问管理员，别反复试。</p>
 
-<section class="wk-sec" id="wk-faq" data-kw="问题 faq 帮助 金币 负数 皮肤 菜单 签到 挂单 报错 版本 领不了 绑定 bind uid 账号">
-  <h2>常见问题 <span class="ver-tag ver-both">通用</span></h2>
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/java" data-wk="wk-java">Java 版上手</a><a href="#wiki/faq" data-wk="wk-faq">常见问题</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
 
-  <h3 id="wk-faq-bind">官网账号怎么和游戏角色绑定</h3>
-  <p>第一步，登录官网，打开「我的」页面，点「生成验证码」，页面上会出现一个 6 位码（例如 <code>A7K2M9</code>），10 分钟内有效。第二步，进服后在聊天栏输入 <code>/bind A7K2M9</code>（把码换成你自己的），游戏内提示绑定成功就完成了。第三步，回官网「我的」页点一次「刷新状态」，那里会显示角色头像和名字。验证码只用于一次绑定，用完作废；想换角色要先解绑，找管理员处理。</p>
+    <article class="wk2-art" data-uid="wk-be" data-group="be" data-ver="be" data-title="网易版上手" data-desc="服务器设定界面、两套货币、公告与排行榜">
+      <h1>网易版上手</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">网易版所有功能都在游戏内的「服务器设定」界面里，按模块点，不用输指令。</p>
 
-  <h3>网易版里找不到 /menu 菜单</h3>
-  <p>网易版没有 <code>/menu</code> 这种箱子界面，功能在游戏内的「服务器设定」里。这是两边实现不同，不是功能丢了。</p>
+      <h2>界面结构</h2>
+      <p>经济、商店、市场、领地、公会、签到、任务都在同一个界面里分页，进去先看一遍页签，找功能比记指令快。</p>
 
-  <h3>排行榜上的金币和我实际余额对不上</h3>
-  <p>榜单读的是定时上报的快照，不是实时余额，中间有时间差。个人中心里的数字才是真的。</p>
+      <h2>两套货币</h2>
+      <ul>
+        <li>金币：通用货币，买地、建公会、交维护费都用它</li>
+        <li>贡献币：公会内部用，交给公会金币换</li>
+        <li>两个是独立数值，别当成一个数换算</li>
+      </ul>
 
-  <h3>排行榜上的皮肤显示成史蒂夫</h3>
-  <p>官网用第三方皮肤站生成头像。非正版账号或正版默认皮肤，出来的就是史蒂夫或艾利克斯。</p>
+      <h2>公告和排行榜</h2>
+      <ul>
+        <li>界面顶部滚动的那行字是公告，有新公告进服会弹一次</li>
+        <li>排行榜同样是快照，真实余额看个人中心</li>
+      </ul>
 
-  <h3>菜单点了没反应</h3>
-  <p>Java 版传送类直接调服务端指令，服务器没开就提示不可用；商店、市场、邮件、签到是插件自己实现，点不动就是真有问题。网易版功能开关在「服务器设定」里，管理员关掉的点了不会有反应。</p>
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/shop" data-wk="wk-be-shop">系统商店</a><a href="#wiki/market" data-wk="wk-be-market">全球市场</a><a href="#wiki/land" data-wk="wk-be-land">领地</a><a href="#wiki/guild" data-wk="wk-be-guild">公会</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
 
-  <h3>签到 / 奖励领不了</h3>
-  <p>Java 版一天一次，北京时间 0 点换日；在线奖励要当天累计满 30 分钟。网易版签到能补签，奖励 7 天内有效，过期就领不到了。</p>
+    <article class="wk2-art" data-uid="wk-be-shop" data-group="be" data-ver="be" data-title="系统商店" data-desc="固定价格、买卖差价、限购规则和常见参考价">
+      <h1>系统商店</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">直接和服务器买卖，价格固定，不像玩家市场会浮动。</p>
 
-  <h3>领地和公会建不了</h3>
-  <p>这两个是网易版功能。领地默认只允许管理员或白名单玩家圈，先找管理员加白名单；公会创建要 10000 金币。</p>
+      <h2>买价与回收价</h2>
+      <p>每件商品都有买价和卖价，卖价就是回收价，通常只有买价的几分之一。买价和卖价差得多是故意的，别指望在商店里低买高卖赚差价。</p>
 
-  <h3>东西卖出去了没收到钱</h3>
-  <p>Java 版成交后钱自动进余额；网易版全球市场扣 10% 出售手续费，到手是成交价的九成。</p>
+      <h2>常见参考价</h2>
+      <table>
+        <tr><th>物品</th><th>买价</th><th>回收价</th></tr>
+        <tr><td>绿宝石</td><td>8</td><td>1.2</td></tr>
+        <tr><td>钻石</td><td>40</td><td>14</td></tr>
+        <tr><td>黑曜石</td><td>12.8</td><td>4.8</td></tr>
+        <tr><td>远古残骸</td><td>22.4</td><td>11.2</td></tr>
+      </table>
 
-  <h3>在哪提建议或报 Bug</h3>
-  <p>去 <a href="https://theslowtidefk.pages.dev/" target="_blank" rel="noopener">反馈站</a>，或 QQ 群 833470853。带上时间、你的 ID、所在版本（Java / 网易）和当时在做什么，能复现的最快修。</p>
-</section>
+      <h2>附魔书</h2>
+      <p>按等级定价：锋利 V 44.3、保护 IV 48、经验修补 55，每天限购 1 本。</p>
 
+      <h2>限购</h2>
+      <ul>
+        <li>分永久 / 每日 / 每周三种，买完等刷新，不会提前补</li>
+        <li>原木、矿物、农作物、稀有战利品都收，每种有自己的限购量</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/market" data-wk="wk-be-market">全球市场</a><a href="#wiki/be" data-wk="wk-be">网易版上手</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-be-market" data-group="be" data-ver="be" data-title="全球市场" data-desc="玩家交易的手续费、挂单上限和有效天数">
+      <h1>全球市场</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">玩家之间互相买卖，自己定价挂上去等别人来买。</p>
+
+      <h2>手续费</h2>
+      <table>
+        <tr><th>类型</th><th>成交后扣除</th><th>到手</th></tr>
+        <tr><td>出售单</td><td>10%</td><td>九成</td></tr>
+        <tr><td>收购单</td><td>15%</td><td>八成五</td></tr>
+      </table>
+      <p class="wk2-note">10% 是卖、15% 是买，方向别记反。</p>
+
+      <h2>挂单规则</h2>
+      <ul>
+        <li>出售最多同时挂 30 件，收购最多 5 件</li>
+        <li>单子最多挂 30 天</li>
+        <li>收购单没成交，手续费退回来</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/shop" data-wk="wk-be-shop">系统商店</a><a href="#wiki/faq" data-wk="wk-faq">常见问题</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-be-land" data-group="be" data-ver="be" data-title="领地" data-desc="圈地费用、每日维护费、欠费与回收规则">
+      <h1>领地</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">圈一块地，别人在里面不能随便挖、放、开箱子、按开关。</p>
+
+      <h2>费用</h2>
+      <table>
+        <tr><th>项目</th><th>价格</th></tr>
+        <tr><td>前 500 格</td><td>免费</td></tr>
+        <tr><td>超出部分</td><td>0.3 金币 / 格</td></tr>
+        <tr><td>每日维护费</td><td>0.01 金币 / 格 / 天</td></tr>
+        <tr><td>改名</td><td>1000 金币</td></tr>
+        <tr><td>转让给队友</td><td>3000 金币</td></tr>
+        <tr><td>传送到领地</td><td>50 金币</td></tr>
+      </table>
+
+      <h2>回收</h2>
+      <ul>
+        <li>余额不够会欠费，欠满 7 天领地就被收回</li>
+        <li>连续 20 天不上线，领地自动收回</li>
+        <li>自己拆掉领地，能退回七成圈地费</li>
+        <li>末地不能圈</li>
+      </ul>
+
+      <h2>数量和成员</h2>
+      <ul>
+        <li>一个人最多 5 块自己的领地</li>
+        <li>能加入 8 块别人的领地</li>
+        <li>每块领地最多 5 个成员</li>
+        <li>普通玩家圈地需要管理员先加白名单</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/guild" data-wk="wk-be-guild">公会</a><a href="#wiki/be" data-wk="wk-be">网易版上手</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-be-guild" data-group="be" data-ver="be" data-title="公会" data-desc="创建费用、等级人数、贡献币和欠费解散">
+      <h1>公会</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">几个人凑一起，升等级换更多位置。</p>
+
+      <h2>建会与改名</h2>
+      <ul>
+        <li>创建要 10000 金币</li>
+        <li>改名 1000 金币</li>
+        <li>公会名会显示在头顶、聊天和暂停菜单里</li>
+      </ul>
+
+      <h2>等级和人数</h2>
+      <table>
+        <tr><th>等级</th><th>人数上限</th></tr>
+        <tr><td>Lv1</td><td>3 人</td></tr>
+        <tr><td>Lv2</td><td>5 人</td></tr>
+        <tr><td>Lv3</td><td>10 人</td></tr>
+        <tr><td>Lv4</td><td>13 人</td></tr>
+        <tr><td>Lv5</td><td>15 人</td></tr>
+        <tr><td>Lv6</td><td>100 人</td></tr>
+      </table>
+
+      <h2>贡献币</h2>
+      <p>给公会交钱能换贡献币：每交 100 金币给 1 贡献币。</p>
+
+      <h2>其他</h2>
+      <ul>
+        <li>公会成员之间互相打不会掉血</li>
+        <li>公会钱不够会欠费，欠满 3 天自动解散，记得留钱</li>
+        <li>最多能提前交 30 天的费用</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/land" data-wk="wk-be-land">领地</a><a href="#wiki/be" data-wk="wk-be">网易版上手</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-be-sign" data-group="be" data-ver="be" data-title="签到和任务" data-desc="签到奖励、补签次数、四类任务与领奖规则">
+      <h1>签到和任务</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">每天上线点一下，任务做完记得回去领。</p>
+
+      <h2>签到</h2>
+      <ul>
+        <li>每天点一次就给，通常是金币袋 ×10</li>
+        <li>漏签能补，每月免费补 5 次，只能补本月已经过去的日期</li>
+        <li>累计签满 4 天、7 天、30 天各有额外奖励</li>
+        <li>奖励要自己去领，7 天内有效，过期作废</li>
+      </ul>
+
+      <h2>任务</h2>
+      <ul>
+        <li>分每日、每周、成长、活动四类</li>
+        <li>目前能看到的有：潮汐采集交 128 个原石、溪滩小息在线 30 分钟、溪滩狩猎击杀 15 只生物</li>
+        <li>做完不会自动发奖，得回任务页领</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/be" data-wk="wk-be">网易版上手</a><a href="#wiki/faq" data-wk="wk-faq">常见问题</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-be-misc" data-group="be" data-ver="be" data-title="抽奖、公告与自动交易" data-desc="游戏内抽奖、公告弹窗、回收箱与采购机">
+      <h1>抽奖、公告与自动交易</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">这三个是网易版里不用开口就能完成的事。</p>
+
+      <h2>抽奖</h2>
+      <ul>
+        <li>游戏内直接抽，可以跳过动画</li>
+        <li>抽出大奖会在全服播报</li>
+      </ul>
+
+      <h2>公告</h2>
+      <ul>
+        <li>有新公告，进服时会弹出来</li>
+        <li>没有未读就不弹，不会每次进服都挡一次</li>
+      </ul>
+
+      <h2>自动交易</h2>
+      <ul>
+        <li>自动回收箱：不要的东西丢进去直接换钱，不收手续费</li>
+        <li>自动采购机：设定要买什么，别人放进去自动成交，不收手续费</li>
+        <li>售货机：摆出来让别人自助买</li>
+        <li>一个人最多能放 8 台自动采购机</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/shop" data-wk="wk-be-shop">系统商店</a><a href="#wiki/market" data-wk="wk-be-market">全球市场</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-be-mods" data-group="be" data-ver="be" data-title="网易版模组" data-desc="7stars、JEI 按键、横扫之刃与新的末地">
+      <h1>网易版模组</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-be">网易</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">这些是网易版自带的东西，Java 版没有。</p>
+
+      <h2>7stars</h2>
+      <ul>
+        <li>连锁采集：挖一个方块，整条矿脉或整棵树一起掉</li>
+        <li>移动光源：拿着火把之类的，脚下自动照亮</li>
+        <li>一键整理：背包自动排好；一键合成点箭头会一次用光所有原料</li>
+        <li>小地图、投影、快速建造：建造和探索辅助</li>
+        <li>快速回血、自动替换：血低了自动吃，工具坏了自动换</li>
+        <li>耐久 / 伤害 / 血量 / 饱和度显示：屏幕角落实时数值</li>
+      </ul>
+      <p class="wk2-note">「跨存档保存」只有房主能改，一改全场生效；其余开关都是你自己管自己的。</p>
+
+      <h2>JEI 查配方</h2>
+      <table>
+        <tr><th>按键</th><th>作用</th></tr>
+        <tr><td><code>R</code></td><td>查手上物品能做什么</td></tr>
+        <tr><td><code>U</code></td><td>查手上物品怎么来的</td></tr>
+        <tr><td><code>退格</code></td><td>回上一页</td></tr>
+        <tr><td><code>Shift + 退格</code></td><td>回首页</td></tr>
+        <tr><td><code>A</code></td><td>把物品加进书签</td></tr>
+        <tr><td><code>Ctrl + F</code></td><td>搜索</td></tr>
+      </table>
+      <p>全套按键都能在「自定义模组按键映射」里改，不习惯就自己换。</p>
+
+      <h2>横扫之刃</h2>
+      <ul>
+        <li>疾跑和跳跃时也能横扫，空中下落也行</li>
+        <li>攻击范围默认 1.8 格，比原版宽</li>
+        <li>对所有物品生效，不只剑</li>
+      </ul>
+
+      <h2>新的末地</h2>
+      <ul>
+        <li>末地有特殊的树和地形，几个新群系里有新生物</li>
+        <li>末影龙死后，诅咒黑曜石会转化成 BOSS</li>
+        <li>末地有自己的环境粒子和天空雾效</li>
+      </ul>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/versions" data-wk="wk-ver">两个版本的区别</a><a href="#wiki/be" data-wk="wk-be">网易版上手</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <article class="wk2-art" data-uid="wk-faq" data-group="help" data-ver="both" data-title="常见问题" data-desc="绑定、菜单、金币、皮肤、领奖和反馈渠道">
+      <h1>常见问题</h1>
+      <div class="wk2-meta"><span class="wk2-tag ver-both">通用</span><span>更新 2026-11-19</span><span class="wk2-read"></span><button class="cp" type="button">复制链接</button></div>
+      <p class="lead">先在这里找，找不到再去反馈站。</p>
+
+      <h2 id="faq-bind">官网账号怎么和游戏角色绑定</h2>
+      <p>第一步，登录官网，打开「我的」页面，点「生成验证码」，页面上会出现一个 6 位码（例如 <code>A7K2M9</code>），10 分钟内有效。第二步，进服后在聊天栏输入 <code>/bind A7K2M9</code>（把码换成你自己的），游戏内提示绑定成功就完成了。第三步，回官网「我的」页点一次「刷新状态」，那里会显示角色头像和名字。</p>
+      <p class="wk2-note">验证码只用于一次绑定，用完作废；想换角色要先解绑，找管理员处理。</p>
+
+      <h2>网易版里找不到 /menu 菜单</h2>
+      <p>网易版没有 <code>/menu</code> 这种箱子界面，功能在游戏内的「服务器设定」里。这是两边实现不同，不是功能丢了。</p>
+
+      <h2>排行榜上的金币和我实际余额对不上</h2>
+      <p>榜单读的是定时上报的快照，不是实时余额，中间有时间差。个人中心里的数字才是真的。</p>
+
+      <h2>排行榜上的皮肤显示成史蒂夫</h2>
+      <p>官网用第三方皮肤站生成头像。非正版账号或正版默认皮肤，出来的就是史蒂夫或艾利克斯。</p>
+
+      <h2>菜单点了没反应</h2>
+      <p>Java 版传送类直接调服务端指令，服务器没开就提示不可用；商店、市场、邮件、签到是插件自己实现，点不动就是真有问题。网易版功能开关在「服务器设定」里，管理员关掉的点了不会有反应。</p>
+
+      <h2>签到 / 奖励领不了</h2>
+      <p>Java 版一天一次，北京时间 0 点换日；在线奖励要当天累计满 30 分钟。网易版签到能补签，奖励 7 天内有效，过期就领不到了。</p>
+
+      <h2>领地和公会建不了</h2>
+      <p>这两个是网易版功能。领地默认只允许管理员或白名单玩家圈，先找管理员加白名单；公会创建要 10000 金币。</p>
+
+      <h2>东西卖出去了没收到钱</h2>
+      <p>Java 版成交后钱自动进余额；网易版全球市场扣 10% 出售手续费，到手是成交价的九成。</p>
+
+      <h2>在哪提建议或报 Bug</h2>
+      <p>去 <a href="https://theslowtidefk.pages.dev/" target="_blank" rel="noopener">反馈站</a>，或 QQ 群 833470853。带上时间、你的 ID、所在版本（Java / 网易）和当时在做什么，能复现的最快修。</p>
+
+      <div class="wk2-tax"><b>相关条目</b><a href="#wiki/commands" data-wk="wk-cmds">Java 版指令</a><a href="#wiki/land" data-wk="wk-be-land">领地</a><a href="#wiki/market" data-wk="wk-be-market">全球市场</a></div>
+      <div class="wk2-pn" data-pn></div>
+    </article>
+
+    <div class="wk2-foot"><span>最后更新 2026-11-19</span><span>内容以服务器实际设置为准，改了这里会跟着改。</span></div>
+  </main>
+
+  <aside class="wk2-toc" id="wk2Toc"></aside>
 </div>
 </div>
+<div class="wk2-toast" id="wk2Toast"></div>
+<!--wk2:end--></section>
 
-<div class="wk-foot">
-  <span>最后更新：2026-11-19</span>
-  <span>内容以服务器实际设置为准，改了这里会跟着改。</span>
-</div>
-
-</div>
-</div>
-</section>
 
 <footer class="site-footer">
 
@@ -8327,10 +8591,11 @@ function searchUnits(){
   });
 
   
-  const wk=document.querySelectorAll('#wkMain .wk-sec');
+  const wk=document.querySelectorAll('#wk2Main .wk2-art');
   wk.forEach((sec,idx)=>{
-    if(!sec.id) return;
-    units.push({page:'wiki', elId:sec.id, text:sec.innerText, kind:'Wiki'});
+    var uid=sec.getAttribute('data-uid');
+    if(!uid) return;
+    units.push({page:'wiki', elId:uid, text:sec.innerText, kind:'Wiki'});
   });
 
   return units;
@@ -16915,43 +17180,320 @@ button{font-family:inherit;}
 })();
 </script>
 
-<script id="wiki-search">
+<script id="wiki-app">
 (function(){
-  function init(){
-    var q=document.getElementById('wkQ'),hint=document.getElementById('wkHint');
-    if(!q||q.__bound) return; q.__bound=true;
-    var secs=Array.prototype.slice.call(document.querySelectorAll('#wkMain .wk-sec'));
-    function norm(s){return String(s||'').toLowerCase();}
-    function run(){
-      var v=norm(q.value.trim());
-      if(!v){secs.forEach(function(s){s.style.display='';});hint.textContent='';return;}
-      var shown=0;
-      secs.forEach(function(s){
-        var hay=norm(s.getAttribute('data-kw')+' '+s.textContent);
-        var hit=hay.indexOf(v)>=0;
-        s.style.display=hit?'':'none';
-        if(hit)shown++;
-      });
-      hint.textContent=shown?('命中 '+shown+' 节'):'没有匹配的内容，换个词试试';
-    }
-    q.addEventListener('input',run);
-    q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
-  }
-  function tocInit(){
-    var toc=document.getElementById('wkToc');
-    if(!toc||toc.__bound) return; toc.__bound=true;
-    toc.addEventListener('click',function(e){
-      var a=e.target.closest('a'); if(!a) return;
-      var href=a.getAttribute('href')||''; if(href.charAt(0)!=='#') return;
-      var el=document.getElementById(href.slice(1)); if(!el) return;
-      e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'});
-      if(history.replaceState) history.replaceState(null,'',href);
+  var root=document.getElementById('wk2');
+  if(!root||root.__boot) return;
+  root.__boot=1;
+
+  var arts=[].slice.call(root.querySelectorAll('.wk2-art'));
+  var home=document.getElementById('wk2Home');
+  var nav=document.getElementById('wk2Nav');
+  var crumb=document.getElementById('wk2Crumb');
+  var toc=document.getElementById('wk2Toc');
+  var cards=document.getElementById('wk2Cards');
+  var recent=document.getElementById('wk2RecentBody');
+  var q=document.getElementById('wk2Q');
+  var res=document.getElementById('wk2Res');
+  var toast=document.getElementById('wk2Toast');
+  var side=document.getElementById('wk2Side');
+  var groups=[{id:'start',n:'开始之前'},{id:'java',n:'Java 版'},{id:'be',n:'网易版'},{id:'help',n:'帮助'}];
+  var alias={'wk-connect':'wk-start','wk-faq-bind':'wk-faq'};
+  var byId={},order=[],cur='',index=[],spyTimer=null;
+
+  arts.forEach(function(a,i){
+    byId[a.dataset.uid]=a;
+    order.push(a.dataset.uid);
+    var text=a.textContent.replace(/\s+/g,' ').trim();
+    index.push({uid:a.dataset.uid,title:a.dataset.title,ver:a.dataset.ver,group:a.dataset.group,desc:a.dataset.desc||'',text:text});
+    var r=a.querySelector('.wk2-read');
+    if(r) r.textContent='约 '+Math.max(1,Math.round(text.length/400))+' 分钟读完';
+    var no=0;
+    a.querySelectorAll('h2,h3').forEach(function(h){
+      if(!h.id) h.id=a.dataset.uid+'-'+no;
+      no++;
     });
+  });
+
+  function verName(v){ return v==='java'?'Java':v==='be'?'网易':'通用'; }
+
+  function buildNav(){
+    var html='';
+    groups.forEach(function(g){
+      var list=arts.filter(function(a){ return a.dataset.group===g.id; });
+      if(!list.length) return;
+      html+='<h4 data-g="'+g.id+'">'+g.n+'</h4><div data-gb="'+g.id+'">';
+      list.forEach(function(a){
+        html+='<a href="#wiki/'+a.dataset.uid.replace(/^wk-/,'')+'" data-uid="'+a.dataset.uid+'" data-ver="'+a.dataset.ver+'">'+a.dataset.title+'</a>';
+      });
+      html+='</div>';
+    });
+    nav.innerHTML=html;
   }
-  function boot(){ init(); tocInit(); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-  window.__wikiBoot=boot;
+
+  function buildHome(){
+    var h='';
+    groups.forEach(function(g){
+      var list=arts.filter(function(a){ return a.dataset.group===g.id; });
+      if(!list.length) return;
+      h+='<div class="wk2-card"><h3>'+g.n+'</h3><div class="cnt">'+list.length+' 个条目</div>';
+      list.forEach(function(a){
+        h+='<a href="#wiki/'+a.dataset.uid.replace(/^wk-/,'')+'" data-uid="'+a.dataset.uid+'">'+a.dataset.title+'<span>'+a.dataset.desc+'</span></a>';
+      });
+      h+='</div>';
+    });
+    cards.innerHTML=h;
+    var r='';
+    groups.forEach(function(g){
+      arts.filter(function(a){ return a.dataset.group===g.id; }).forEach(function(a){
+        r+='<tr><td><a href="#wiki/'+a.dataset.uid.replace(/^wk-/,'')+'" data-uid="'+a.dataset.uid+'">'+a.dataset.title+'</a></td><td>'+verName(a.dataset.ver)+'</td><td>'+a.dataset.desc+'</td></tr>';
+      });
+    });
+    if(recent) recent.innerHTML=r;
+  }
+
+  function navLink(uid){ return nav.querySelector('a[data-uid="'+uid+'"]'); }
+
+  function markNav(uid){
+    nav.querySelectorAll('a').forEach(function(a){ a.classList.toggle('on',a.dataset.uid===uid); });
+  }
+
+  function setCrumb(a){
+    var g=groups.filter(function(x){ return x.id===a.dataset.group; })[0];
+    crumb.innerHTML='<a href="#wiki">Wiki</a><span class="sep">/</span><a href="#wiki">'+(g?g.n:'')+'</a><span class="sep">/</span><b>'+a.dataset.title+'</b>';
+  }
+
+  function clearToc(){ toc.innerHTML=''; }
+
+  function buildToc(a){
+    var hs=[].slice.call(a.querySelectorAll('h2'));
+    var dt=a.querySelector('.wk2-dtoc');
+    if(dt) dt.remove();
+    if(!hs.length){ clearToc(); return; }
+    var links=hs.map(function(h){
+      var label=h.textContent.replace(/\s+/g,' ').trim();
+      return '<a href="#'+h.id+'" data-h="'+h.id+'">'+label+'</a>';
+    }).join('');
+    toc.innerHTML='<strong>本页目录</strong>'+links;
+    var det=document.createElement('details');
+    det.className='wk2-dtoc';
+    det.innerHTML='<summary></summary>'+links;
+    var meta=a.querySelector('.wk2-meta');
+    if(meta&&meta.nextSibling) a.insertBefore(det,meta.nextSibling);
+    else a.insertBefore(det,hs[0]);
+  }
+
+  function buildPager(a){
+    var box=a.querySelector('[data-pn]');
+    if(!box) return;
+    var i=order.indexOf(a.dataset.uid);
+    var p=order[i-1],n=order[i+1];
+    var h='';
+    if(p) h+='<a class="prev" href="#wiki/'+p.replace(/^wk-/,'')+'" data-uid="'+p+'"><span class="lb">上一篇</span><span class="nm">'+byId[p].dataset.title+'</span></a>'; else h+='<span></span>';
+    if(n) h+='<a class="next" href="#wiki/'+n.replace(/^wk-/,'')+'" data-uid="'+n+'"><span class="lb">下一篇</span><span class="nm">'+byId[n].dataset.title+'</span></a>';
+    box.innerHTML=h;
+  }
+
+  function scrollTop(){
+    var y=root.getBoundingClientRect().top+window.pageYOffset-57;
+    window.scrollTo({top:y<0?0:y});
+  }
+
+  function activate(){
+    var w=document.getElementById('wiki');
+    if(w&&!w.classList.contains('active')&&typeof window.switchPage==='function'){ window.switchPage('wiki'); return true; }
+    return false;
+  }
+
+  function open(uid,opts){
+    uid=alias[uid]||uid;
+    var a=byId[uid];
+    if(!a) return goHome();
+    var switched=activate();
+    cur=uid;
+    arts.forEach(function(x){ x.classList.toggle('on',x===a); });
+    home.classList.remove('on');
+    root.querySelector('.wk2-grid').classList.remove('is-home');
+    setCrumb(a);
+    buildToc(a);
+    buildPager(a);
+    markNav(uid);
+    document.title=a.dataset.title+' - 服务器 Wiki - The Slow Tide';
+    if(!(opts&&opts.keep)){ try{ history.replaceState(null,'','#wiki/'+uid.replace(/^wk-/,'')); }catch(e){} }
+    scrollTop();
+    if(switched) setTimeout(scrollTop,360);
+    if(opts&&opts.anchor){
+      var t=document.getElementById(opts.anchor);
+      if(t) setTimeout(function(){ t.scrollIntoView({block:'start'}); },60);
+    }
+    side.classList.remove('open');
+    spy();
+  }
+
+  function goHome(){
+    var switched=activate();
+    cur='';
+    arts.forEach(function(x){ x.classList.remove('on'); });
+    home.classList.add('on');
+    root.querySelector('.wk2-grid').classList.add('is-home');
+    crumb.innerHTML='<a href="#wiki">Wiki</a><span class="sep">/</span><b>首页</b>';
+    clearToc();
+    markNav('');
+    document.title='服务器 Wiki - The Slow Tide';
+    try{ history.replaceState(null,'','#wiki'); }catch(e){}
+    scrollTop();
+    if(switched) setTimeout(scrollTop,360);
+    side.classList.remove('open');
+  }
+
+  function spy(){
+    if(!cur) return;
+    var a=byId[cur];
+    if(!a) return;
+    var hs=[].slice.call(a.querySelectorAll('h2'));
+    if(!hs.length) return;
+    var top=window.pageYOffset+140,best=hs[0];
+    hs.forEach(function(h){ if(h.getBoundingClientRect().top+window.pageYOffset-120<=top) best=h; });
+    toc.querySelectorAll('a').forEach(function(x){ x.classList.toggle('on',x.dataset.h===best.id); });
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function snip(text,kw){
+    var i=text.toLowerCase().indexOf(kw);
+    if(i<0) return esc(text.slice(0,70));
+    var s=Math.max(0,i-24),e=Math.min(text.length,i+kw.length+54);
+    var out=esc((s>0?'…':'')+text.slice(s,i))+'<mark>'+esc(text.slice(i,i+kw.length))+'</mark>'+esc(text.slice(i+kw.length,e)+(e<text.length?'…':''));
+    return out;
+  }
+
+  function search(v){
+    var kw=v.toLowerCase();
+    var hits=index.filter(function(x){ return (x.text+' '+x.title).toLowerCase().indexOf(kw)>=0; });
+    if(!hits.length){
+      res.innerHTML='<div class="re">没有匹配的条目，换个词试试</div>';
+      res.classList.add('on');
+      return;
+    }
+    var html='';
+    hits.slice(0,8).forEach(function(x){
+      html+='<div class="ri" data-uid="'+x.uid+'"><div class="rt">'+esc(x.title)+'<em>'+verName(x.ver)+'</em></div><div class="rs">'+snip(x.text,kw)+'</div></div>';
+    });
+    if(hits.length>8) html+='<div class="re">还有 '+(hits.length-8)+' 条，输入更具体的词</div>';
+    res.innerHTML=html;
+    res.classList.add('on');
+  }
+
+  function hideRes(){ res.classList.remove('on'); }
+
+  function tip(msg){
+    toast.textContent=msg;
+    toast.classList.add('on');
+    clearTimeout(toast.__t);
+    toast.__t=setTimeout(function(){ toast.classList.remove('on'); },1600);
+  }
+
+  root.addEventListener('click',function(e){
+    var wl=e.target.closest('a[data-wk]');
+    if(wl){ e.preventDefault(); open(wl.dataset.wk); return; }
+    var link=e.target.closest('a[data-uid]');
+    if(link){
+      e.preventDefault();
+      open(link.dataset.uid);
+      nav.scrollIntoView&&0;
+      return;
+    }
+    var navA=e.target.closest('#wk2Nav a');
+    if(navA){ e.preventDefault(); open(navA.dataset.uid); return; }
+    var cardA=e.target.closest('#wk2Cards a,#wk2RecentBody a');
+    if(cardA){ e.preventDefault(); open(cardA.dataset.uid); return; }
+    var tocA=e.target.closest('#wk2Toc a,#wk2 .wk2-dtoc a');
+    if(tocA){
+      var id=tocA.getAttribute('href').slice(1);
+      var el=document.getElementById(id);
+      if(el){ e.preventDefault(); el.scrollIntoView({block:'start'}); }
+      return;
+    }
+    if(e.target.closest('.cp')){
+      var url=location.origin+location.pathname+'#wiki/'+cur.replace(/^wk-/,'');
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ tip('链接已复制'); },function(){ tip('复制失败，手动复制地址栏'); }); }
+      else tip('复制失败，手动复制地址栏');
+      return;
+    }
+    var ri=e.target.closest('#wk2Res .ri');
+    if(ri){ open(ri.dataset.uid); hideRes(); q.blur(); return; }
+  });
+
+  document.getElementById('wk2Filter').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]');
+    if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+    var f=b.dataset.f;
+    nav.querySelectorAll('a').forEach(function(a){
+      var ok=f==='all'||a.dataset.ver===f;
+      a.style.display=ok?'':'none';
+    });
+    groups.forEach(function(g){
+      var box=nav.querySelector('[data-gb="'+g.id+'"]');
+      var hd=nav.querySelector('h4[data-g="'+g.id+'"]');
+      if(!box) return;
+      var any=[].slice.call(box.querySelectorAll('a')).some(function(a){ return a.style.display!=='none'; });
+      box.style.display=any?'':'none';
+      if(hd) hd.style.display=any?'':'none';
+    });
+  });
+
+  q.addEventListener('input',function(){
+    var v=q.value.trim();
+    if(!v){ hideRes(); return; }
+    search(v);
+  });
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ q.value=''; hideRes(); q.blur(); }
+    if(e.key==='Enter'){
+      var first=res.querySelector('.ri');
+      if(first){ open(first.dataset.uid); hideRes(); }
+    }
+  });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.wk2-search')) hideRes(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)===false){
+      if(document.getElementById('wiki').classList.contains('active')){ e.preventDefault(); q.focus(); }
+    }
+  });
+
+  document.getElementById('wk2SBtn').addEventListener('click',function(){ side.classList.toggle('open'); });
+
+  window.addEventListener('scroll',function(){
+    if(spyTimer) return;
+    spyTimer=setTimeout(function(){ spyTimer=null; spy(); },120);
+  },{passive:true});
+
+  function route(){
+    var h=(location.hash||'').replace(/^#/,'');
+    if(h.indexOf('wiki/')===0){
+      var u='wk-'+h.slice(5);
+      open(u,{keep:true});
+    }else if(h==='wiki'){
+      goHome();
+    }else if(/^wk-/.test(h)){
+      var uid=alias[h]||h;
+      if(byId[uid]) open(uid,{keep:true,anchor:uid===h?null:h});
+    }
+  }
+
+  window.__wkOpen=function(uid){ open(uid); };
+
+  buildNav();
+  buildHome();
+  route();
+  window.addEventListener('hashchange',route);
+  window.addEventListener('load',function(){
+    var w=document.getElementById('wiki');
+    if(w&&w.classList.contains('active')) setTimeout(scrollTop,30);
+  });
 })();
+
 </script>
 
 <style id="fix-1119">
