@@ -17,7 +17,7 @@ jobs:
           curl -fsSL 'https://aka.doubaocdn.com/s/LqpGuEgb8f' -o wk-section.html
           curl -fsSL 'https://aka.doubaocdn.com/s/yr4q84jWdU' -o wk-style.css
           curl -fsSL 'https://aka.doubaocdn.com/s/HtmwTzuOcl' -o wk-app.js
-          curl -fsSL 'https://aka.doubaocdn.com/s/juVvVNaD5w' -o build_wiki.py
+          curl -fsSL 'https://aka.doubaocdn.com/s/cuFIIIVJiN' -o build_wiki.py
       - name: build
         run: python3 build_wiki.py index.html
       - name: commit
