@@ -15,7 +15,7 @@ jobs:
         run: |
           set -e
           curl -fsSL 'https://aka.doubaocdn.com/s/LqpGuEgb8f' -o wk-section.html
-          curl -fsSL 'https://aka.doubaocdn.com/s/pSY3tGBWjY' -o wk-style.css
+          curl -fsSL 'https://aka.doubaocdn.com/s/yr4q84jWdU' -o wk-style.css
           curl -fsSL 'https://aka.doubaocdn.com/s/HtmwTzuOcl' -o wk-app.js
           curl -fsSL 'https://aka.doubaocdn.com/s/juVvVNaD5w' -o build_wiki.py
       - name: build
@@ -25,5 +25,5 @@ jobs:
           git config user.name 'tst-bot'
           git config user.email 'tst-bot@users.noreply.github.com'
           git add index.html
-          git commit -m 'feat: wiki rebuild' || exit 0
+          git commit -m 'fix: wiki mobile grid' || exit 0
           git push
