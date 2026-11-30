@@ -8682,6 +8682,7 @@ function goToUnit(u,kw){
 
     else if(u.elId){ el=document.getElementById(u.elId)||document.querySelector('[data-uid="'+u.elId+'"]'); }
 
+    if(u.page==='wiki' && window.__wkOpen){ window.__wkOpen(u.elId); return; }
     if(u.page==='rule' && el){ scrollToSec(u.ruleSec); }
 
     else if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); }
