@@ -1,1 +1,1 @@
-{"url":"https://aka.doubaocdn.com/s/xu2ORVnbqv","versionCode":34,"versionName":"1.6.7","note":"1.6.7：原生部分完全回退到 1.6.3，只加一条首页账号刷新调用，登录状态仍会正确显示；加载动画带失败回退，出错不用。","force":false}
+{"url":"https://aka.doubaocdn.com/s/MDbVp5p5io","versionCode":35,"versionName":"1.7.0","note":"1.7.0：百宝箱新增「潮汐音乐」。内置 8 首纯音乐（潮起、灯塔、深空航线、盐与风、夜航、归港、城堡夜曲、旧日回声），支持导入音乐文件与整个文件夹，逐字歌词、队列、倍速、随机循环与后台播放。","force":false}
