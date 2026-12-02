@@ -17,18 +17,18 @@ jobs:
           while read -r ver url; do
             if [ -z "$ver" ]; then continue; fi
             case "$ver" in \#*) continue;; esac
-            if [ -z "$url" ]; then url="$ver"; ver=""; fi
+            if [ -z "$url" ]; then echo "bad line: $ver"; exit 1; fi
             echo "pull $ver $url"
             out="/tmp/apk-$ver.apk"
             curl -fL --retry 3 --retry-delay 2 -o "$out" "$url"
             test $(stat -c%s "$out") -gt 100000
-            if [ -n "$ver" ]; then
-              cp "$out" "TheSlowTide-v$ver.apk"
-            else
+            if [ "$ver" = "latest" ]; then
               cp "$out" "TheSlowTide.apk"
+            else
+              cp "$out" "TheSlowTide-v$ver.apk"
             fi
           done < sync-apk.txt
-          for f in TheSlowTide-v*.apk; do echo "$f $(stat -c%s "$f")"; done
+          ls -l TheSlowTide.apk TheSlowTide-v*.apk | tail -12
       - name: commit
         run: |
           git config user.name "tst-release-bot"
