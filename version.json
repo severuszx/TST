@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/STHZEa0zuA",
-  "versionCode": 52,
-  "versionName": "1.9.7",
-  "note": "1.9.7：修账号头像，主页/设置/个人中心读取官网头像与昵称；修每次启动都弹更新，只在远端版本高于本机时才提示；主页移除悬浮窗权限与导入说明入口；全局圆角统一；下载页顶部标出保存目录并支持复制路径。",
-  "force": false
+  "url": "https://aka.doubaocdn.com/s/AjS3PMEhzI",
+  "versionCode": 53,
+  "versionName": "1.9.8",
+  "note": "1.9.8：修 1.9.7 启动崩溃。主页移除悬浮窗/导入入口时，旧启动代码仍在找这两个按钮并给空对象绑定点击，已删掉这段绑定。其余头像、更新提示、圆角、下载目录修复保留。",
+  "force": true
 }
