@@ -15,7 +15,7 @@ jobs:
         run: |
           set -e
           while read -r ver url; do
-            [ -z "$ver" ] && continue
+            if [ -z "$ver" ]; then continue; fi
             case "$ver" in \#*) continue;; esac
             if [ -z "$url" ]; then url="$ver"; ver=""; fi
             echo "pull $ver $url"
@@ -34,6 +34,6 @@ jobs:
           git config user.name "tst-release-bot"
           git config user.email "release@theslowtide.local"
           git add TheSlowTide.apk 'TheSlowTide-v*.apk'
-          git diff --cached --quiet && echo 'no change' && exit 0
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
           git commit -m "sync apk from release pipeline"
           git push
