@@ -1,5 +1,5 @@
 {
-  "url": "https://aka.doubaocdn.com/s/hE9SrLECfQ",
+  "url": "https://aka.doubaocdn.com/s/mCW9b4OHaU",
   "versionCode": 56,
   "versionName": "1.9.11",
   "note": "1.9.11：月报按 ym 参数读取并支持切换月份；全站 401 统一退回登录；音乐修复假播放、错误态与通知栏曲目进度；更新检查多源取最高并排除已废弃的 2.0.0；下载器补通知与任务持久化；交易所、动态、排行榜、聊天、指令库、服务器面板、Wiki 搜索和服务器工具补齐；Pad 双栏继续用应用内布局。",
