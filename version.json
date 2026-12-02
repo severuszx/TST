@@ -1,5 +1,5 @@
 {
-  "url": "https://aka.doubaocdn.com/s/5P8O8PihWD",
+  "url": "https://aka.doubaocdn.com/s/KGAm7tQmgf",
   "versionCode": 48,
   "versionName": "1.9.3",
   "note": "1.9.3：下载工具整页重做，去掉大圆环和大卡片，改成左侧新建、右侧传输的紧凑工作区。镜像探测改为并发，5 秒连不上立刻换下一个，不再卡在连接中 0%。1.9.2 的分段引擎保留。",
