@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/Wh3UWQ3hkg",
-  "versionCode": 55,
-  "versionName": "1.9.10",
-  "note": "1.9.10：Pad 改为应用内双栏，不再调用系统分屏。百宝箱左分类右工具，Wiki 左目录右正文，公告左列表右详情，聊天左筛选右消息。Wiki、公约、隐私政策、用户协议、赞助全部原生，不再打开官网网页。去掉手机和 Pad 上的教程式标注。",
+  "url": "https://aka.doubaocdn.com/s/QMFSgIAETh",
+  "versionCode": 56,
+  "versionName": "1.9.11",
+  "note": "1.9.11：月报按 ym 参数读取并支持切换月份；全站 401 统一退回登录；音乐修复假播放、错误态与通知栏曲目进度；更新检查改为多源顺序回退；下载器补通知与任务持久化；交易所、动态、排行榜、聊天、指令库、服务器面板、Wiki 搜索和服务器工具补齐；Pad 双栏继续用应用内布局。",
   "force": true
 }
