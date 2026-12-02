@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/u7dhi2UiO6",
+  "url": "https://aka.doubaocdn.com/s/iUVKLlzlUM",
   "versionCode": 60,
   "versionName": "1.9.14",
-  "note": "1.9.14：MC 下载增加 Java / 基岩版切换，基岩版直接读取官方 Windows、Linux 与预览版服务端链接；自动操作改为前台保活，检查悬浮窗和无障碍权限后直接拉起 Minecraft，悬浮球不再被系统静默回收；下载页去掉旧纸色，保存位置移到底部，通知点开复用页面并支持取消；全局加载条换成潮汐波纹动画。",
+  "note": "1.9.14：MC 下载恢复 Java / 基岩版双标签，基岩版补齐客户端版本入口与官方 Windows、Linux、预览版服务端链接；自动操作改为前台保活，检查悬浮窗与无障碍权限后直接拉起 Minecraft；下载页去掉旧纸色，保存位置移到底部，通知点开复用页面并支持取消；全局加载条换成潮汐波纹动画。",
   "force": true
 }
