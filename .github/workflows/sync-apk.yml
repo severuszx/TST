@@ -11,20 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fetch apk
+      - name: fetch apks
         run: |
           set -e
-          URL="$(tr -d '\r\n ' < sync-apk.txt)"
-          echo "source: $URL"
-          curl -fL --retry 3 --retry-delay 2 -o /tmp/app.apk "$URL"
-          ls -l /tmp/app.apk
-          python3 - <<'PY'
-          import json, shutil
-          v = json.load(open('version.json'))['versionName']
-          shutil.copy('/tmp/app.apk', 'TheSlowTide.apk')
-          shutil.copy('/tmp/app.apk', 'TheSlowTide-v%s.apk' % v)
-          print('staged', v)
-          PY
+          while read -r ver url; do
+            [ -z "$ver" ] && continue
+            case "$ver" in \#*) continue;; esac
+            if [ -z "$url" ]; then url="$ver"; ver=""; fi
+            echo "pull $ver $url"
+            out="/tmp/apk-$ver.apk"
+            curl -fL --retry 3 --retry-delay 2 -o "$out" "$url"
+            test $(stat -c%s "$out") -gt 100000
+            if [ -n "$ver" ]; then
+              cp "$out" "TheSlowTide-v$ver.apk"
+            else
+              cp "$out" "TheSlowTide.apk"
+            fi
+          done < sync-apk.txt
+          for f in TheSlowTide-v*.apk; do echo "$f $(stat -c%s "$f")"; done
       - name: commit
         run: |
           git config user.name "tst-release-bot"
