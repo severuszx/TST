@@ -1,4 +1,5 @@
-latest https://aka.doubaocdn.com/s/8Deozu6MLU
+latest https://aka.doubaocdn.com/s/rue3RjhpWa
+1.9.12 https://aka.doubaocdn.com/s/rue3RjhpWa
 1.9.1 https://aka.doubaocdn.com/s/8Deozu6MLU
 1.9.0 https://aka.doubaocdn.com/s/tgcYXIVUYM
 1.8.0 https://aka.doubaocdn.com/s/mZHBhvne7F
