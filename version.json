@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/j4tBzNCK5l",
-  "versionCode": 58,
-  "versionName": "1.9.12",
-  "note": "1.9.12：更新检查不再硬编码 v1.5.12，失败不再误报“已是最新”，force 强制更新生效；关闭备份与明文流量，WebView 不再向任意域名附带登录 token；聊天输入固定在底部并自动滚底，退后台停止轮询；登录页补注册/找回入口；下载通知按任务区分并可取消；缓存拆成临时/音乐/已下载三项，音乐缓存 500MB 淘汰；月报限界并防串月；指令库缓存上次同步结果并标注来源；公告页合并 version.json 的版本说明；版本号统一到 1.9.12；百宝箱按用途重分五组、加搜索、最近使用，管理入口仅管理员可见；商店假兑换按钮改为主城 NPC 说明。",
+  "url": "https://aka.doubaocdn.com/s/WV0XdToPEq",
+  "versionCode": 59,
+  "versionName": "1.9.13",
+  "note": "1.9.13：底栏百宝箱与设置改为 MainActivity 内嵌面板，不再 startActivity；Pad 百宝箱复用全局导航，不再出现 190dp 分类栏；最近使用改存 5 条 JSON；Wiki 改为读取官网 13 篇线上文章并显示更新时间，离线保留上次缓存；下载分片带 If-Range/ETag 校验，安装前校验包名与 versionCode；兑换与投票改用账号维度 ID，抽奖关闭时隐藏剩余奖品；选区支持 ~ / ^ 相对坐标并限制 32768 格；崩溃日志 256KB 轮转并可在设置导出；登录 token 改用 Android Keystore AES-GCM 存储；NativePageActivity 改 4 线程池并在销毁时取消任务。",
   "force": true
 }
