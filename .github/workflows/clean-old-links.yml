@@ -1,0 +1,32 @@
+name: clean-old-links
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/clean-old-links.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip old apk links
+        run: |
+          python3 - <<'PY'
+          import re
+          p='index.html'
+          s=open(p,encoding='utf-8').read()
+          s2=re.sub(r'\n?\s*<p class="pf-hint"[^>]*>历史版本：.*?</p>', '', s, flags=re.S)
+          if s2!=s:
+              open(p,'w',encoding='utf-8').write(s2)
+              print('removed')
+          else:
+              print('nothing to remove')
+          PY
+      - name: Commit
+        run: |
+          git config user.name tst-bot
+          git config user.email bot@theslowtide.local
+          git add index.html
+          if git diff --cached --quiet; then echo clean; else git commit -m 'chore: 关闭官网往期版本下载' && git push; fi
