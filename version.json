@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/dtxODAfghN",
-  "versionCode": 43,
-  "versionName": "1.7.8",
-  "note": "1.7.8：修播放器打开后只剩顶栏和底栏、内容空白的问题。页面默认就把曲目画出来，脚本没跑起来也不会白屏；客户端没返回曲库、数据解析失败或超过五秒没读完时，顶部会说明原因并给重新载入。底色由偏绿改成中性炭黑，状态栏和导航栏同步。",
+  "url": "https://github.com/severuszx/TST/raw/main/TheSlowTide.apk",
+  "versionCode": 44,
+  "versionName": "1.8.0",
+  "note": "1.8.0：主题颜色可换，八个预设加一个自定义取色器，按钮、选中态和音乐播放器一起换；更新公告一条一个方框；播放器横屏改成左边封面右边信息与控制；修本地导入曲目的歌手和封面显示；安装包链接改走 GitHub 仓库。",
   "force": false
 }
