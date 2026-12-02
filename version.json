@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/AjS3PMEhzI",
-  "versionCode": 53,
-  "versionName": "1.9.8",
-  "note": "1.9.8：修 1.9.7 启动崩溃。主页移除悬浮窗/导入入口时，旧启动代码仍在找这两个按钮并给空对象绑定点击，已删掉这段绑定。其余头像、更新提示、圆角、下载目录修复保留。",
+  "url": "https://aka.doubaocdn.com/s/5CZRgwy6T5",
+  "versionCode": 54,
+  "versionName": "1.9.9",
+  "note": "1.9.9：Pad 不再放大手机页面。主壳改成左侧导航栏 + 右侧内容，百宝箱在 Pad 上支持长按工具并排打开（系统平行窗口），顶部可在“分屏/单页”之间切换。手机布局保持原样。",
   "force": true
 }
