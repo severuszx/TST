@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/QOToK3bYQq",
-  "versionCode": 47,
-  "versionName": "1.9.2",
-  "note": "1.9.2：下载器改成真正分段。GitHub 链接先走 ghfast 镜像，探测到 206 后按 4/8/16/32 线程各拉一段，不再单流；服务器返回 200 时直接复用探测连接写入，不再二次连接。 更新包改走豆包 CDN 直链，避开 GitHub 连接重置。 其余同 1.9.0。",
+  "url": "https://aka.doubaocdn.com/s/5P8O8PihWD",
+  "versionCode": 48,
+  "versionName": "1.9.3",
+  "note": "1.9.3：下载工具整页重做，去掉大圆环和大卡片，改成左侧新建、右侧传输的紧凑工作区。镜像探测改为并发，5 秒连不上立刻换下一个，不再卡在连接中 0%。1.9.2 的分段引擎保留。",
   "force": false
 }
