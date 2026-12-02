@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/ffzVkZbGTX",
+  "url": "https://aka.doubaocdn.com/s/Vagc9fBVRd",
   "versionCode": 55,
-  "versionName": "2.0.0",
-  "note": "2.0.0：Pad 改为应用内双栏，不再调用系统分屏。百宝箱左分类右工具，Wiki 左目录右正文，公告左列表右详情，聊天左筛选右消息。Wiki、公约、隐私政策、用户协议、赞助全部原生，不再打开官网网页。去掉手机和 Pad 上的教程式标注。",
+  "versionName": "1.9.10",
+  "note": "1.9.10：Pad 改为应用内双栏，不再调用系统分屏。百宝箱左分类右工具，Wiki 左目录右正文，公告左列表右详情，聊天左筛选右消息。Wiki、公约、隐私政策、用户协议、赞助全部原生，不再打开官网网页。去掉手机和 Pad 上的教程式标注。",
   "force": true
 }
