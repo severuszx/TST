@@ -1,5 +1,5 @@
 {
-  "url": "https://raw.githubusercontent.com/severuszx/TST/1786011363d1044c5d86432beed4313ca2119b99/TheSlowTide.apk",
+  "url": "https://raw.githubusercontent.com/severuszx/TST/4fa6a734b4f7e759724d65bcd81083311f39752b/TheSlowTide.apk",
   "versionCode": 45,
   "versionName": "1.9.0",
   "note": "1.9.0：下载器重做，任意链接可选 4/8/16/32 线程分段，圆形进度和实时速度，下完直接安装。 主页自动操作缩成普通入口。 设置新增界面布局，首次自动检测，也可手选手机版或 Pad 版。 皮肤查询修复 3D 模型只显示灰白的问题，贴图改走 https。 官网和客户端内的往期版本入口全部下架，只有管理员能在终端用调试码下载。",
