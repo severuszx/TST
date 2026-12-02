@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/KGAm7tQmgf",
-  "versionCode": 48,
-  "versionName": "1.9.3",
-  "note": "1.9.3：下载工具整页重做，去掉大圆环和大卡片，改成左侧新建、右侧传输的紧凑工作区。镜像探测改为并发，5 秒连不上立刻换下一个，不再卡在连接中 0%。1.9.2 的分段引擎保留。",
+  "url": "https://aka.doubaocdn.com/s/KzhozljYRc",
+  "versionCode": 49,
+  "versionName": "1.9.4",
+  "note": "1.9.4：全应用 UI 重做。主页、登录、设置、下载、内容页统一成纸色底、黑字、细线分隔、方角控件；去掉卡片阴影和页面滑入动效；主页重排并加四个快捷入口。下载器保留 1.9.2 的分段引擎和 1.9.3 的并发探测。",
   "force": false
 }
