@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.8.apk",
-  "versionCode": 69,
-  "versionName": "2.0.8",
-  "note": "2.0.8：百宝箱重排成五组——部署与指令、查资料、社区、账号与积分、说明与协议；每项副标题改成“用它做什么”的一句话，并带别名关键词，能搜 tps、uuid、传送这类词；空搜索不再只报“没有匹配”，改为热词直达；每组超过 6 项折叠为“展开其余 N 项”，先看常用的。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.9.apk",
+  "versionCode": 70,
+  "versionName": "2.0.9",
+  "note": "2.0.9：设置页重做——检查更新改原地出结果（检查中/已是最新/发现新版本·去更新/检查失败·再点重试），不再弹 toast；通知拆成“下载完成提醒”（可关）与“自动部署服务”（状态行，不可关）；三项权限进入页面实时读，未授予直接标红并可点；缓存三项显示体积并写清清理后果；下载目录复制后按钮变“已复制”1.5 秒。",
   "force": true,
   "size": 980293,
-  "sha256": "08fea584c87eb7e41da3472159acc02e9e71b440e6708e5daa7b73ff13be88aa"
+  "sha256": "7075ccbb229bfd2137dddbbf8bb9f79bef5832ff1f6a93f35910011e4e7daa94"
 }
