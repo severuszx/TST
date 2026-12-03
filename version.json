@@ -1,22 +1,25 @@
 {
-  "updated_at": "2026-12-03T22:14:00+08:00",
+  "updated_at": "2026-12-03T22:18:00+08:00",
+  "minVersion": 84,
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
     "versionName": "2.1.1",
     "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
     "force": false,
+    "minVersion": 84,
     "size": 1013133,
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-beta.apk",
-    "versionCode": 84,
-    "versionName": "2.2.0-beta8",
-    "note": "beta8：终端入口直接进黑底命令行，整页可点呼出键盘，不再有 PS TST> 独立输入框和 TST TERMINAL 卡片；账号 UID 不再显示 null。",
+    "versionCode": 85,
+    "versionName": "2.2.0-beta9",
+    "note": "beta9：强制更新改成独立整页（返回键无效）；设置页新增强调色三选，立即生效；版本信息增加 minVersion，低于底线的旧包会被拦到强制更新页。",
     "force": false,
-    "size": 1021325,
-    "sha256": "d9e6ca4b5f326382dbad747021e8c79de4b9b1cfb75ddcad1761f7c5d4667159"
+    "minVersion": 84,
+    "size": 1025421,
+    "sha256": "a5189778c4d45db84e796347daf00fb7bb0162c52f6e56d494f8b323c2beb6a6"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
