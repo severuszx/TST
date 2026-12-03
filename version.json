@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/Z67aotZVjy",
-  "versionCode": 66,
-  "versionName": "2.0.5",
-  "note": "2.0.5：全局网络层改为连接复用与同请求合并，失败自动重试一次；九个搜索框改防抖，不再每敲一个字重建整页；各页失败态统一成原因加重试；版本检查由四次串行请求改为两路并行，启动更快；Wiki 正文清掉残留 Markdown 星号；终端补回账号头像显示，并新增 avatar 命令。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.6.apk",
+  "versionCode": 67,
+  "versionName": "2.0.6",
+  "note": "2.0.6：安装包改由官网域名 /dl 下发，不再走助手网盘；Pad 端把底部三项导航改成左侧竖栏，Wiki 切成左列表右正文的平行视窗，正文字号与工具条和手机端一致；设置页新增独立意见反馈页，分类、标题、正文、联系方式直传站内反馈库，可在页内查自己的提交进度，不再跳外部站点。",
   "force": true
 }
