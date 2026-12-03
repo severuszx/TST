@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.12.apk",
-  "versionCode": 73,
-  "versionName": "2.0.12",
-  "note": "2.0.12：崩溃改为同步上报并列出现场。异常不再直接杀进程，会弹出“客户端崩溃了”页面并显示堆栈，可一键复制；同时先同步上报到服务器。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.13.apk",
+  "versionCode": 74,
+  "versionName": "2.0.13",
+  "note": "2.0.13：修掉启动崩溃。真因是已登录账号 UID 为空时首页卡片直接拿 null 调 length()，在 onResume 里抛 NPE。AccountStore.uid/avatar 改为永不返回 null，首页绘制包一层兜底。",
   "force": true,
   "size": 984389,
-  "sha256": "2b036d9ff08b86c221c208c541f4b531f8594046a3e5299c9856664923f4af03"
+  "sha256": "3a40f721c5e8cb8cc4f19e7c983467b4d04c1d7bbf110cc56e1198be74c66049"
 }
