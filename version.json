@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.14.apk",
-  "versionCode": 75,
-  "versionName": "2.0.14",
-  "note": "2.0.14：新增教程中心（六篇块级文本）、音符盒谱（音名转 setblock 与中继延时、17 音色试听）、我的文件（安装包与导出/导入集中管理）；树洞加 300 字计数与 7 天草稿；选区助手加常用方块选择器；下载器加 sha256 校验；首启隐私同意页；Uid 空值闪退已修。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.0.apk",
+  "versionCode": 76,
+  "versionName": "2.1.0",
+  "note": "2.1.0：新增调试码页（40 条：ver/dev/uid/net/diag/asset/files/crashlog/perm/float/a11y/ping/crash/wipe 等），其余条目一并打包。",
   "force": false,
-  "size": 992653,
-  "sha256": "091c8318c4ea36182f710333005da2ee6ba73da08d474b63771f9c2b90a54129"
+  "size": 1000845,
+  "sha256": "189b17292f0439b8c4a33fe051221c5283502976e38c19feb4a3b6acfdd42063"
 }
