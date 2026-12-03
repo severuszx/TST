@@ -1,13 +1,13 @@
 const MAP = {
+  'theslowtide-2.0.9.apk': 'https://aka.doubaocdn.com/s/bsUM2FhBNw',
   'theslowtide-2.0.8.apk': 'https://aka.doubaocdn.com/s/RYoVJnU393',
   'theslowtide-2.0.7.apk': 'https://aka.doubaocdn.com/s/NhJOdQoioN',
   'theslowtide-2.0.6.apk': 'https://aka.doubaocdn.com/s/fThSBfFFJf',
   'theslowtide-2.0.5.apk': 'https://aka.doubaocdn.com/s/Z67aotZVjy',
   'theslowtide-2.0.4.apk': 'https://aka.doubaocdn.com/s/4pKnHYAWyP',
   'theslowtide-2.0.3.apk': 'https://aka.doubaocdn.com/s/hP7YOLm5OZ',
-  'theslowtide-2.0.2.apk': 'https://aka.doubaocdn.com/s/nQkVVtiWUV',
-  'theslowtide.apk': 'https://aka.doubaocdn.com/s/RYoVJnU393',
-  'latest.apk': 'https://aka.doubaocdn.com/s/RYoVJnU393',
+  'theslowtide.apk': 'https://aka.doubaocdn.com/s/bsUM2FhBNw',
+  'latest.apk': 'https://aka.doubaocdn.com/s/bsUM2FhBNw',
 };
 
 export async function onRequestGet({ request, params }) {
