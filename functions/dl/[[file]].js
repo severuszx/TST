@@ -1,12 +1,12 @@
 const MAP = {
+  'theslowtide-2.0.13.apk': 'https://aka.doubaocdn.com/s/Enk0SasH91',
   'theslowtide-2.0.12.apk': 'https://aka.doubaocdn.com/s/DBkd6rWusf',
   'theslowtide-2.0.11.apk': 'https://aka.doubaocdn.com/s/xJpxjz7jhM',
   'theslowtide-2.0.10.apk': 'https://aka.doubaocdn.com/s/4pdzuw8MPB',
   'theslowtide-2.0.9.apk': 'https://aka.doubaocdn.com/s/bsUM2FhBNw',
   'theslowtide-2.0.8.apk': 'https://aka.doubaocdn.com/s/RYoVJnU393',
-  'theslowtide-2.0.7.apk': 'https://aka.doubaocdn.com/s/NhJOdQoioN',
-  'theslowtide.apk': 'https://aka.doubaocdn.com/s/DBkd6rWusf',
-  'latest.apk': 'https://aka.doubaocdn.com/s/DBkd6rWusf',
+  'theslowtide.apk': 'https://aka.doubaocdn.com/s/Enk0SasH91',
+  'latest.apk': 'https://aka.doubaocdn.com/s/Enk0SasH91',
 };
 
 function keyOf(params) {
@@ -24,10 +24,7 @@ function baseHeaders(key) {
 }
 
 export async function onRequestHead({ params }) {
-  const key = keyOf(params);
-  const src = MAP[key];
-  if (!src) return new Response(null, { status: 404 });
-  return new Response(null, { status: 200, headers: baseHeaders(key) });
+  return new Response(null, { status: 200, headers: baseHeaders(keyOf(params)) });
 }
 
 export async function onRequestGet({ params }) {
