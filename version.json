@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:51:00+08:00",
+  "updated_at": "2026-12-03T22:14:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -11,12 +11,12 @@
   },
   "beta": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-beta.apk",
-    "versionCode": 83,
-    "versionName": "2.2.0-beta7",
-    "note": "beta7：设置页更新通道改读真实通道状态（按安装包判定并随版本刷新）；终端页整页即命令行，点哪都能呼出键盘、光标自动落在提示符后，不再是底部独立输入框；卡片入口统一叫终端。",
+    "versionCode": 84,
+    "versionName": "2.2.0-beta8",
+    "note": "beta8：终端入口直接进黑底命令行，整页可点呼出键盘，不再有 PS TST> 独立输入框和 TST TERMINAL 卡片；账号 UID 不再显示 null。",
     "force": false,
     "size": 1021325,
-    "sha256": "cdb9126d7ed15160267141876b12e77adf4fcac1c07dbb422c3742ef3de3856f"
+    "sha256": "d9e6ca4b5f326382dbad747021e8c79de4b9b1cfb75ddcad1761f7c5d4667159"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
