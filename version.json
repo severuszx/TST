@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.11.apk",
-  "versionCode": 72,
-  "versionName": "2.0.11",
-  "note": "2.0.11：内置崩溃自报。启动失败不再只是黑屏退出，异常会直接上报到服务器并写入本地 crash.log。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.12.apk",
+  "versionCode": 73,
+  "versionName": "2.0.12",
+  "note": "2.0.12：崩溃改为同步上报并列出现场。异常不再直接杀进程，会弹出“客户端崩溃了”页面并显示堆栈，可一键复制；同时先同步上报到服务器。",
   "force": true,
   "size": 984389,
-  "sha256": "35f4fafba0161ad3c68dce90a97e5170bcb7c26ed8296932fb5efefd52efe48b"
+  "sha256": "2b036d9ff08b86c221c208c541f4b531f8594046a3e5299c9856664923f4af03"
 }
