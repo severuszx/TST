@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T02:10:00+08:00",
+  "updated_at": "2026-12-04T02:20:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta11.apk",
-    "versionCode": 87,
-    "versionName": "2.2.0-beta11",
-    "note": "beta11：Pad 侧栏补齐状态、公告、下载、音乐、交易所、排行、月报、树洞、个人九个入口；音乐新增音量滑杆，退出重进可继续上次进度。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta12.apk",
+    "versionCode": 88,
+    "versionName": "2.2.0-beta12",
+    "note": "beta12：Pad 侧栏补九个一级入口；音乐加音量滑杆，重进可继续上次曲目与进度；公告页按 version.json 自动生成当前版本条目，不再靠手写。",
     "force": false,
     "size": 1029517,
-    "sha256": "2be8ece19d2255ee4913df780ed037796b8c5e969634306842fd6f0c7e87b477"
+    "sha256": "7da9a1717ed284a32821e710b65372c42807f20fdfd2bf33aebd51bc65dd8f87"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
