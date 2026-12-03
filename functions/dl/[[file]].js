@@ -1,15 +1,12 @@
 const MAP = {
+  'theslowtide-2.0.12.apk': 'https://aka.doubaocdn.com/s/DBkd6rWusf',
   'theslowtide-2.0.11.apk': 'https://aka.doubaocdn.com/s/xJpxjz7jhM',
   'theslowtide-2.0.10.apk': 'https://aka.doubaocdn.com/s/4pdzuw8MPB',
   'theslowtide-2.0.9.apk': 'https://aka.doubaocdn.com/s/bsUM2FhBNw',
   'theslowtide-2.0.8.apk': 'https://aka.doubaocdn.com/s/RYoVJnU393',
   'theslowtide-2.0.7.apk': 'https://aka.doubaocdn.com/s/NhJOdQoioN',
-  'theslowtide-2.0.6.apk': 'https://aka.doubaocdn.com/s/fThSBfFFJf',
-  'theslowtide-2.0.5.apk': 'https://aka.doubaocdn.com/s/Z67aotZVjy',
-  'theslowtide-2.0.4.apk': 'https://aka.doubaocdn.com/s/4pKnHYAWyP',
-  'theslowtide-2.0.3.apk': 'https://aka.doubaocdn.com/s/hP7YOLm5OZ',
-  'theslowtide.apk': 'https://aka.doubaocdn.com/s/xJpxjz7jhM',
-  'latest.apk': 'https://aka.doubaocdn.com/s/xJpxjz7jhM',
+  'theslowtide.apk': 'https://aka.doubaocdn.com/s/DBkd6rWusf',
+  'latest.apk': 'https://aka.doubaocdn.com/s/DBkd6rWusf',
 };
 
 function keyOf(params) {
@@ -30,13 +27,7 @@ export async function onRequestHead({ params }) {
   const key = keyOf(params);
   const src = MAP[key];
   if (!src) return new Response(null, { status: 404 });
-  const h = baseHeaders(key);
-  try {
-    const up = await fetch(src, { method: 'HEAD', redirect: 'follow' });
-    const len = up.headers.get('content-length');
-    if (len) h.set('content-length', len);
-  } catch (e) {}
-  return new Response(null, { status: 200, headers: h });
+  return new Response(null, { status: 200, headers: baseHeaders(key) });
 }
 
 export async function onRequestGet({ params }) {
