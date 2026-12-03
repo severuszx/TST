@@ -1,4 +1,5 @@
-latest https://aka.doubaocdn.com/s/iUVKLlzlUM
+latest https://aka.doubaocdn.com/s/KWoq9YFSiC
+2.0.0 https://aka.doubaocdn.com/s/KWoq9YFSiC
 1.9.14 https://aka.doubaocdn.com/s/iUVKLlzlUM
 1.9.13 https://aka.doubaocdn.com/s/WV0XdToPEq
 1.9.12 https://aka.doubaocdn.com/s/j4tBzNCK5l
