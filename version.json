@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:46:00+08:00",
+  "updated_at": "2026-12-03T21:51:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -11,12 +11,12 @@
   },
   "beta": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-beta.apk",
-    "versionCode": 82,
-    "versionName": "2.2.0-beta5",
-    "note": "beta5：调试页重做为命令提示符（黑底等宽字、提示符回显、cls 清屏、未知命令按 cmd 报错）；通道状态改为按安装包版本判定，beta 包一律显示测试通道，设置页不再停在正式版；终端页测试通道下直接列全部调试码。",
+    "versionCode": 83,
+    "versionName": "2.2.0-beta7",
+    "note": "beta7：设置页更新通道改读真实通道状态（按安装包判定并随版本刷新）；终端页整页即命令行，点哪都能呼出键盘、光标自动落在提示符后，不再是底部独立输入框；卡片入口统一叫终端。",
     "force": false,
     "size": 1021325,
-    "sha256": "150b9e422d206af8c190cd3b9eef542be9939489af6db2d8a021fda595dc5ad6"
+    "sha256": "cdb9126d7ed15160267141876b12e77adf4fcac1c07dbb422c3742ef3de3856f"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
