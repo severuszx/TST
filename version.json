@@ -1,7 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.6.apk",
-  "versionCode": 67,
-  "versionName": "2.0.6",
-  "note": "2.0.6：安装包改由官网域名 /dl 下发，不再走助手网盘；Pad 端把底部三项导航改成左侧竖栏，Wiki 切成左列表右正文的平行视窗，正文字号与工具条和手机端一致；设置页新增独立意见反馈页，分类、标题、正文、联系方式直传站内反馈库，可在页内查自己的提交进度，不再跳外部站点。",
-  "force": true
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.7.apk",
+  "versionCode": 68,
+  "versionName": "2.0.7",
+  "note": "2.0.7：登录页的“注册账号”“忘记密码”不再跳到外部浏览器打开反馈站，改在客户端内嵌页打开，标题写明这一步做什么；子站入口“反馈站”改名为“账号中心”。本版同时带上 2.0.6 的 Pad 左侧导航、Wiki 平行视窗与页内意见反馈。",
+  "force": true,
+  "size": 980293,
+  "sha256": "f1628ba041106846c47dd46d1d15ab2068672672e6aea6ac9cbe06927f2d8245"
 }
