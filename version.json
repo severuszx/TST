@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.10.apk",
-  "versionCode": 71,
-  "versionName": "2.0.10",
-  "note": "2.0.10：修复打开设置/百宝箱时的闪退。移除了会与系统资源 id 撞车的控件 id、去掉了对运行中服务列表的读取、屏蔽两个面板里可能抛异常的调用；设置页与百宝箱改成单独兜底，万一再出错只会提示一句并写诊断日志，不会把应用带走。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.11.apk",
+  "versionCode": 72,
+  "versionName": "2.0.11",
+  "note": "2.0.11：内置崩溃自报。启动失败不再只是黑屏退出，异常会直接上报到服务器并写入本地 crash.log。",
   "force": true,
-  "size": 980293,
-  "sha256": "81137d6c65748dc2d486fce9eefc00bdf82a4dc429bc979cc1aef8ca8413bd66"
+  "size": 984389,
+  "sha256": "35f4fafba0161ad3c68dce90a97e5170bcb7c26ed8296932fb5efefd52efe48b"
 }
