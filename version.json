@@ -1,13 +1,11 @@
 {
-  "updated_at": "2026-12-03T22:18:00+08:00",
-  "minVersion": 84,
+  "updated_at": "2026-12-03T22:19:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
     "versionName": "2.1.1",
     "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
     "force": false,
-    "minVersion": 84,
     "size": 1013133,
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
@@ -15,9 +13,8 @@
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-beta.apk",
     "versionCode": 85,
     "versionName": "2.2.0-beta9",
-    "note": "beta9：强制更新改成独立整页（返回键无效）；设置页新增强调色三选，立即生效；版本信息增加 minVersion，低于底线的旧包会被拦到强制更新页。",
+    "note": "beta9：强制更新改成独立整页（返回键无效）；设置页新增强调色三选，立即生效。",
     "force": false,
-    "minVersion": 84,
     "size": 1025421,
     "sha256": "a5189778c4d45db84e796347daf00fb7bb0162c52f6e56d494f8b323c2beb6a6"
   },
