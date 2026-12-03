@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/nQkVVtiWUV",
-  "versionCode": 63,
-  "versionName": "2.0.2",
-  "note": "2.0.2：Wiki 详情改为完整原文 HTML 渲染，保留标题、段落、列表、表格、图片、视频和嵌入内容，字体统一为系统中文字体并重新排版；站内锚点不再把详情页跳回首页；2.0.1 已修复商城协议等页面未注册导致的闪退。",
+  "url": "https://aka.doubaocdn.com/s/hP7YOLm5OZ",
+  "versionCode": 64,
+  "versionName": "2.0.3",
+  "note": "2.0.3：Wiki 加分类筛选、最近阅读，详情页支持 A−/A+ 字号调节、回到顶部和一键打开官网原文；长标题顶栏不再挤压按钮。",
   "force": true
 }
