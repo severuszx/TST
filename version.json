@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.0.apk",
-  "versionCode": 76,
-  "versionName": "2.1.0",
-  "note": "2.1.0：新增调试码页（40 条：ver/dev/uid/net/diag/asset/files/crashlog/perm/float/a11y/ping/crash/wipe 等），其余条目一并打包。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
+  "versionCode": 77,
+  "versionName": "2.1.1",
+  "note": "2.1.1：修终端点开黑屏闪退（UID 空值）；恢复 Base64/JSON 入口；音符盒试听改逐音合成并新增试听曲谱；新增地图划分生成器；全部原生页补载入动画（顶部潮汐线淡入淡出 + 页面进场位移）；指令库加 Java/基岩/收藏筛选；调试码扩到 58 条。",
   "force": false,
-  "size": 1000845,
-  "sha256": "189b17292f0439b8c4a33fe051221c5283502976e38c19feb4a3b6acfdd42063"
+  "size": 1013133,
+  "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
 }
