@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.7.apk",
-  "versionCode": 68,
-  "versionName": "2.0.7",
-  "note": "2.0.7：登录页的“注册账号”“忘记密码”不再跳到外部浏览器打开反馈站，改在客户端内嵌页打开，标题写明这一步做什么；子站入口“反馈站”改名为“账号中心”。本版同时带上 2.0.6 的 Pad 左侧导航、Wiki 平行视窗与页内意见反馈。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.8.apk",
+  "versionCode": 69,
+  "versionName": "2.0.8",
+  "note": "2.0.8：百宝箱重排成五组——部署与指令、查资料、社区、账号与积分、说明与协议；每项副标题改成“用它做什么”的一句话，并带别名关键词，能搜 tps、uuid、传送这类词；空搜索不再只报“没有匹配”，改为热词直达；每组超过 6 项折叠为“展开其余 N 项”，先看常用的。",
   "force": true,
   "size": 980293,
-  "sha256": "f1628ba041106846c47dd46d1d15ab2068672672e6aea6ac9cbe06927f2d8245"
+  "sha256": "08fea584c87eb7e41da3472159acc02e9e71b440e6708e5daa7b73ff13be88aa"
 }
