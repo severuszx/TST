@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.13.apk",
-  "versionCode": 74,
-  "versionName": "2.0.13",
-  "note": "2.0.13：修掉启动崩溃。真因是已登录账号 UID 为空时首页卡片直接拿 null 调 length()，在 onResume 里抛 NPE。AccountStore.uid/avatar 改为永不返回 null，首页绘制包一层兜底。",
-  "force": true,
-  "size": 984389,
-  "sha256": "3a40f721c5e8cb8cc4f19e7c983467b4d04c1d7bbf110cc56e1198be74c66049"
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.14.apk",
+  "versionCode": 75,
+  "versionName": "2.0.14",
+  "note": "2.0.14：新增教程中心（六篇块级文本）、音符盒谱（音名转 setblock 与中继延时、17 音色试听）、我的文件（安装包与导出/导入集中管理）；树洞加 300 字计数与 7 天草稿；选区助手加常用方块选择器；下载器加 sha256 校验；首启隐私同意页；Uid 空值闪退已修。",
+  "force": false,
+  "size": 992653,
+  "sha256": "091c8318c4ea36182f710333005da2ee6ba73da08d474b63771f9c2b90a54129"
 }
