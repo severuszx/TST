@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/KWoq9YFSiC",
-  "versionCode": 61,
-  "versionName": "2.0.0",
-  "note": "2.0.0：全页面请求启用 gzip 与 6 线程加载，去掉启动时整页主题遍历；Wiki 改为完整保留标题、段落、列表、表格和目录，不再只显示摘要，并新增商城与赞助协议全文；聊天室重排为顶部频道筛选、消息气泡、底部输入条，轮询不再重复重建列表；设置改为完整面板，补账号、布局、更新、通知、三类缓存、下载目录、悬浮窗/无障碍/电池优化、协议、崩溃日志导出与版本信息；版本检查不再拦截 2.x。",
+  "url": "https://aka.doubaocdn.com/s/tYWFP6Uhxy",
+  "versionCode": 62,
+  "versionName": "2.0.1",
+  "note": "2.0.1：修复商城协议页未在 Manifest 注册导致的一点就闪退；同时补注册经济模拟器、物品查询、任务查询、日志、网站直达等页面，避免同一类 ActivityNotFoundException；保留 2.0.0 的全部加载、Wiki 全文、聊天室与设置改进。",
   "force": true
 }
