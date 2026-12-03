@@ -1,9 +1,9 @@
 {
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.9.apk",
-  "versionCode": 70,
-  "versionName": "2.0.9",
-  "note": "2.0.9：设置页重做——检查更新改原地出结果（检查中/已是最新/发现新版本·去更新/检查失败·再点重试），不再弹 toast；通知拆成“下载完成提醒”（可关）与“自动部署服务”（状态行，不可关）；三项权限进入页面实时读，未授予直接标红并可点；缓存三项显示体积并写清清理后果；下载目录复制后按钮变“已复制”1.5 秒。",
+  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.0.10.apk",
+  "versionCode": 71,
+  "versionName": "2.0.10",
+  "note": "2.0.10：修复打开设置/百宝箱时的闪退。移除了会与系统资源 id 撞车的控件 id、去掉了对运行中服务列表的读取、屏蔽两个面板里可能抛异常的调用；设置页与百宝箱改成单独兜底，万一再出错只会提示一句并写诊断日志，不会把应用带走。",
   "force": true,
   "size": 980293,
-  "sha256": "7075ccbb229bfd2137dddbbf8bb9f79bef5832ff1f6a93f35910011e4e7daa94"
+  "sha256": "81137d6c65748dc2d486fce9eefc00bdf82a4dc429bc979cc1aef8ca8413bd66"
 }
