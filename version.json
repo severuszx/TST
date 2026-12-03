@@ -1,7 +1,7 @@
 {
-  "url": "https://aka.doubaocdn.com/s/hP7YOLm5OZ",
-  "versionCode": 64,
-  "versionName": "2.0.3",
-  "note": "2.0.3：Wiki 加分类筛选、最近阅读，详情页支持 A−/A+ 字号调节、回到顶部和一键打开官网原文；长标题顶栏不再挤压按钮。",
+  "url": "https://aka.doubaocdn.com/s/Z67aotZVjy",
+  "versionCode": 66,
+  "versionName": "2.0.5",
+  "note": "2.0.5：全局网络层改为连接复用与同请求合并，失败自动重试一次；九个搜索框改防抖，不再每敲一个字重建整页；各页失败态统一成原因加重试；版本检查由四次串行请求改为两路并行，启动更快；Wiki 正文清掉残留 Markdown 星号；终端补回账号头像显示，并新增 avatar 命令。",
   "force": true
 }
