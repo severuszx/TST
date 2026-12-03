@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:20:00+08:00",
+  "updated_at": "2026-12-03T21:40:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -11,12 +11,12 @@
   },
   "beta": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-beta.apk",
-    "versionCode": 78,
-    "versionName": "2.2.0-beta1",
-    "note": "测试版：更新通道改为正式/测试双轨，终端输入 beta 开启测试通道；选区助手新增可拖动 3D 包围盒预览；月报新增存长图；调试码扩到 61 条。",
+    "versionCode": 79,
+    "versionName": "2.2.0-beta2",
+    "note": "测试版 beta2：调试码页重写为独立浅色页（不再套原生外壳、窗口底色固定浅灰，修纯黑底）；61 条码全部接真实动作（更新检查、HEAD 探测、远端版本、DNS、偏好清单、清缓存、跳页、演练崩溃）；分类页 sectionHost 空指针兜底。",
     "force": false,
-    "size": 1013133,
-    "sha256": "ac0a6a0f756435dfa539fcb89d6bbd9a0a51b391c0c4d68a8cdd336a219828f6"
+    "size": 1017229,
+    "sha256": "6c2675b144bfd166beb1ff3607fe632b172c6e06a808a9863501b525ab58861d"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
