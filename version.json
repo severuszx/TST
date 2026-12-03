@@ -1,8 +1,26 @@
 {
+  "updated_at": "2026-12-03T21:20:00+08:00",
+  "release": {
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
+    "versionCode": 77,
+    "versionName": "2.1.1",
+    "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
+    "force": false,
+    "size": 1013133,
+    "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
+  },
+  "beta": {
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-beta.apk",
+    "versionCode": 78,
+    "versionName": "2.2.0-beta1",
+    "note": "测试版：更新通道改为正式/测试双轨，终端输入 beta 开启测试通道；选区助手新增可拖动 3D 包围盒预览；月报新增存长图；调试码扩到 61 条。",
+    "force": false,
+    "size": 1013133,
+    "sha256": "ac0a6a0f756435dfa539fcb89d6bbd9a0a51b391c0c4d68a8cdd336a219828f6"
+  },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
   "versionName": "2.1.1",
-  "note": "2.1.1：修终端点开黑屏闪退（UID 空值）；恢复 Base64/JSON 入口；音符盒试听改逐音合成并新增试听曲谱；新增地图划分生成器；全部原生页补载入动画（顶部潮汐线淡入淡出 + 页面进场位移）；指令库加 Java/基岩/收藏筛选；调试码扩到 58 条。",
   "force": false,
   "size": 1013133,
   "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
