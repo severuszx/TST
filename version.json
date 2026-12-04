@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T04:20:00+08:00",
+  "updated_at": "2026-12-04T04:30:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta15.apk",
-    "versionCode": 91,
-    "versionName": "2.2.0-beta15",
-    "note": "beta15：指令库下线，换成基岩版命令助手（81 条本地内置，填参数直接复制）；启动预热常用接口，页面首开不再干等。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta16.apk",
+    "versionCode": 92,
+    "versionName": "2.2.0-beta16",
+    "note": "beta16：音符盒换成原版 17 种真实音色（不再用正弦合成），音高按比例重采样；命令助手与预热继续生效。",
     "force": false,
-    "size": 1041871,
-    "sha256": "fed926180cd8ef4ad0dc7b9b58fccf4919905b878861f2a035ef5bd8253fc483"
+    "size": 1665619,
+    "sha256": "224ddc16c6d39d42100544601b92302044e9aba4696aa948582ee18813dfdd4b"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
