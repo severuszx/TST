@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T02:05:00+08:00",
+  "updated_at": "2026-12-05T02:40:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta34.apk",
-    "versionCode": 110,
-    "versionName": "2.2.0-beta34",
-    "note": "beta34：修正平板宽屏 1300 版式缩放、页面底部灰底、磁贴/行/按钮逐个绑定行为，死键清零。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta35.apk",
+    "versionCode": 111,
+    "versionName": "2.2.0-beta35",
+    "note": "beta35：单 WebView 换页不再重建、自带返回栈、页签回顶、禁长按选择与双击缩放、平板按最短边判定、真实版本号与真实在线状态，旧控制台从清单和代码里删掉。",
     "force": false,
-    "size": 2409105,
-    "sha256": "717dd9d6f3a27e89f5c16453c1ef406d9562bd255955cd68365818fd8ffa9620"
+    "size": 2425489,
+    "sha256": "8a038b2ab9c121804e37d2e2e7c5fd97e0e35e7f5f46d9321cc2b94d043d6d22"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
