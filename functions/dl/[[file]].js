@@ -1,6 +1,7 @@
 const MAP = {
+  'theslowtide-2.2.0-beta19.apk': 'https://aka.doubaocdn.com/s/woyyClquBa',
+  'theslowtide-beta.apk': 'https://aka.doubaocdn.com/s/woyyClquBa',
   'theslowtide-2.2.0-beta18.apk': 'https://aka.doubaocdn.com/s/vtRnNfCjn0',
-  'theslowtide-beta.apk': 'https://aka.doubaocdn.com/s/vtRnNfCjn0',
   'theslowtide-2.2.0-beta17.apk': 'https://aka.doubaocdn.com/s/SqOp51Q16K',
   'theslowtide-2.2.0-beta16.apk': 'https://aka.doubaocdn.com/s/LZDkBQwhiT',
   'theslowtide-2.2.0-beta15.apk': 'https://aka.doubaocdn.com/s/RaSJ7EoY0E',
