@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T14:05:00+08:00",
+  "updated_at": "2026-12-04T19:20:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta22.apk",
-    "versionCode": 98,
-    "versionName": "2.2.0-beta22",
-    "note": "beta22：首启同意页补上《用户协议全文》与《隐私政策全文》两个按钮，点开就能在本机读全文；全站页面副标题改成样张里的具体说法，首页去掉多余入口、延迟改成实测，百宝箱分组改为进服/数据/社区/工具/我的与规则并带计数。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta23.apk",
+    "versionCode": 99,
+    "versionName": "2.2.0-beta23",
+    "note": "beta23：48 个页面的标题与副标题全部按样张重写，不再出现口号式引言；首页与服务器状态改成在线/TPS/延迟三格，延迟当场实测；空态、错态、提示语统一成人话；协议、隐私、公约、商城规则四份法律文本一字未改。",
     "force": false,
     "size": 1677907,
-    "sha256": "6fcf09287fb55569f8e6b7018e329bcbe2b2b0671da24f848d350d972ce8c190"
+    "sha256": "e6b167ab698e8e484275ecd00cf16a7ce57d3a3583a4cd955f8b373bc50389fd"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
