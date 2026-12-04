@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T02:30:00+08:00",
+  "updated_at": "2026-12-04T02:40:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta13.apk",
-    "versionCode": 89,
-    "versionName": "2.2.0-beta13",
-    "note": "beta13：悬浮窗与无障碍跳转失败时给出可复制的手动路径，不再只弹一句“系统没有设置页”；从系统设置返回后自动重读两项权限状态。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta14.apk",
+    "versionCode": 90,
+    "versionName": "2.2.0-beta14",
+    "note": "beta14：悬浮窗进度行改成人话——第 3/12 块、本块多少字、已粘贴几块；单块超 256 字直接提示拆开，不再只给一个 3/12。",
     "force": false,
     "size": 1029517,
-    "sha256": "a79fea2f36b6551a00a190ca9576466eb24628629c7d50d2acc65b88dcd7ea5d"
+    "sha256": "21818107721ae97cfe02555945cfbe3cade40b7b2fa3f6caa6c97212bf0c5c25"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
