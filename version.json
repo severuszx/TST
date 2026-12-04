@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T13:10:00+08:00",
+  "updated_at": "2026-12-04T13:30:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta20.apk",
-    "versionCode": 96,
-    "versionName": "2.2.0-beta20",
-    "note": "beta20：界面推倒重做。新首页只留账号一行、部署三项、在线/TPS/MSPT 三格与四个常用；百宝箱改两列 88px 单元并显示分组数量；Pad 左栏导航同步换成纸色底与白栏。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta21.apk",
+    "versionCode": 97,
+    "versionName": "2.2.0-beta21",
+    "note": "beta21：全部原生页换成统一的新骨架——顶栏 52dp、页标题只有一行、组标题纯文字带计数、卡片换成 14 圆角并合成分组卡；设置页改为整组白卡加细线分隔；登录页去掉品牌口号与红条；潮汐音乐整站改浅色纸面；强制更新页、同意页、弹窗同步。",
     "force": false,
     "size": 1673811,
-    "sha256": "c41a4b1f09e59c10dba8b7a8678bb42c39c832e768c23a35160456b390036da9"
+    "sha256": "c6f950cc32d84629abb80df337526e01b73db1a64f09311b1c272f43f0a22830"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
