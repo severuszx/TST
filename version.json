@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T19:20:00+08:00",
+  "updated_at": "2026-12-04T19:35:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta23.apk",
-    "versionCode": 99,
-    "versionName": "2.2.0-beta23",
-    "note": "beta23：48 个页面的标题与副标题全部按样张重写，不再出现口号式引言；首页与服务器状态改成在线/TPS/延迟三格，延迟当场实测；空态、错态、提示语统一成人话；协议、隐私、公约、商城规则四份法律文本一字未改。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta24.apk",
+    "versionCode": 100,
+    "versionName": "2.2.0-beta24",
+    "note": "beta24：删掉全部平板专用布局，两端统一走手机版；更新通道以本地开关为准，不再被版本名锁死；管理员等级改为向服务端核验后写入本地；首页《我的世界》改成真检测网易版并可直接跳官网。",
     "force": false,
-    "size": 1677907,
-    "sha256": "e6b167ab698e8e484275ecd00cf16a7ce57d3a3583a4cd955f8b373bc50389fd"
+    "size": 1669633,
+    "sha256": "1f99e373ee88ca054578980b9602dc072605a8e061503b51544a1965e03e106f"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
