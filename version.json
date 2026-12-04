@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T21:40:00+08:00",
+  "updated_at": "2026-12-04T22:05:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta27.apk",
-    "versionCode": 103,
-    "versionName": "2.2.0-beta27",
-    "note": "beta27：规则与协议合成一页四份摘要；树洞加排序、帖号与相对时间；举报分类型；申诉改成时间线；雪球菜单可增删项并预测块数；选区实时算体积；Base64 与 JSON 并成一页两个页签；皮肤记住最近查过的人。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta28.apk",
+    "versionCode": 104,
+    "versionName": "2.2.0-beta28",
+    "note": "beta28：修复明明装了网易版却显示没装（包名 com.netease.x19 及各渠道包；补包可见性声明）；排行榜改成前三 + 底部你的一行并算进前 30 还差多少；月报导出改叫导出长图。",
     "force": false,
-    "size": 1677825,
-    "sha256": "d40131b4f1eb2f5f3003f57a05bb55871cb5db101bf2ad257f79a8fcfa36a80d"
+    "size": 1681921,
+    "sha256": "2514abf2ab7e092825088a2ec7b8feacba0ed34ff0bba0d263e3f008b814b195"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
