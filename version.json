@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T04:45:00+08:00",
+  "updated_at": "2026-12-04T04:50:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta17.apk",
-    "versionCode": 93,
-    "versionName": "2.2.0-beta17",
-    "note": "beta17：命令助手改成输入式补全（/ 起手就列候选，选中直接填参数整条复制），支持本地/URL 导入命令包；音符盒加 BPM 节拍器与超出 64 格的截断提示。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta18.apk",
+    "versionCode": 94,
+    "versionName": "2.2.0-beta18",
+    "note": "beta18：修复导入命令包启用后不生效的问题；命令助手补全、命令包导入、音符盒节拍器一并带上。",
     "force": false,
     "size": 1665619,
-    "sha256": "b0bca286341fc680e7a8eb19ed766fc1e769ef330d5edfeb504016d5742a9d9e"
+    "sha256": "cf19a65143e292325332861863f3ab73011f7404a912405d676587b9507d1af1"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
