@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T23:40:00+08:00",
+  "updated_at": "2026-12-05T00:10:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta30.apk",
-    "versionCode": 106,
-    "versionName": "2.2.0-beta30",
-    "note": "beta30：界面改成直接由样张铺成，首页/百宝箱/设置/状态/公告/排行榜/月报/Wiki/规则等页面换成新样张版式；Pad 宽屏跟手机分开用样张的左侧导轨版。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta31.apk",
+    "versionCode": 107,
+    "versionName": "2.2.0-beta31",
+    "note": "beta31：样张直铺引擎修正图表宽度与字重，首页/百宝箱/设置/状态/公告/排行榜/月报/Wiki/规则换成样张版式，Pad 宽屏自动用左侧导轨版。",
     "force": false,
     "size": 1866359,
-    "sha256": "b3d84940a687a6a620ff57f46288c6964503b191dad924b2ee1b6ab1d0a9e146"
+    "sha256": "4a1e1732a078203951ee56546abd21563f8e6978d9bf60e87f9789c7ffe4c839"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
