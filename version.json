@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T22:05:00+08:00",
+  "updated_at": "2026-12-04T22:30:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta28.apk",
-    "versionCode": 104,
-    "versionName": "2.2.0-beta28",
-    "note": "beta28：修复明明装了网易版却显示没装（包名 com.netease.x19 及各渠道包；补包可见性声明）；排行榜改成前三 + 底部你的一行并算进前 30 还差多少；月报导出改叫导出长图。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta29.apk",
+    "versionCode": 105,
+    "versionName": "2.2.0-beta29",
+    "note": "beta29：首页的部署入口改指新的部署任务页，旧的控制台页不再有入口；部署页可建任务、按 268 字拆块、重跑失败块。",
     "force": false,
-    "size": 1681921,
-    "sha256": "2514abf2ab7e092825088a2ec7b8feacba0ed34ff0bba0d263e3f008b814b195"
+    "size": 1686017,
+    "sha256": "12782a18e8c33cd5eaf0c7cbd29927bb25c318a4a1b0627cc6ec67b706642291"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
