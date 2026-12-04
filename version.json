@@ -16,7 +16,7 @@
     "note": "beta30：界面改成直接由样张铺成，首页/百宝箱/设置/状态/公告/排行榜/月报/Wiki/规则等页面换成新样张版式；Pad 宽屏跟手机分开用样张的左侧导轨版。",
     "force": false,
     "size": 1866359,
-    "sha256": "b3d84940a687a6a6b4bb2cf8bcb9bf4e9dd47b8aa2c48c1c9b28cf34e6d5ad0c"
+    "sha256": "b3d84940a687a6a620ff57f46288c6964503b191dad924b2ee1b6ab1d0a9e146"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
