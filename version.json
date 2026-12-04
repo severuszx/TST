@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T20:05:00+08:00",
+  "updated_at": "2026-12-04T21:40:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta26.apk",
-    "versionCode": 102,
-    "versionName": "2.2.0-beta26",
-    "note": "beta26：管理员等级不再吃 30 秒缓存，进管理后台当场向服务端核一次；等级没拿到就下次再核，不会错把管理员当普通玩家。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta27.apk",
+    "versionCode": 103,
+    "versionName": "2.2.0-beta27",
+    "note": "beta27：规则与协议合成一页四份摘要；树洞加排序、帖号与相对时间；举报分类型；申诉改成时间线；雪球菜单可增删项并预测块数；选区实时算体积；Base64 与 JSON 并成一页两个页签；皮肤记住最近查过的人。",
     "force": false,
-    "size": 1669633,
-    "sha256": "ab9c827bcd2b9fb92d0ba0c1a20144fe18094282bcc644f737c24cffb0c25f66"
+    "size": 1677825,
+    "sha256": "d40131b4f1eb2f5f3003f57a05bb55871cb5db101bf2ad257f79a8fcfa36a80d"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
