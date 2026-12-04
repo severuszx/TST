@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T19:45:00+08:00",
+  "updated_at": "2026-12-04T20:05:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta25.apk",
-    "versionCode": 101,
-    "versionName": "2.2.0-beta25",
-    "note": "beta25：平板专用布局全删，两端统一手机版；更新通道听本地开关，不再被版本名锁死；管理员等级向服务端核验后写入；首页改成真检测网易版《我的世界》；顺手清掉“28 个功能”这种写死的数字。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta26.apk",
+    "versionCode": 102,
+    "versionName": "2.2.0-beta26",
+    "note": "beta26：管理员等级不再吃 30 秒缓存，进管理后台当场向服务端核一次；等级没拿到就下次再核，不会错把管理员当普通玩家。",
     "force": false,
     "size": 1669633,
-    "sha256": "d13b062229d30030f18d2a014fdf280689d4f5bdcab54bc15e5258133fec5da6"
+    "sha256": "ab9c827bcd2b9fb92d0ba0c1a20144fe18094282bcc644f737c24cffb0c25f66"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
