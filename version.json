@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T03:05:00+08:00",
+  "updated_at": "2026-12-05T03:10:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -16,7 +16,7 @@
     "note": "beta36：设置页接真（检查更新/清缓存/悬浮窗权限/无障碍跳转/真实版本与缓存占用），首页真实识别游戏安装与权限状态，启动失败直接显示错误而不是闪退。",
     "force": false,
     "size": 2519697,
-    "sha256": "123dda355159699db6136f6b71a5b34e1b2c1ba6a7a6d6d0a6b9c3d0f4b7f6ea"
+    "sha256": "123dda355159699db613190d9c0e649dcf9b719a0352c601a3578f03ffe2ccc4"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
