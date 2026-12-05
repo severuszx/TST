@@ -43,9 +43,19 @@ function tokenOf(request) {
   return (a.replace(/^Bearer\s+/i, '') || request.headers.get('x-tst-token') || '').trim();
 }
 
+const AUTH_BASE = 'https://theslowtidefk.pages.dev';
+
 async function nickOf(db, request) {
   const t = tokenOf(request);
   if (!t) return '';
+  try {
+    const r = await fetch(AUTH_BASE + '/api/me', { headers: { Authorization: 'Bearer ' + t } });
+    const d = await r.json();
+    if (d && d.ok) {
+      const n = String(d.nickname || (d.email || '').split('@')[0] || '').trim().slice(0, 24);
+      if (n) return n;
+    }
+  } catch (e) {}
   try {
     const r1 = await db.prepare('SELECT nick FROM sessions WHERE token=?').bind(t).first();
     if (r1 && r1.nick) return String(r1.nick);
