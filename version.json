@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T10:10:00+08:00",
+  "updated_at": "2026-12-05T10:14:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta39.apk",
-    "versionCode": 115,
-    "versionName": "2.2.0-beta39",
-    "note": "beta39：页面回到 beta36 原样，只做视觉统一（视图宽度自适应、圆角与间距对齐）；修复部署页打开即闪退。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta40.apk",
+    "versionCode": 116,
+    "versionName": "2.2.0-beta40",
+    "note": "beta40：页面回到 beta36 原样，只做视觉统一；修复部署页打开即闪退（按钮重复挂载）。",
     "force": false,
     "size": 2519697,
-    "sha256": "a14562c4874e787f61ad89d7e7d7cc0f03aa955372119bc09fed48487461665b"
+    "sha256": "e619ec2706b25e048c335c6bc19ccc2c44a80833ab4ab06bad43f59f39b590c2"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
