@@ -1,37 +1,22 @@
+// /login 与 /login.html 的 HTML 出口。只做两件事：
+// 1) 人机验证挂了的时候不把人锁在门外（后端已改成能验就验 + 限流兜底）；
+// 2) 验证没加载出来时，在提示区写清楚是网络拦了脚本。
+// 不往页面里塞第二套初始化脚本。
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const res = await context.env.ASSETS.fetch(new Request(url.toString(), context.request));
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('text/html')) return res;
   let html = await res.text();
-  const head = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>';
-  const box = '<div id="tsBox" style="display:flex;justify-content:center;margin:2px 0 12px"></div>';
-  const boot = `<script>
-(function(){
-var tsToken='',tsWidget=null;
-function renderTs(){
- if(!window.turnstile){setTimeout(renderTs,250);return;}
- if(tsWidget!==null)return;
- try{
-  tsWidget=turnstile.render('#tsBox',{sitekey:'0x4AAAAAAF87PD8Qrt_rOM15',theme:(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'),size:'flexible',callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});
- }catch(e){setTimeout(function(){tsWidget=null;renderTs();},500);}
-}
-function resetTs(){tsToken='';try{if(window.turnstile&&tsWidget!==null)turnstile.reset(tsWidget);}catch(e){}}
-var rawFetch=window.fetch;
-window.fetch=function(u,o){
- try{
-  if(o&&o.method==='POST'&&String(u).indexOf('https://theslowtidefk.pages.dev/api')===0&&o.body){
-   var b=JSON.parse(o.body);b.turnstile=tsToken||'';o=Object.assign({},o,{body:JSON.stringify(b)});
-  }
- }catch(e){}
- return rawFetch.call(window,u,o).then(function(r){resetTs();return r;},function(e){resetTs();throw e;});
-};
-renderTs();
-})();
-</script>`;
-  if (!html.includes('challenges.cloudflare.com/turnstile')) html = html.replace('</head>', head + '</head>');
-  if (!html.includes('id="tsBox"')) html = html.replace('<div class="view show" id="viewLogin">', box + '<div class="view show" id="viewLogin">');
-  html = html.replace('</body>', boot + '\n</body>');
+
+  const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
+  const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；不出来就输密码直接登'; renderTs(); return; }";
+  if (html.indexOf(oldBlock) >= 0) html = html.replace(oldBlock, newBlock);
+
+  const oldErr = "'error-callback':function(){ tsToken=''; }";
+  const newErr = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来，多半是网络拦了 challenges.cloudflare.com，换成流量或关掉代理再试；这次直接输密码也能登。'; } }";
+  if (html.indexOf(oldErr) >= 0) html = html.replace(oldErr, newErr);
+
   const h = new Headers(res.headers);
   h.set('content-type', 'text/html; charset=utf-8');
   h.set('cache-control', 'no-store');
