@@ -61,15 +61,15 @@
         + '<span class="vo-n">' + o.count + ' 票 · ' + pct + '%</span></div>'
         + '<div class="vo-bar"><i style="width:' + pct + '%"></i></div>'
         + '<div class="vo-s">' + esc(o.sub || '')
-        + (o.link ? ' <a class="vo-link" href="/watch/?b=' + encodeURIComponent(o.link) + '" data-bv="' + esc(o.link) + '">在官网看 ↗</a>' : '')
+        + (o.link ? ' <a class="vo-link" href="/watch/?b=' + encodeURIComponent(o.link) + '" data-bv="' + esc(o.link) + '">看视频</a>' : '')
         + '</div></div>';
     }
-    html += '<div class="v-foot">共 ' + p.total + ' 票' + (p.status === 'open' ? ' · 投完不能改' : ' · 这轮已收票') + '</div></div>';
+    html += '<div class="v-foot">共 ' + p.total + ' 票</div></div>';
     return html;
   }
 
   function paint() {
-    var html = '<p class="v-tip">' + (tok ? '一账号一票，投完不能改。' : '投票要登录账号，未登录只能看票数。') + '</p>';
+    var html = '<p class="v-tip">' + (tok ? '一人一票，投了就算数。' : '不投也能看结果，想投先去登录。') + '</p>';
     if (!polls.length) {
       body.innerHTML = '<p class="empty-hint">现在没有进行中的投票。</p>';
       return;
@@ -84,11 +84,11 @@
     fetch(API + 'list', opt)
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok) { body.innerHTML = '<p class="empty-hint">票数没读出来，刷新一下再试。</p>'; return; }
+        if (!d || !d.ok) { body.innerHTML = '<p class="empty-hint">票数没读出来，刷新再看。</p>'; return; }
         polls = d.polls || [];
         paint();
       })
-      .catch(function () { body.innerHTML = '<p class="empty-hint">票数没读出来，检查网络后刷新。</p>'; });
+      .catch(function (e) { body.innerHTML = '<p class="empty-hint">网络不通，刷新再看。</p>'; });
   }
 
   body.addEventListener('click', function (e) {
@@ -106,9 +106,9 @@
     var oid = row.getAttribute('data-oid');
     var cur = null;
     for (var i = 0; i < polls.length; i++) if (polls[i].id === poll) cur = polls[i];
-    if (cur && cur.status !== 'open') { toast('这项投票已经结束'); return; }
+    if (cur && cur.status !== 'open') { toast('这轮已经结束了'); return; }
     if (!tok) { location.href = '/login.html?next=' + encodeURIComponent('/index.html#vote'); return; }
-    if (cur && cur.mine) { toast('一账号一票，你已经投过了'); return; }
+    if (cur && cur.mine) { toast('这道你投过了'); return; }
     if (busy) return;
     busy = true;
     fetch(API + 'cast', {
@@ -119,12 +119,12 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         busy = false;
-        if (d && d.ok) { polls = d.polls || polls; paint(); toast(d.already ? '这票之前就记过了' : '记上了，一账号一票'); return; }
+        if (d && d.ok) { polls = d.polls || polls; paint(); toast(d.already ? '这票之前就记上了' : '投好了'); return; }
         if (d && d.error === 'login_required') { location.href = '/login.html?next=' + encodeURIComponent('/index.html#vote'); return; }
-        if (d && d.error === 'closed') { toast('这项投票已经结束'); load(); return; }
-        toast('没投上，稍后再试');
+        if (d && d.error === 'closed') { toast('这轮已经结束了'); load(); return; }
+        toast('没投上，过会儿再试');
       })
-      .catch(function () { busy = false; toast('网络断了，没投上'); });
+      .catch(function (e) { busy = false; toast('网络断了，没发出去'); });
   });
 
   load();

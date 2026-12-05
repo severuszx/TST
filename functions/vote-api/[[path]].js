@@ -9,7 +9,7 @@ const DDL = [
 const SEED = [
   {
     id: 'anim', title: '新版注册动画用哪套？', days: 7, sort: 0,
-    note: '五个参考做法都放在官网页里直接播，不用跳站。票最高的那套先做成服务器里的注册流程。',
+    note: '五段都看完再选。票最高的先做进注册流程，下个版本能玩到。',
     opts: [
       { oid: 'bv1', label: '[MCBE] MK-RPG 服务器开发日志 I 注册动画', sub: '镜头推进到角色创建，节奏最稳', link: 'BV1f3qUBfE8z' },
       { oid: 'bv2', label: '[MCBE] 全网最抽象的注册动画 教程', sub: '拆指令讲怎么复刻，照抄能跑', link: 'BV1pz4y1E7Up' },
@@ -20,7 +20,7 @@ const SEED = [
   },
   {
     id: 'dev', title: '下个版本先做什么？', days: 6, sort: 1,
-    note: '票数最高的一项进 2.2 的排期，落选项进备选池，下轮再投。',
+    note: '票最高的排进 2.2，没选上的留着下次再投。',
     opts: [
       { oid: 'nbs', label: '音符盒谱生成器', sub: '把 .nbs 转成命令方块序列', link: '' },
       { oid: 's3d', label: '3D 结构预览', sub: '部署前先看包围盒', link: '' },
@@ -35,6 +35,11 @@ const SEED = [
       { oid: 'no', label: '不加', sub: '先把现有的卡顿修好', link: '' },
     ],
   },
+];
+
+const COPY_FIX = [
+  ['anim', '五个参考做法都放在官网页里直接播，不用跳站。票最高的那套先做成服务器里的注册流程。', '五段都看完再选。票最高的先做进注册流程，下个版本能玩到。'],
+  ['dev', '票数最高的一项进 2.2 的排期，落选项进备选池，下轮再投。', '票最高的排进 2.2，没选上的留着下次再投。'],
 ];
 
 function nowSec() { return Math.floor(Date.now() / 1000); }
@@ -65,6 +70,21 @@ async function nickOf(db, request) {
     if (r2 && r2.nick) return String(r2.nick);
   } catch (e) {}
   return '';
+}
+
+async function fixCopy(db) {
+  try {
+    const rows = await db.prepare("SELECT id,note FROM vote_poll WHERE id IN ('anim','dev')").all();
+    const st = [];
+    ((rows && rows.results) || []).forEach(function (r) {
+      for (let i = 0; i < COPY_FIX.length; i++) {
+        if (COPY_FIX[i][0] === r.id && r.note === COPY_FIX[i][1]) {
+          st.push(db.prepare('UPDATE vote_poll SET note=? WHERE id=?').bind(COPY_FIX[i][2], r.id));
+        }
+      }
+    });
+    if (st.length) await db.batch(st);
+  } catch (e) {}
 }
 
 async function missing(db) {
@@ -120,6 +140,7 @@ export async function onRequestGet(context) {
   if (!db) return json({ ok: false, error: 'no_db', polls: [] }, 200, request);
   try {
     await ensure(db);
+    await fixCopy(db);
     const polls = await loadPolls(db, await nickOf(db, request));
     return json({ ok: true, polls: polls }, 200, request);
   } catch (e) {
