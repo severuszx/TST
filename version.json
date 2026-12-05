@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T18:12:00+08:00",
+  "updated_at": "2026-12-05T18:26:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta45.apk",
-    "versionCode": 121,
-    "versionName": "2.2.0-beta45",
-    "note": "beta45：投票页接上真票数，一账号一票，选项只写序号，视频在 APP 里看。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta46.apk",
+    "versionCode": 122,
+    "versionName": "2.2.0-beta46",
+    "note": "beta46：排行榜、月报、公告、状态、Wiki、赛事、动态、插件不再套静态网页，全部走原生页与真接口；去掉了假服务器地址和假插件清单；包体降到 1.7MB。",
     "force": false,
-    "size": 2523793,
-    "sha256": "833a04ca2a6b70e213c6d31ae8102f4fbf62372e3a284f3d9385f647ce125c59"
+    "size": 1734249,
+    "sha256": "c22fa7f76b1a214f7d2c571e3aabc2058b3e79f0c0ee9519b047d67ee42f7f05"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
