@@ -1,6 +1,7 @@
 const MAP = {
+  'theslowtide-2.2.0-beta42.apk': 'https://aka.doubaocdn.com/s/TBHCzGSTmG',
+  'theslowtide-beta.apk': 'https://aka.doubaocdn.com/s/TBHCzGSTmG',
   'theslowtide-2.2.0-beta41.apk': 'https://aka.doubaocdn.com/s/vroqVyjzzb',
-  'theslowtide-beta.apk': 'https://aka.doubaocdn.com/s/vroqVyjzzb',
   'theslowtide-2.2.0-beta40.apk': 'https://aka.doubaocdn.com/s/c7MVGqXaHh',
   'theslowtide-2.2.0-beta39.apk': 'https://aka.doubaocdn.com/s/N312jViEk9',
   'theslowtide-2.2.0-beta38.apk': 'https://aka.doubaocdn.com/s/4e9pFPQFmj',
@@ -52,11 +53,12 @@ function fileName(key) {
 
 export async function onRequestHead({ params }) {
   const key = keyOf(params);
+  const ok = !!MAP[key];
   const h = new Headers();
-  h.set('content-type', 'application/vnd.android.package-archive');
+  h.set('content-type', ok ? 'application/vnd.android.package-archive' : 'text/plain; charset=utf-8');
   h.set('content-disposition', 'attachment; filename="' + fileName(key) + '"');
-  h.set('cache-control', MAP[key] ? 'public, max-age=600' : 'no-store');
-  return new Response(null, { status: MAP[key] ? 200 : 404, headers: h });
+  h.set('cache-control', ok ? 'public, max-age=600' : 'no-store');
+  return new Response(null, { status: ok ? 200 : 404, headers: h });
 }
 
 export async function onRequestGet({ params }) {
