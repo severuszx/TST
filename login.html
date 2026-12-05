@@ -342,7 +342,7 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
         size:'flexible',
         callback:function(t){ tsToken=t; var h=document.getElementById('loginHint'); if(h&&h.textContent.indexOf('人机验证')>=0){h.textContent='';} },
         'expired-callback':function(){ tsToken=''; },
-        'error-callback':function(){ tsToken=''; }
+        'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来，多半是网络拦了 challenges.cloudflare.com。换流量或关代理再试；这次直接输密码也能登。'; } }
       });
     }catch(e){ setTimeout(function(){ tsWidget=null; renderTs(); },500); }
   }
@@ -500,7 +500,7 @@ function hideLoad(){var el=document.getElementById('glbLoad');if(el){el.style.di
       clearErr($('lc'), $('lcHint'));
       url=AUTH+'/verify'; body={email:email,code:code};
     }
-    if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }
+    if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；一直不出来就直接输密码登'; renderTs(); return; }
     var btn=$('loginBtn');
     btn.disabled=true; btn.innerHTML='<span class="spinner"></span>登录中…';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
