@@ -1,10 +1,49 @@
 const HTML_PATHS = new Set(['/', '/index.html']);
+const LOGIN_PATHS = new Set(['/login', '/login.html']);
 let CACHE = { key: '', html: '' };
+const LOGIN_CACHE = { key: '', html: '' };
+
+// 登录页：验证码挂了不把人锁在门外。后端已改成能验就验、验不到就靠 IP 限流兜。
+// 拿不到 token 时不再直接拦提交，只在提示区写清楚原因。
+function patchLogin(html) {
+  const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
+  const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；一直不出来就直接输密码登'; renderTs(); return; }";
+  const oldErr = "'error-callback':function(){ tsToken=''; }";
+  const newErr = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来，多半是网络拦了 challenges.cloudflare.com。换流量或关代理再试；这次直接输密码也能登。'; } }";
+  if (html.indexOf(oldBlock) >= 0) html = html.replace(oldBlock, newBlock);
+  if (html.indexOf(oldErr) >= 0) html = html.replace(oldErr, newErr);
+  return html;
+}
 
 export async function onRequest(context) {
   const { request, next } = context;
   let pathname = '/';
   try { pathname = new URL(request.url).pathname; } catch (e) {}
+
+  if (LOGIN_PATHS.has(pathname)) {
+    const res = await next();
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('text/html')) return res;
+    const tag = res.headers.get('etag') || '';
+    if (tag && LOGIN_CACHE.key === tag && LOGIN_CACHE.html) {
+      const hc = new Headers(res.headers);
+      hc.delete('content-length');
+      hc.set('cache-control', 'no-store');
+      return new Response(LOGIN_CACHE.html, { status: res.status, statusText: res.statusText, headers: hc });
+    }
+    try {
+      const html = patchLogin(await res.text());
+      const headers = new Headers(res.headers);
+      headers.delete('content-length');
+      headers.set('content-type', 'text/html; charset=utf-8');
+      headers.set('cache-control', 'no-store');
+      if (tag) LOGIN_CACHE = { key: tag, html: html };
+      return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
+    } catch (e) {
+      return res;
+    }
+  }
+
   if (!HTML_PATHS.has(pathname)) return next();
 
   const res = await next();
