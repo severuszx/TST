@@ -20,6 +20,7 @@
   var tabs = document.getElementById('voteTabs');
   if (tabs) tabs.style.display = 'none';
 
+  var API = (window.TST_VOTE_API || '/vote-api') + '/';
   var tok = '';
   try { tok = localStorage.getItem('tst_token') || ''; } catch (e) {}
   var polls = [], busy = false;
@@ -80,7 +81,7 @@
   function load() {
     var opt = { cache: 'no-store' };
     if (tok) opt.headers = { Authorization: 'Bearer ' + tok };
-    fetch('/api/vote/list', opt)
+    fetch(API + 'list', opt)
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok) { body.innerHTML = '<p class="empty-hint">票数没读出来，刷新一下再试。</p>'; return; }
@@ -110,7 +111,7 @@
     if (cur && cur.mine) { toast('一账号一票，你已经投过了'); return; }
     if (busy) return;
     busy = true;
-    fetch('/api/vote/cast', {
+    fetch(API + 'cast', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
       body: JSON.stringify({ poll: poll, oid: oid })

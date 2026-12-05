@@ -22,7 +22,7 @@ export async function onRequest(context) {
   try {
     let html = await res.text();
     if (html.indexOf('/vote-widget.js') < 0) {
-      html = html.replace('</head>', '<script src="/vote-widget.js" defer></script>\n</head>');
+      html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js" defer></script>\n</head>');
     }
     const headers = new Headers(res.headers);
     headers.delete('content-length');
