@@ -9,38 +9,19 @@ const DDL = [
 const SEED = [
   {
     id: 'anim', title: '新版注册动画用哪套？', days: 7, sort: 0,
-    note: '五段都看完再选。票最高的先做进注册流程，下个版本能玩到。',
+    note: '看完再投，票最高的先做进服务器。',
     opts: [
-      { oid: 'bv1', label: '[MCBE] MK-RPG 服务器开发日志 I 注册动画', sub: '镜头推进到角色创建，节奏最稳', link: 'BV1f3qUBfE8z' },
-      { oid: 'bv2', label: '[MCBE] 全网最抽象的注册动画 教程', sub: '拆指令讲怎么复刻，照抄能跑', link: 'BV1pz4y1E7Up' },
-      { oid: 'bv3', label: '某服务器的硬控注册', sub: '硬控式，几乎强制新手过一遍', link: 'BV1eBCKYWEbf' },
-      { oid: 'bv4', label: 'MC 服务器开发 4：注册动画及新手流程', sub: '开发视角串注册与新手引导', link: 'BV1mm3vz4E4P' },
-      { oid: 'bv5', label: '租赁服注册动画', sub: '轻量版，指令少一半', link: 'BV1KD8568EzQ' },
-    ],
-  },
-  {
-    id: 'dev', title: '下个版本先做什么？', days: 6, sort: 1,
-    note: '票最高的排进 2.2，没选上的留着下次再投。',
-    opts: [
-      { oid: 'nbs', label: '音符盒谱生成器', sub: '把 .nbs 转成命令方块序列', link: '' },
-      { oid: 's3d', label: '3D 结构预览', sub: '部署前先看包围盒', link: '' },
-      { oid: 'emoji', label: '聊天室表情包', sub: '贴图而不是 emoji', link: '' },
-    ],
-  },
-  {
-    id: 'server', title: '服务器周末加开第二服？', days: 5, sort: 2,
-    note: '人多时排队超过 8 分钟就一直有人问这事。',
-    opts: [
-      { oid: 'yes', label: '加开', sub: '周六日 19:00–23:00', link: '' },
-      { oid: 'no', label: '不加', sub: '先把现有的卡顿修好', link: '' },
+      { oid: 'bv1', label: '第一个', sub: '', link: 'BV1f3qUBfE8z' },
+      { oid: 'bv2', label: '第二个', sub: '', link: 'BV1pz4y1E7Up' },
+      { oid: 'bv3', label: '第三个', sub: '', link: 'BV1eBCKYWEbf' },
+      { oid: 'bv4', label: '第四个', sub: '', link: 'BV1mm3vz4E4P' },
+      { oid: 'bv5', label: '第五个', sub: '', link: 'BV1KD8568EzQ' },
     ],
   },
 ];
 
-const COPY_FIX = [
-  ['anim', '五个参考做法都放在官网页里直接播，不用跳站。票最高的那套先做成服务器里的注册流程。', '五段都看完再选。票最高的先做进注册流程，下个版本能玩到。'],
-  ['dev', '票数最高的一项进 2.2 的排期，落选项进备选池，下轮再投。', '票最高的排进 2.2，没选上的留着下次再投。'],
-];
+const ORD = ['第一个', '第二个', '第三个', '第四个', '第五个', '第六个'];
+const NOTE = '看完再投，票最高的先做进服务器。';
 
 function nowSec() { return Math.floor(Date.now() / 1000); }
 function tokenOf(request) {
@@ -72,15 +53,22 @@ async function nickOf(db, request) {
   return '';
 }
 
-async function fixCopy(db) {
+async function fixAll(db) {
   try {
-    const rows = await db.prepare("SELECT id,note FROM vote_poll WHERE id IN ('anim','dev')").all();
     const st = [];
-    ((rows && rows.results) || []).forEach(function (r) {
-      for (let i = 0; i < COPY_FIX.length; i++) {
-        if (COPY_FIX[i][0] === r.id && r.note === COPY_FIX[i][1]) {
-          st.push(db.prepare('UPDATE vote_poll SET note=? WHERE id=?').bind(COPY_FIX[i][2], r.id));
-        }
+    const drop = await db.prepare("SELECT COUNT(*) AS n FROM vote_poll WHERE id IN ('dev','server')").first();
+    if (drop && Number(drop.n) > 0) {
+      st.push(db.prepare("DELETE FROM vote_ballot WHERE poll IN ('dev','server')"));
+      st.push(db.prepare("DELETE FROM vote_opt WHERE poll IN ('dev','server')"));
+      st.push(db.prepare("DELETE FROM vote_poll WHERE id IN ('dev','server')"));
+    }
+    const p = await db.prepare("SELECT note FROM vote_poll WHERE id='anim'").first();
+    if (p && p.note !== NOTE) st.push(db.prepare('UPDATE vote_poll SET note=? WHERE id=?').bind(NOTE, 'anim'));
+    const opts = await db.prepare("SELECT oid,label,sub FROM vote_opt WHERE poll='anim' ORDER BY ord ASC").all();
+    ((opts && opts.results) || []).forEach(function (r, i) {
+      const want = ORD[i];
+      if (want && (r.label !== want || (r.sub || '') !== '')) {
+        st.push(db.prepare("UPDATE vote_opt SET label=?, sub='' WHERE poll='anim' AND oid=?").bind(want, r.oid));
       }
     });
     if (st.length) await db.batch(st);
@@ -140,7 +128,7 @@ export async function onRequestGet(context) {
   if (!db) return json({ ok: false, error: 'no_db', polls: [] }, 200, request);
   try {
     await ensure(db);
-    await fixCopy(db);
+    await fixAll(db);
     const polls = await loadPolls(db, await nickOf(db, request));
     return json({ ok: true, polls: polls }, 200, request);
   } catch (e) {

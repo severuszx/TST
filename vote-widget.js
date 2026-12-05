@@ -1,6 +1,6 @@
 (function () {
   if (document.getElementById('tst-vote-css')) return;
-  var css = "#voteCard{padding:18px 20px}\n#voteBody .v-tip{font-size:12.5px;color:var(--text-secondary);margin:0 0 14px;line-height:1.7}\n.v-card+.v-card{margin-top:18px;padding-top:18px;border-top:1px solid rgba(127,127,127,.16)}\n.v-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}\n.v-head b{font-size:15px}\n.v-st{font-size:12px;color:var(--text-secondary);border:1px solid rgba(127,127,127,.28);border-radius:999px;padding:1px 8px}\n.v-st.open{color:#1c7a45;border-color:rgba(28,122,69,.35)}\n.v-card p.v-note{margin:6px 0 10px;font-size:12.5px;line-height:1.7;color:var(--text-secondary)}\n.vo{padding:10px 0 6px;cursor:pointer;border-radius:8px}\n.vo:hover{background:rgba(127,127,127,.05)}\n.vo-top{display:flex;align-items:baseline;gap:10px;font-size:13.5px}\n.vo-l{flex:1;min-width:0}\n.vo-n{flex:0 0 auto;font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums}\n.vo-bar{height:6px;border-radius:3px;background:rgba(127,127,127,.16);overflow:hidden;margin-top:7px}\n.vo-bar i{display:block;height:100%;border-radius:3px;background:rgba(32,36,42,.7);transition:width .25s ease}\n.vo.me .vo-bar i{background:#1c7a45}\n.vo-s{margin-top:5px;font-size:12px;color:var(--text-secondary)}\n.vo-link{text-decoration:underline;color:inherit}\n.vo-me{font-style:normal;font-size:11px;color:#1c7a45;border:1px solid rgba(28,122,69,.35);border-radius:4px;padding:0 4px;margin-left:5px}\n.v-foot{margin-top:8px;font-size:12px;color:var(--text-secondary)}\n@media (prefers-color-scheme:dark){\n  .vo-bar i{background:rgba(229,229,231,.72)}\n  .vo.me .vo-bar i{background:#4ec98a}\n  .v-st.open{color:#4ec98a;border-color:rgba(78,201,138,.4)}\n  .vo-me{color:#4ec98a;border-color:rgba(78,201,138,.4)}\n}\n";
+  var css = "#voteCard{border:0!important;background:transparent!important;box-shadow:none!important;padding:0;scroll-margin-top:84px}\n#voteBody{max-width:840px}\n#voteBody .v-tip{font-size:12.5px;color:var(--text-secondary);margin:0 0 12px;line-height:1.7}\n.v-card{background:#fff;border:1px solid rgba(127,127,127,.16);border-radius:14px;padding:16px 18px 14px}\n.v-card+.v-card{margin-top:14px}\n.v-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}\n.v-head b{font-size:16px;font-weight:600;letter-spacing:-.01em}\n.v-st{font-size:11.5px;color:var(--text-secondary);border:1px solid rgba(127,127,127,.26);border-radius:999px;padding:1px 8px;line-height:1.7}\n.v-st.open{color:#1c7a45;border-color:rgba(28,122,69,.32)}\n.v-card p.v-note{margin:7px 0 4px;font-size:12.5px;line-height:1.7;color:var(--text-secondary)}\n.vo{background:rgba(127,127,127,.045);border:1px solid transparent;padding:10px 13px 9px;cursor:pointer;border-radius:10px;margin-top:8px}\n.vo:hover{background:rgba(127,127,127,.085)}\n.vo-top{font-size:13.5px;line-height:1.55}\n.vo-l{min-width:0}\n.vo-meter{display:flex;align-items:center;gap:10px;margin-top:7px}\n.vo-bar{flex:1;height:5px;border-radius:3px;background:rgba(127,127,127,.15);overflow:hidden}\n.vo-bar i{display:block;height:100%;border-radius:3px;background:rgba(32,36,42,.6);transition:width .25s ease}\n.vo-n{flex:0 0 auto;text-align:left;font-size:12px;line-height:1;color:var(--text-secondary);font-variant-numeric:tabular-nums}\n.vo.me .vo-bar i{background:#1c7a45}\n.vo.me{background:rgba(28,122,69,.07);border-color:rgba(28,122,69,.26)}\n.vo-s{margin-top:5px;font-size:12px;color:var(--text-secondary)}\n.vo-link{text-decoration:underline;color:inherit;margin-left:2px;white-space:nowrap}\n.vo-me{font-style:normal;font-size:11px;color:#1c7a45;border:1px solid rgba(28,122,69,.3);border-radius:4px;padding:0 4px;margin-left:6px}\n.v-foot{margin-top:10px;padding-top:9px;border-top:1px solid rgba(127,127,127,.12);font-size:11.5px;color:var(--text-secondary)}\n@media (prefers-color-scheme:dark){\n  .v-card{background:#18181b;border-color:rgba(255,255,255,.1)}\n  .vo{background:rgba(255,255,255,.05);border-color:transparent}\n  .vo:hover{background:rgba(255,255,255,.085)}\n  .vo-bar i{background:rgba(229,229,231,.7)}\n  .vo.me{background:rgba(78,201,138,.09);border-color:rgba(78,201,138,.3)}\n  .vo.me .vo-bar i{background:#4ec98a}\n  .v-st.open{color:#4ec98a;border-color:rgba(78,201,138,.38)}\n  .vo-me{color:#4ec98a;border-color:rgba(78,201,138,.38)}\n}\n";
   var st = document.createElement('style');
   st.id = 'tst-vote-css';
   st.textContent = css;
@@ -18,7 +18,7 @@
     nav.onclick = null;
   }
   var tabs = document.getElementById('voteTabs');
-  if (tabs) tabs.style.display = 'none';
+  if (tabs) tabs.remove();
 
   var API = (window.TST_VOTE_API || '/vote-api') + '/';
   var tok = '';
@@ -57,14 +57,16 @@
       var pct = p.total ? Math.round(o.count * 100 / p.total) : 0;
       var me = p.mine === o.oid;
       html += '<div class="vo' + (me ? ' me' : '') + '" data-poll="' + esc(p.id) + '" data-oid="' + esc(o.oid) + '">'
-        + '<div class="vo-top"><span class="vo-l">' + esc(o.label) + (me ? '<em class="vo-me">我投的</em>' : '') + '</span>'
-        + '<span class="vo-n">' + o.count + ' 票 · ' + pct + '%</span></div>'
-        + '<div class="vo-bar"><i style="width:' + pct + '%"></i></div>'
-        + '<div class="vo-s">' + esc(o.sub || '')
-        + (o.link ? ' <a class="vo-link" href="/watch/?b=' + encodeURIComponent(o.link) + '" data-bv="' + esc(o.link) + '">看视频</a>' : '')
+        + '<div class="vo-top"><span class="vo-l">' + esc(o.label) + (me ? '<em class="vo-me">我投的</em>' : '') + '</span></div>'
+        + '<div class="vo-meter"><div class="vo-bar"><i style="width:' + pct + '%"></i></div>'
+        + '<span class="vo-n">' + o.count + ' 票' + (p.total ? ' · ' + pct + '%' : '') + '</span></div>'
+        + (o.sub ? '<div class="vo-s">' + esc(o.sub) + '</div>' : '')
+        + '<div class="vo-s">'
+        + (o.link ? '<a class="vo-link" href="/watch/?b=' + encodeURIComponent(o.link) + '" data-bv="' + esc(o.link) + '">看这段</a>' : '')
         + '</div></div>';
     }
-    html += '<div class="v-foot">共 ' + p.total + ' 票</div></div>';
+    if (p.total) html += '<div class="v-foot">共 ' + p.total + ' 票</div>';
+    html += '</div>';
     return html;
   }
 

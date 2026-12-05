@@ -16,22 +16,18 @@ a{color:inherit}
 .top b{color:var(--text);font-weight:600}
 h1{font-size:24px;line-height:1.25;font-weight:600;margin:16px 0 6px;letter-spacing:-.01em}
 .lead{color:var(--sub);font-size:13px;margin:0 0 18px;max-width:760px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .meta{padding:13px 15px}
-.meta h2{font-size:15px;font-weight:600;margin:0 0 4px}
-.meta p{margin:0;font-size:12px;color:var(--sub)}
+.meta h2{font-size:15px;font-weight:600;margin:0}
+.meta p{margin:3px 0 0;font-size:12px;color:var(--sub)}
 .list{display:flex;flex-direction:column;gap:8px}
-.item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;font-size:13.5px}
 .item:hover{border-color:rgba(127,127,127,.5)}
 .item.on{border-color:var(--mark)}
-.item .n{font-size:11px;color:var(--sub);min-width:16px;padding-top:2px}
-.item .tx{display:block;min-width:0}
-.item .tt{display:block;font-size:13px;line-height:1.45}
-.item .src{display:block;font-size:11px;color:var(--sub);margin-top:3px}
 .note{font-size:12px;color:var(--sub);margin-top:12px;line-height:1.7}
 .note a{text-decoration:underline}
 .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--sub);font-size:13px}
@@ -42,7 +38,7 @@ h1{font-size:24px;line-height:1.25;font-weight:600;margin:16px 0 6px;letter-spac
 <div class="wrap">
   <div class="top"><a class="back" href="/">← 回官网</a> <span style="opacity:.5">/</span> <b>注册动画</b></div>
   <h1>新版注册动画</h1>
-  <p class="lead">五段参考，看中哪段回投票里点它。票最高的那套先做进服务器。</p>
+  <p class="lead">看中哪段，回投票里点它。</p>
 
   <div class="grid">
     <div class="stage">
@@ -57,11 +53,11 @@ h1{font-size:24px;line-height:1.25;font-weight:600;margin:16px 0 6px;letter-spac
 </div>
 <script>
 var CLIPS=[
-  {id:'BV1f3qUBfE8z', t:'[MCBE] MK-RPG 服务器开发日志 I 注册动画', s:'镜头推进到角色创建，节奏最稳'},
-  {id:'BV1pz4y1E7Up', t:'[MCBE] 全网最抽象的注册动画 教程', s:'拆指令讲怎么复刻，照抄能跑'},
-  {id:'BV1eBCKYWEbf', t:'某服务器的硬控注册', s:'硬控式，几乎强制新手过一遍'},
-  {id:'BV1mm3vz4E4P', t:'MC 服务器开发 4：注册动画及新手流程', s:'开发视角串注册与新手引导'},
-  {id:'BV1KD8568EzQ', t:'租赁服注册动画', s:'轻量版，指令少一半'}
+  {id:'BV1f3qUBfE8z', n:'第一个'},
+  {id:'BV1pz4y1E7Up', n:'第二个'},
+  {id:'BV1eBCKYWEbf', n:'第三个'},
+  {id:'BV1mm3vz4E4P', n:'第四个'},
+  {id:'BV1KD8568EzQ', n:'第五个'}
 ];
 var cur=(new URLSearchParams(location.search)).get('b')||CLIPS[0].id;
 function play(id){
@@ -69,19 +65,19 @@ function play(id){
   for(var i=0;i<CLIPS.length;i++) if(CLIPS[i].id===id) c=CLIPS[i];
   if(!c) c=CLIPS[0];
   document.getElementById('frame').innerHTML='<iframe src="https://player.bilibili.com/player.html?bvid='+c.id+'&page=1&high_quality=1&danmaku=0&autoplay=0" allowfullscreen scrolling="no"></iframe>';
-  document.getElementById('title').textContent=c.t;
-  document.getElementById('sub').textContent=c.s;
+  document.getElementById('title').textContent=c.n;
+  document.getElementById('sub').textContent=c.id;
   document.getElementById('origin').href='https://www.bilibili.com/video/'+c.id;
   var items=document.querySelectorAll('.item');
   for(var j=0;j<items.length;j++) items[j].className='item'+(items[j].getAttribute('data-id')===c.id?' on':'');
   try{ history.replaceState(null,'','?b='+c.id); }catch(e){}
 }
 var list=document.getElementById('list');
-CLIPS.forEach(function(c,i){
+CLIPS.forEach(function(c){
   var b=document.createElement('button');
   b.className='item';
   b.setAttribute('data-id',c.id);
-  b.innerHTML='<span class="n">'+(i+1)+'</span><span class="tx"><span class="tt">'+(c.t)+'</span><span class="src">'+(c.s)+'</span></span>';
+  b.textContent=c.n;
   b.onclick=function(){ play(c.id); };
   list.appendChild(b);
 });
