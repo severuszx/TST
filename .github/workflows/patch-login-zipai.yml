@@ -1,0 +1,45 @@
+name: patch-login-zipai
+
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-login-zipai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch login.html
+        run: |
+          python3 - <<'PY'
+          import io, sys
+          p = 'login.html'
+          s = io.open(p, encoding='utf-8').read()
+          old = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }"
+          new = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；一直不出来就直接输密码登'; renderTs(); return; }"
+          if old in s:
+              s = s.replace(old, new)
+          else:
+              if '__tsDown' not in s:
+                  print('target block not found')
+                  sys.exit(2)
+          old_err = "'error-callback':function(){ tsToken=''; }"
+          new_err = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来，多半是网络拦了 challenges.cloudflare.com。换流量或关代理再试；这次直接输密码也能登。'; } }"
+          if old_err in s:
+              s = s.replace(old_err, new_err)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'tst-bot'
+          git config user.email 'bot@theslowtide.local'
+          git add login.html
+          if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+          git commit -m '登录页：验证码没加载出来时不再拦住登录'
+          git push
