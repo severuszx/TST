@@ -46,27 +46,41 @@ function keyOf(params) {
   return String(Array.isArray(raw) ? raw.join('/') : raw).toLowerCase().replace(/^\/+/, '');
 }
 
-function baseHeaders(key) {
-  const h = new Headers();
-  h.set('content-type', 'application/vnd.android.package-archive');
-  h.set('content-disposition', 'attachment; filename="' + key.replace('theslowtide', 'TheSlowTide') + '"');
-  h.set('cache-control', 'public, max-age=600');
-  h.set('access-control-allow-origin', '*');
-  return h;
+function fileName(key) {
+  return key.replace('theslowtide', 'TheSlowTide');
 }
 
 export async function onRequestHead({ params }) {
-  return new Response(null, { status: 200, headers: baseHeaders(keyOf(params)) });
+  const key = keyOf(params);
+  const h = new Headers();
+  h.set('content-type', 'application/vnd.android.package-archive');
+  h.set('content-disposition', 'attachment; filename="' + fileName(key) + '"');
+  h.set('cache-control', MAP[key] ? 'public, max-age=600' : 'no-store');
+  return new Response(null, { status: MAP[key] ? 200 : 404, headers: h });
 }
 
 export async function onRequestGet({ params }) {
   const key = keyOf(params);
   const src = MAP[key];
-  if (!src) return new Response(JSON.stringify({ ok: false, error: 'not_found', file: key }), { status: 404, headers: { 'content-type': 'application/json' } });
+  if (!src) {
+    return new Response('没有这个安装包：' + key + '\n去 https://theslowtide.pages.dev 拿最新版。', {
+      status: 404,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
   const up = await fetch(src, { method: 'GET', redirect: 'follow' });
-  if (!up.ok) return new Response(JSON.stringify({ ok: false, error: 'upstream_' + up.status }), { status: 502, headers: { 'content-type': 'application/json' } });
-  const h = baseHeaders(key);
-  const len = up.headers.get('content-length');
-  if (len) h.set('content-length', len);
-  return new Response(up.body, { status: 200, headers: h });
+  if (!up.ok) {
+    return new Response('源站没给包（' + up.status + '），稍后重试。', {
+      status: 502,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+  const buf = new Uint8Array(await up.arrayBuffer());
+  const h = new Headers();
+  h.set('content-type', 'application/vnd.android.package-archive');
+  h.set('content-disposition', 'attachment; filename="' + fileName(key) + '"');
+  h.set('cache-control', 'public, max-age=600');
+  h.set('access-control-allow-origin', '*');
+  h.set('content-length', String(buf.length));
+  return new Response(buf, { status: 200, headers: h });
 }
