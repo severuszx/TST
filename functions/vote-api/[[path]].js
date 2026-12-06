@@ -109,7 +109,7 @@ const SEED = [
 const ORD = ['第一个', '第二个', '第三个', '第四个', '第五个', '第六个'];
 const ANIM_NOTE = '看完再投，票最高的先做进服务器。';
 
-const HARD_END = { srvopen: 1796545140, srvtype: 1796545140, srvmode: 1796545140 };
+const HARD_END = { srvopen: 1796545800, srvtype: 1796545800, srvmode: 1796545800 };
 
 function nowSec() { return Math.floor(Date.now() / 1000); }
 function endOf(p) {
