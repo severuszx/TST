@@ -68,9 +68,342 @@
     DK+' .vg.me{border-color:rgba(78,201,138,.5)}',
     DK+' .v-btn{background:#e5e5e7;color:#18181b}',
     DK+' .v-form input[type=text],'+DK+' .v-form textarea{background:#111114;border-color:rgba(255,255,255,.16)}'
-  ].join('\\n');
+  ].join(String.fromCharCode(10));
   var st = document.createElement('style');
   st.id = 'tst-vote-css';
   st.textContent = css;
   document.head.appendChild(st);
+})();
+
+(function () {
+  var body = document.getElementById('voteBody');
+  if (!body) return;
+  body.setAttribute('data-ready', '1');
+
+  var nav = document.querySelector('[data-nav="vote"]');
+  if (nav) {
+    nav.classList.remove('nav-disabled');
+    nav.removeAttribute('title');
+    nav.onclick = null;
+  }
+  var tabs = document.getElementById('voteTabs');
+  if (tabs) tabs.remove();
+
+  var API = (window.TST_VOTE_API || '/vote-api').replace(/\/$/, '') + '/';
+  var tok = '';
+  try { tok = localStorage.getItem('tst_token') || ''; } catch (e) {}
+
+  var polls = [];
+  var busy = false;
+  var formOpen = {};
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('tstToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'tstToast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:9999;padding:11px 18px;border-radius:10px;background:rgba(24,32,48,.92);color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:opacity .16s ease;pointer-events:none;max-width:80vw;text-align:center';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () { t.style.opacity = '0'; }, 2400);
+  }
+
+  function loginUrl() {
+    return '/login.html?next=' + encodeURIComponent('/index.html#vote');
+  }
+
+  function gridHtml(p) {
+    var html = '<div class="v-grid">';
+    for (var i = 0; i < p.opts.length; i++) {
+      var o = p.opts[i];
+      var pct = p.total ? Math.round(o.count * 100 / p.total) : 0;
+      var me = p.mine === o.oid;
+      html += '<div class="vg' + (me ? ' me' : '') + '" data-poll="' + esc(p.id) + '" data-oid="' + esc(o.oid) + '">';
+      if (o.img) {
+        html += '<img class="vg-img" src="' + esc(o.img) + '" alt="' + esc(o.label) + '" loading="lazy" data-big="' + esc(o.img) + '">';
+      } else {
+        html += '<div class="vg-no">没配图</div>';
+      }
+      html += '<div class="vg-info"><div class="vg-name">' + esc(o.label) + (me ? '<em class="v-me">我投的</em>' : '') + '</div>';
+      if (o.sub) html += '<div class="vg-sub">' + esc(o.sub) + '</div>';
+      if (o.by) html += '<div class="vg-sub">by ' + esc(o.by) + '</div>';
+      html += '<div class="vg-bar"><i style="width:' + pct + '%"></i></div>';
+      html += '<div class="vg-n">' + o.count + ' 票' + (p.total ? ' · ' + pct + '%' : '') + '</div>';
+      html += '</div></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function listHtml(p) {
+    var html = '<div class="v-list">';
+    for (var i = 0; i < p.opts.length; i++) {
+      var o = p.opts[i];
+      var pct = p.total ? Math.round(o.count * 100 / p.total) : 0;
+      var me = p.mine === o.oid;
+      html += '<div class="vo' + (me ? ' me' : '') + '" data-poll="' + esc(p.id) + '" data-oid="' + esc(o.oid) + '">';
+      html += '<div class="vo-top"><span class="vo-l">' + esc(o.label) + (me ? '<em class="v-me">我投的</em>' : '') + '</span>';
+      if (o.link) html += '<a class="vo-link" href="/watch/?b=' + encodeURIComponent(o.link) + '" data-bv="' + esc(o.link) + '">看这段</a>';
+      html += '</div>';
+      html += '<div class="vo-meter"><div class="vo-bar"><i style="width:' + pct + '%"></i></div><span class="vo-n">' + o.count + ' 票' + (p.total ? ' · ' + pct + '%' : '') + '</span></div>';
+      if (o.sub) html += '<div class="vo-s">' + esc(o.sub) + '</div>';
+      if (o.by) html += '<div class="vo-s">by ' + esc(o.by) + '</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function formHtml(p) {
+    var withImg = p.id === 'look';
+    var on = formOpen[p.id] ? ' on' : '';
+    var html = '<div class="v-form' + on + '" data-form="' + esc(p.id) + '">';
+    html += '<label>' + (withImg ? '你画/找的形象叫什么？' : '你想的名字') + '</label>';
+    html += '<input type="text" maxlength="16" placeholder="' + (withImg ? '两个到十六个字' : '两个到十六个字，别太长') + '" data-f="label">';
+    html += '<textarea maxlength="40" placeholder="一句话说明，选填" data-f="note"></textarea>';
+    if (withImg) {
+      html += '<div class="row"><button type="button" class="v-pick" data-pick>选一张图</button> <img class="v-thumb" data-thumb alt=""></div>';
+      html += '<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" data-file>';
+    }
+    html += '<div class="act"><button type="button" class="v-btn" data-submit>提交</button>';
+    html += '<span style="font-size:11.5px;color:var(--text-secondary)">' + (tok ? '提交后直接进投票列表' : '要先登录才能提交') + '</span></div>';
+    html += '</div>';
+    return html;
+  }
+
+  function cardHtml(p) {
+    var html = '<div class="v-card"><div class="v-head"><b>' + esc(p.title) + '</b>';
+    html += p.status === 'open'
+      ? '<span class="v-st open">进行中 · 剩 ' + p.left + ' 天</span>'
+      : '<span class="v-st">已结束</span>';
+    html += '</div>';
+    if (p.note) html += '<p class="v-note">' + esc(p.note) + '</p>';
+    html += (p.id === 'look') ? gridHtml(p) : listHtml(p);
+    html += '<div class="v-foot"><span>共 ' + p.total + ' 票</span>';
+    if (p.status === 'open') {
+      html += '<button type="button" class="v-add" data-add="' + esc(p.id) + '">' + (p.id === 'look' ? '我也有个人选，投稿' : '我想到一个名字') + '</button>';
+    }
+    html += '</div>';
+    if (p.status === 'open') html += formHtml(p);
+    html += '</div>';
+    return html;
+  }
+
+  function paint() {
+    var html = '<p class="v-tip">' + (tok ? '一人一票，投完不能改。下面的投稿也会进投票，别人可以投它。' : '不投也能看结果，想投先去登录。投稿也要登录。') + '</p>';
+    if (!polls.length) {
+      body.innerHTML = '<p class="empty-hint">现在没有进行中的投票。</p>';
+      return;
+    }
+    for (var i = 0; i < polls.length; i++) html += cardHtml(polls[i]);
+    body.innerHTML = html;
+  }
+
+  function find(poll, oid) {
+    for (var i = 0; i < polls.length; i++) if (polls[i].id === poll) return polls[i];
+    return null;
+  }
+
+  function load() {
+    var opt = { cache: 'no-store' };
+    if (tok) opt.headers = { Authorization: 'Bearer ' + tok };
+    fetch(API + 'list', opt)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) { body.innerHTML = '<p class="empty-hint">票数没读出来，刷新再看。</p>'; return; }
+        polls = d.polls || [];
+        paint();
+      })
+      .catch(function () { body.innerHTML = '<p class="empty-hint">网络不通，刷新再看。</p>'; });
+  }
+
+  function cast(poll, oid) {
+    var cur = find(poll, oid);
+    if (cur && cur.status !== 'open') { toast('这轮已经结束了'); return; }
+    if (!tok) { location.href = loginUrl(); return; }
+    if (cur && cur.mine) { toast('这道你投过了'); return; }
+    if (busy) return;
+    busy = true;
+    fetch(API + 'cast', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+      body: JSON.stringify({ poll: poll, oid: oid })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        busy = false;
+        if (d && d.ok) { polls = d.polls || polls; paint(); toast(d.already ? '这票之前就记上了' : '投好了'); return; }
+        if (d && d.error === 'login_required') { location.href = loginUrl(); return; }
+        if (d && d.error === 'closed') { toast('这轮已经结束了'); load(); return; }
+        toast('没投上，过会儿再试');
+      })
+      .catch(function () { busy = false; toast('网络断了，没发出去'); });
+  }
+
+  function shrink(file, cb, onErr) {
+    var fr = new FileReader();
+    fr.onerror = function () { onErr('图读不出来'); };
+    fr.onload = function () {
+      var im = new Image();
+      im.onerror = function () { onErr('这张图打不开'); };
+      im.onload = function () {
+        var max = 900;
+        var w = im.width;
+        var h = im.height;
+        if (w > max || h > max) {
+          var r = Math.min(max / w, max / h);
+          w = Math.round(w * r);
+          h = Math.round(h * r);
+        }
+        var cv = document.createElement('canvas');
+        cv.width = w;
+        cv.height = h;
+        var cx = cv.getContext('2d');
+        cx.fillStyle = '#ffffff';
+        cx.fillRect(0, 0, w, h);
+        cx.drawImage(im, 0, 0, w, h);
+        var q = 0.84;
+        var url = cv.toDataURL('image/jpeg', q);
+        while (url.length > 1450 * 1024 && q > 0.4) {
+          q -= 0.12;
+          url = cv.toDataURL('image/jpeg', q);
+        }
+        if (url.length > 1600 * 1024) { onErr('图压不小，换一张小点的'); return; }
+        cb(url);
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  function submit(form) {
+    var poll = form.getAttribute('data-form');
+    var labelEl = form.querySelector('[data-f="label"]');
+    var noteEl = form.querySelector('[data-f="note"]');
+    var thumb = form.querySelector('[data-thumb]');
+    var btn = form.querySelector('[data-submit]');
+    var label = (labelEl && labelEl.value || '').trim();
+    if (label.length < 2) { toast('名字至少两个字'); if (labelEl) labelEl.focus(); return; }
+    if (!tok) { location.href = loginUrl(); return; }
+    if (busy) return;
+    busy = true;
+    if (btn) { btn.disabled = true; btn.textContent = '提交中'; }
+    var payload = { poll: poll, label: label, note: (noteEl && noteEl.value || '').trim() };
+    if (thumb && thumb.getAttribute('data-src')) payload.img = thumb.getAttribute('data-src');
+    fetch(API + 'submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = '提交'; }
+        if (d && d.ok) {
+          polls = d.polls || polls;
+          formOpen[poll] = false;
+          paint();
+          toast('投上去了，刷新能看到你的选项');
+          return;
+        }
+        var map = {
+          login_required: '要先登录',
+          too_many: '这个投票你最多提两个',
+          dup_label: '已经有人提过这个了',
+          bad_label: '名字两个字到十六个字',
+          img_too_big: '图太大，压一下再传',
+          closed: '这轮已经结束了',
+          db_error: '服务器没存上，过会儿再试'
+        };
+        toast((d && map[d.error]) || '没提交上，过会儿再试');
+        if (d && d.error === 'login_required') location.href = loginUrl();
+      })
+      .catch(function () {
+        busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = '提交'; }
+        toast('网络断了，没发出去');
+      });
+  }
+
+  function lightbox(src) {
+    var lb = document.getElementById('tstVoteLb');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'tstVoteLb';
+      lb.className = 'v-lb';
+      lb.innerHTML = '<img alt="">';
+      lb.addEventListener('click', function () { lb.classList.remove('on'); });
+      document.body.appendChild(lb);
+    }
+    lb.querySelector('img').src = src;
+    lb.classList.add('on');
+  }
+
+  body.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t.closest ? t.closest('.vo-link') : null;
+    if (a) {
+      e.preventDefault();
+      e.stopPropagation();
+      var bv = a.getAttribute('data-bv');
+      if (bv) location.href = '/watch/?b=' + encodeURIComponent(bv);
+      return;
+    }
+    var big = t.closest ? t.closest('[data-big]') : null;
+    if (big) {
+      e.stopPropagation();
+      lightbox(big.getAttribute('data-big'));
+      return;
+    }
+    var add = t.closest ? t.closest('[data-add]') : null;
+    if (add) {
+      var pid = add.getAttribute('data-add');
+      formOpen[pid] = !formOpen[pid];
+      var f = body.querySelector('[data-form="' + pid + '"]');
+      if (f) f.classList.toggle('on', !!formOpen[pid]);
+      return;
+    }
+    var pick = t.closest ? t.closest('[data-pick]') : null;
+    if (pick) {
+      var form0 = pick.closest('.v-form');
+      var fi = form0 && form0.querySelector('[data-file]');
+      if (fi) fi.click();
+      return;
+    }
+    var sub = t.closest ? t.closest('[data-submit]') : null;
+    if (sub) {
+      var form1 = sub.closest('.v-form');
+      if (form1) submit(form1);
+      return;
+    }
+    var row = t.closest ? t.closest('[data-poll][data-oid]') : null;
+    if (!row) return;
+    cast(row.getAttribute('data-poll'), row.getAttribute('data-oid'));
+  });
+
+  body.addEventListener('change', function (e) {
+    var fi = e.target;
+    if (!fi || fi.getAttribute('data-file') === null) return;
+    var file = fi.files && fi.files[0];
+    if (!file) return;
+    var form = fi.closest('.v-form');
+    var thumb = form && form.querySelector('[data-thumb]');
+    shrink(file, function (url) {
+      if (!thumb) return;
+      thumb.src = url;
+      thumb.setAttribute('data-src', url);
+      thumb.classList.add('on');
+    }, function (msg) { toast(msg); });
+  });
+
+  load();
 })();
