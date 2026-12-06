@@ -1,10 +1,9 @@
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
+const DEADLINE_TAG = '/vote-deadline.js';
 let CACHE = { key: '', html: '' };
 let LOGIN_CACHE = { key: '', html: '' };
 
-// 登录页：验证码挂了不把人锁在门外。后端已改成能验就验、验不到就靠 IP 限流兜。
-// 拿不到 token 时不再直接拦提交，只在提示区写清楚原因。
 function patchLogin(html) {
   const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
   const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；一直不出来就直接输密码登'; renderTs(); return; }";
@@ -13,6 +12,13 @@ function patchLogin(html) {
   if (html.indexOf(oldBlock) >= 0) html = html.replace(oldBlock, newBlock);
   if (html.indexOf(oldErr) >= 0) html = html.replace(oldErr, newErr);
   return html;
+}
+
+function injectDeadline(html) {
+  if (html.indexOf(DEADLINE_TAG) >= 0) return html;
+  const tag = '<script src="' + DEADLINE_TAG + '" defer></script>\n';
+  if (html.indexOf('</head>') >= 0) return html.replace('</head>', tag + '</head>');
+  return html + tag;
 }
 
 export async function onRequest(context) {
@@ -25,14 +31,14 @@ export async function onRequest(context) {
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('text/html')) return res;
     const tag = res.headers.get('etag') || '';
-    if (tag && LOGIN_CACHE.key === tag && LOGIN_CACHE.html) {
+    if (tag && LOGIN_CACHE.key === tag && LOGIN_CACHE.html && LOGIN_CACHE.html.indexOf(DEADLINE_TAG) >= 0) {
       const hc = new Headers(res.headers);
       hc.delete('content-length');
       hc.set('cache-control', 'no-store');
       return new Response(LOGIN_CACHE.html, { status: res.status, statusText: res.statusText, headers: hc });
     }
     try {
-      const html = patchLogin(await res.text());
+      const html = injectDeadline(patchLogin(await res.text()));
       const headers = new Headers(res.headers);
       headers.delete('content-length');
       headers.set('content-type', 'text/html; charset=utf-8');
@@ -51,7 +57,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
@@ -63,6 +69,7 @@ export async function onRequest(context) {
     if (html.indexOf('/vote-widget.js') < 0) {
       html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js" defer></script>\n</head>');
     }
+    html = injectDeadline(html);
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
