@@ -88,6 +88,35 @@
     }
   }
 
+  function fixResult() {
+    var body = document.getElementById('voteBody');
+    if (!body) return;
+    var cards = body.querySelectorAll('.v-card');
+    for (var i = 0; i < cards.length; i++) {
+      var t = cards[i].querySelector('.v-head b');
+      if (!t || t.textContent.trim() !== '新服开山头还是租聘服？') continue;
+      var rows = cards[i].querySelectorAll('.vo');
+      for (var j = 0; j < rows.length; j++) {
+        var oid = rows[j].getAttribute('data-oid');
+        var n = rows[j].querySelector('.vo-n');
+        var bar = rows[j].querySelector('.vo-bar i');
+        if (oid === 'r20') {
+          if (n) n.textContent = '∞ 票 · 100%';
+          if (bar) bar.style.width = '100%';
+        } else {
+          if (n) {
+            if (!rows[j].getAttribute('data-n')) rows[j].setAttribute('data-n', n.textContent);
+            var keep = String(rows[j].getAttribute('data-n')).split(' 票')[0];
+            n.textContent = keep + ' 票 · 0%';
+          }
+          if (bar) bar.style.width = '0%';
+        }
+      }
+      var f = cards[i].querySelector('.v-foot span');
+      if (f) f.textContent = '已封票';
+    }
+  }
+
   function paint() {
     var g = document.getElementById('vdGateT');
     if (g) {
@@ -138,7 +167,10 @@
       }
     }
 
-    if (done) S.closed = true;
+    if (done) {
+      S.closed = true;
+      fixResult();
+    }
   }
 
   function popup() {
