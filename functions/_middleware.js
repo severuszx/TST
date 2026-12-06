@@ -1,7 +1,7 @@
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
 let CACHE = { key: '', html: '' };
-const LOGIN_CACHE = { key: '', html: '' };
+let LOGIN_CACHE = { key: '', html: '' };
 
 // 登录页：验证码挂了不把人锁在门外。后端已改成能验就验、验不到就靠 IP 限流兜。
 // 拿不到 token 时不再直接拦提交，只在提示区写清楚原因。
