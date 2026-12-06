@@ -6,9 +6,55 @@ const DDL = [
   'CREATE TABLE IF NOT EXISTS vote_ballot (poll TEXT, nick TEXT, oid TEXT, ts INTEGER, PRIMARY KEY(poll,nick))',
 ];
 
+const ALTERS = [
+  'ALTER TABLE vote_opt ADD COLUMN img TEXT',
+  'ALTER TABLE vote_opt ADD COLUMN by TEXT',
+];
+
 const SEED = [
   {
-    id: 'anim', title: '新版注册动画用哪套？', days: 7, sort: 0,
+    id: 'look',
+    title: '官网看板娘用哪个形象？',
+    days: 14,
+    sort: 1,
+    note: '十个人设都画好了，点开可以看大图。选一个你最想让她站在官网右下角、点开就能聊天的。',
+    opts: [
+      { oid: 'i1', label: '寄居蟹少女', sub: '背着壳到处跑', img: 'https://aka.doubaocdn.com/s/TZ6VmMw1BO' },
+      { oid: 'i2', label: '鲸鱼睡袋', sub: '圆滚滚一只', img: 'https://aka.doubaocdn.com/s/UmLmmUhpqy' },
+      { oid: 'i3', label: '灯塔看守', sub: '提灯照夜海', img: 'https://aka.doubaocdn.com/s/IWUUVcJWdH' },
+      { oid: 'i4', label: '水母少女', sub: '半透明伞帽', img: 'https://aka.doubaocdn.com/s/b3NZ2un19I' },
+      { oid: 'i5', label: '珊瑚小妖', sub: '拎只小海星', img: 'https://aka.doubaocdn.com/s/p9P9vpaZVb' },
+      { oid: 'i6', label: '海豹耳娘', sub: '毛绒外套', img: 'https://aka.doubaocdn.com/s/5YyeJ2nUzl' },
+      { oid: 'i7', label: '潮汐巫女', sub: '和风纸垂', img: 'https://aka.doubaocdn.com/s/5ohU3HDJVj' },
+      { oid: 'i8', label: '深海灯笼', sub: '头顶小灯', img: 'https://aka.doubaocdn.com/s/Q6AN7o6CHL' },
+      { oid: 'i9', label: '灯塔猫娘', sub: '船锚尾巴', img: 'https://aka.doubaocdn.com/s/AxJ32GottR' },
+      { oid: 'i10', label: '方块精灵', sub: '草方块帽', img: 'https://aka.doubaocdn.com/s/4hSkc4VSzT' },
+    ],
+  },
+  {
+    id: 'name',
+    title: '她叫什么名字？',
+    days: 14,
+    sort: 2,
+    note: '选一个顺口的。都觉得不合适，下面能自己投一个。',
+    opts: [
+      { oid: 'n1', label: '汐汐', sub: '叠字，好叫' },
+      { oid: 'n2', label: '小潮', sub: '' },
+      { oid: 'n3', label: '阿汐', sub: '' },
+      { oid: 'n4', label: '潮音', sub: '' },
+      { oid: 'n5', label: '沫沫', sub: '' },
+      { oid: 'n6', label: '浪白', sub: '' },
+      { oid: 'n7', label: '海盐', sub: '' },
+      { oid: 'n8', label: '小慢', sub: 'The Slow Tide' },
+      { oid: 'n9', label: '潮生', sub: '' },
+      { oid: 'n10', label: '贝壳', sub: '' },
+    ],
+  },
+  {
+    id: 'anim',
+    title: '新版注册动画用哪套？',
+    days: 7,
+    sort: 0,
     note: '看完再投，票最高的先做进服务器。',
     opts: [
       { oid: 'bv1', label: '第一个', sub: '', link: 'BV1f3qUBfE8z' },
@@ -21,7 +67,7 @@ const SEED = [
 ];
 
 const ORD = ['第一个', '第二个', '第三个', '第四个', '第五个', '第六个'];
-const NOTE = '看完再投，票最高的先做进服务器。';
+const ANIM_NOTE = '看完再投，票最高的先做进服务器。';
 
 function nowSec() { return Math.floor(Date.now() / 1000); }
 function tokenOf(request) {
@@ -53,18 +99,37 @@ async function nickOf(db, request) {
   return '';
 }
 
-async function fixAll(db) {
+async function missing(db) {
+  try { await db.prepare('SELECT 1 FROM vote_poll LIMIT 1').first(); return false; } catch (e) { return true; }
+}
+
+async function buildSchema(db) {
+  await db.batch(DDL.map(function (s) { return db.prepare(s); }));
+  for (const a of ALTERS) {
+    try { await db.prepare(a).run(); } catch (e) {}
+  }
+}
+
+async function seedPolls(db) {
+  const rows = await db.prepare('SELECT id FROM vote_poll').all();
+  const have = {};
+  ((rows && rows.results) || []).forEach(function (r) { have[r.id] = 1; });
+  const t = nowSec();
+  for (const p of SEED) {
+    if (have[p.id]) continue;
+    const st = [db.prepare('INSERT OR IGNORE INTO vote_poll (id,title,note,days,status,created_at,sort) VALUES (?,?,?,?,?,?,?)')
+      .bind(p.id, p.title, p.note, p.days, 'open', t, p.sort)];
+    p.opts.forEach(function (o, i) {
+      st.push(db.prepare('INSERT OR IGNORE INTO vote_opt (poll,oid,label,sub,link,ord,img,by) VALUES (?,?,?,?,?,?,?,?)')
+        .bind(p.id, o.oid, o.label, o.sub || '', o.link || '', i, o.img || '', ''));
+    });
+    await db.batch(st);
+  }
   try {
-    const st = [];
-    const drop = await db.prepare("SELECT COUNT(*) AS n FROM vote_poll WHERE id IN ('dev','server')").first();
-    if (drop && Number(drop.n) > 0) {
-      st.push(db.prepare("DELETE FROM vote_ballot WHERE poll IN ('dev','server')"));
-      st.push(db.prepare("DELETE FROM vote_opt WHERE poll IN ('dev','server')"));
-      st.push(db.prepare("DELETE FROM vote_poll WHERE id IN ('dev','server')"));
-    }
     const p = await db.prepare("SELECT note FROM vote_poll WHERE id='anim'").first();
-    if (p && p.note !== NOTE) st.push(db.prepare('UPDATE vote_poll SET note=? WHERE id=?').bind(NOTE, 'anim'));
-    const opts = await db.prepare("SELECT oid,label,sub FROM vote_opt WHERE poll='anim' ORDER BY ord ASC").all();
+    if (p && p.note !== ANIM_NOTE) await db.prepare('UPDATE vote_poll SET note=? WHERE id=?').bind(ANIM_NOTE, 'anim').run();
+    const opts = await db.prepare("SELECT oid,label,sub FROM vote_opt WHERE poll='anim' AND (by IS NULL OR by='') ORDER BY ord ASC").all();
+    const st = [];
     ((opts && opts.results) || []).forEach(function (r, i) {
       const want = ORD[i];
       if (want && (r.label !== want || (r.sub || '') !== '')) {
@@ -75,31 +140,17 @@ async function fixAll(db) {
   } catch (e) {}
 }
 
-async function missing(db) {
-  try { await db.prepare('SELECT 1 FROM vote_poll LIMIT 1').first(); return false; } catch (e) { return true; }
-}
-
 async function ensure(db) {
-  if (!(await missing(db))) return;
-  await db.batch(DDL.map(function (s) { return db.prepare(s); }));
-  const c = await db.prepare('SELECT COUNT(*) AS n FROM vote_poll').first();
-  if (c && Number(c.n) > 0) return;
-  const t = nowSec();
-  const stmts = [];
-  SEED.forEach(function (p) {
-    stmts.push(db.prepare('INSERT OR IGNORE INTO vote_poll (id,title,note,days,status,created_at,sort) VALUES (?,?,?,?,?,?,?)')
-      .bind(p.id, p.title, p.note, p.days, 'open', t, p.sort));
-    p.opts.forEach(function (o, i) {
-      stmts.push(db.prepare('INSERT OR IGNORE INTO vote_opt (poll,oid,label,sub,link,ord) VALUES (?,?,?,?,?,?)')
-        .bind(p.id, o.oid, o.label, o.sub, o.link || '', i));
-    });
-  });
-  await db.batch(stmts);
+  if (await missing(db)) await buildSchema(db);
+  else {
+    for (const a of ALTERS) { try { await db.prepare(a).run(); } catch (e) {} }
+  }
+  await seedPolls(db);
 }
 
 async function loadPolls(db, nick) {
   const polls = await db.prepare('SELECT id,title,note,days,status,created_at,sort FROM vote_poll ORDER BY sort ASC, created_at DESC').all();
-  const opts = await db.prepare('SELECT poll,oid,label,sub,link,ord FROM vote_opt ORDER BY poll ASC, ord ASC').all();
+  const opts = await db.prepare('SELECT poll,oid,label,sub,link,ord,img,by FROM vote_opt ORDER BY poll ASC, ord ASC').all();
   const counts = await db.prepare('SELECT poll,oid,COUNT(*) AS c FROM vote_ballot GROUP BY poll,oid').all();
   let mine = { results: [] };
   if (nick) mine = await db.prepare('SELECT poll,oid FROM vote_ballot WHERE nick=?').bind(nick).all();
@@ -111,7 +162,10 @@ async function loadPolls(db, nick) {
     const items = ((opts && opts.results) || []).filter(function (o) { return o.poll === p.id; }).map(function (o) {
       const c = cmap[p.id + '|' + o.oid] || 0;
       total += c;
-      return { oid: o.oid, label: o.label, sub: o.sub || '', link: o.link || '', count: c };
+      return {
+        oid: o.oid, label: o.label, sub: o.sub || '', link: o.link || '',
+        img: o.img || '', by: o.by || '', count: c,
+      };
     });
     const left = Math.max(0, Math.ceil((Number(p.created_at || 0) + Number(p.days || 0) * 86400 - nowSec()) / 86400));
     return {
@@ -122,13 +176,48 @@ async function loadPolls(db, nick) {
   });
 }
 
+async function serveImage(env, poll, oid) {
+  const kv = env.SITE_CACHE;
+  if (!kv) return new Response('no storage', { status: 404 });
+  try {
+    const buf = await kv.get('voteimg:' + poll + ':' + oid, { type: 'arrayBuffer' });
+    if (!buf) return new Response('not found', { status: 404 });
+    return new Response(buf, {
+      headers: {
+        'Content-Type': 'image/webp',
+        'Cache-Control': 'public, max-age=2592000',
+        'Access-Control-Allow-Origin': '*',
+      },
+    });
+  } catch (e) {
+    return new Response('error', { status: 500 });
+  }
+}
+
+function dataUrlToBuffer(s) {
+  const m = /^data:image\/(?:png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(s || ''));
+  if (!m) return null;
+  try {
+    const bin = atob(m[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  } catch (e) { return null; }
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
+  const url = new URL(request.url);
+  const sub = url.pathname.replace(/^\/vote-api\/?/, '');
+  if (sub.indexOf('img/') === 0) {
+    const parts = sub.split('/');
+    if (parts.length >= 3) return serveImage(env, parts[1], parts[2]);
+    return new Response('bad', { status: 400 });
+  }
   const db = env.TST_DB;
   if (!db) return json({ ok: false, error: 'no_db', polls: [] }, 200, request);
   try {
     await ensure(db);
-    await fixAll(db);
     const polls = await loadPolls(db, await nickOf(db, request));
     return json({ ok: true, polls: polls }, 200, request);
   } catch (e) {
@@ -138,17 +227,60 @@ export async function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const url = new URL(request.url);
   const db = env.TST_DB;
   if (!db) return json({ ok: false, error: 'no_db' }, 200, request);
 
+  const action = url.pathname.replace(/^\/vote-api\/?/, '');
+
   let body = {};
   try { body = await request.json(); } catch (e) { body = {}; }
-  const poll = String(body.poll || '').slice(0, 40);
-  const oid = String(body.oid || '').slice(0, 40);
-  if (!poll || !oid) return json({ ok: false, error: 'bad_request' }, 400, request);
 
   let nick = '';
   try { nick = await nickOf(db, request); } catch (e) {}
+
+  if (action === 'submit') {
+    if (!nick) return json({ ok: false, error: 'login_required' }, 401, request);
+    const poll = String(body.poll || '').slice(0, 40);
+    const label = String(body.label || '').trim().slice(0, 16);
+    const note = String(body.note || '').trim().slice(0, 40);
+    if (!poll || label.length < 2) return json({ ok: false, error: 'bad_label' }, 200, request);
+    try {
+      await ensure(db);
+      const pp = await db.prepare('SELECT id,status,days,created_at FROM vote_poll WHERE id=?').bind(poll).first();
+      if (!pp) return json({ ok: false, error: 'not_found' }, 404, request);
+      const left = Number(pp.created_at || 0) + Number(pp.days || 0) * 86400 - nowSec();
+      if (pp.status !== 'open' || left <= 0) return json({ ok: false, error: 'closed' }, 200, request);
+      const mine = await db.prepare('SELECT COUNT(*) AS n FROM vote_opt WHERE poll=? AND by=?').bind(poll, nick).first();
+      if (mine && Number(mine.n) >= 2) return json({ ok: false, error: 'too_many' }, 200, request);
+      const dup = await db.prepare('SELECT oid FROM vote_opt WHERE poll=? AND label=?').bind(poll, label).first();
+      if (dup) return json({ ok: false, error: 'dup_label' }, 200, request);
+
+      const oid = 'u' + Date.now().toString(36).slice(-6) + Math.floor(Math.random() * 36).toString(36);
+      let img = '';
+      if (body.img) {
+        const buf = dataUrlToBuffer(body.img);
+        if (!buf) return json({ ok: false, error: 'bad_img' }, 200, request);
+        if (buf.byteLength > 1200 * 1024) return json({ ok: false, error: 'img_too_big' }, 200, request);
+        if (env.SITE_CACHE) {
+          await env.SITE_CACHE.put('voteimg:' + poll + ':' + oid, buf, { expirationTtl: 60 * 86400 });
+          img = '/vote-api/img/' + poll + '/' + oid;
+        }
+      }
+      const c = await db.prepare('SELECT COUNT(*) AS n FROM vote_opt WHERE poll=?').bind(poll).first();
+      const ord = 100 + Number((c && c.n) || 0);
+      await db.prepare('INSERT INTO vote_opt (poll,oid,label,sub,link,ord,img,by) VALUES (?,?,?,?,?,?,?,?)')
+        .bind(poll, oid, label, note, '', ord, img, nick).run();
+      const polls = await loadPolls(db, nick);
+      return json({ ok: true, polls: polls }, 200, request);
+    } catch (e) {
+      return json({ ok: false, error: 'db_error' }, 200, request);
+    }
+  }
+
+  const poll = String(body.poll || '').slice(0, 40);
+  const oid = String(body.oid || '').slice(0, 40);
+  if (!poll || !oid) return json({ ok: false, error: 'bad_request' }, 400, request);
   if (!nick) return json({ ok: false, error: 'login_required' }, 401, request);
 
   try {
