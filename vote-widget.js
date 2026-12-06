@@ -166,10 +166,13 @@
   function formHtml(p) {
     var withImg = p.id === 'look';
     var on = formOpen[p.id] ? ' on' : '';
+    var lab = withImg ? '你画/找的形象叫什么？' : (p.id === 'name' ? '你想的名字' : '你想玩的玩法');
+    var ph1 = withImg ? '两个到十六个字' : (p.id === 'name' ? '两个到十六个字，别太长' : '玩法名字，两个到十六个字');
+    var ph2 = p.id === 'srvmode' ? '一句话说规则，选填' : '一句话说明，选填';
     var html = '<div class="v-form' + on + '" data-form="' + esc(p.id) + '">';
-    html += '<label>' + (withImg ? '你画/找的形象叫什么？' : '你想的名字') + '</label>';
-    html += '<input type="text" maxlength="16" placeholder="' + (withImg ? '两个到十六个字' : '两个到十六个字，别太长') + '" data-f="label">';
-    html += '<textarea maxlength="40" placeholder="一句话说明，选填" data-f="note"></textarea>';
+    html += '<label>' + lab + '</label>';
+    html += '<input type="text" maxlength="16" placeholder="' + ph1 + '" data-f="label">';
+    html += '<textarea maxlength="40" placeholder="' + ph2 + '" data-f="note"></textarea>';
     if (withImg) {
       html += '<div class="row"><button type="button" class="v-pick" data-pick>选一张图</button> <img class="v-thumb" data-thumb alt=""></div>';
       html += '<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" data-file>';
@@ -189,11 +192,11 @@
     if (p.note) html += '<p class="v-note">' + esc(p.note) + '</p>';
     html += (p.id === 'look') ? gridHtml(p) : listHtml(p);
     html += '<div class="v-foot"><span>共 ' + p.total + ' 票</span>';
-    if (p.status === 'open') {
-      html += '<button type="button" class="v-add" data-add="' + esc(p.id) + '">' + (p.id === 'look' ? '我也有个人选，投稿' : '我想到一个名字') + '</button>';
+    if (p.status === 'open' && p.id !== 'srvopen' && p.id !== 'srvtype') {
+      html += '<button type="button" class="v-add" data-add="' + esc(p.id) + '">' + (p.id === 'look' ? '我也有个人选，投稿' : (p.id === 'name' ? '我想到一个名字' : '我有个玩法想投')) + '</button>';
     }
     html += '</div>';
-    if (p.status === 'open') html += formHtml(p);
+    if (p.status === 'open' && p.id !== 'srvopen' && p.id !== 'srvtype') html += formHtml(p);
     html += '</div>';
     return html;
   }
@@ -292,7 +295,7 @@
     var thumb = form.querySelector('[data-thumb]');
     var btn = form.querySelector('[data-submit]');
     var label = (labelEl && labelEl.value || '').trim();
-    if (label.length < 2) { toast('名字至少两个字'); if (labelEl) labelEl.focus(); return; }
+    if (label.length < 2) { toast('至少写两个字'); if (labelEl) labelEl.focus(); return; }
     if (!tok) { location.href = loginUrl(); return; }
     if (busy) return;
     busy = true;
@@ -312,14 +315,14 @@
           polls = d.polls || polls;
           formOpen[poll] = false;
           paint();
-          toast('投上去了，刷新能看到你的选项');
+          toast('投上去了，已经进列表');
           return;
         }
         var map = {
           login_required: '要先登录',
           too_many: '这个投票你最多提两个',
           dup_label: '已经有人提过这个了',
-          bad_label: '名字两个字到十六个字',
+          bad_label: '两到十六个字',
           img_too_big: '图太大，压一下再传',
           closed: '这轮已经结束了',
           db_error: '服务器没存上，过会儿再试'
