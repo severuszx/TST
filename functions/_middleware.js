@@ -57,7 +57,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
@@ -66,8 +66,12 @@ export async function onRequest(context) {
 
   try {
     let html = await res.text();
-    if (html.indexOf('/vote-widget.js') < 0) {
-      html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js" defer></script>\n</head>');
+    if (html.indexOf('/vote-widget.js?v=') < 0) {
+      if (html.indexOf('/vote-widget.js') >= 0) {
+        html = html.replace('/vote-widget.js', '/vote-widget.js?v=2');
+      } else {
+        html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js?v=2" defer></script>\n</head>');
+      }
     }
     html = injectDeadline(html);
     const headers = new Headers(res.headers);
