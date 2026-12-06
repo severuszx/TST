@@ -3,7 +3,7 @@
   var WATCH = { '要不要开一个新服？': 1, '新服开山头还是租聘服？': 1, '新服想玩什么？': 1 };
   var SEEN = 'tst_vote_cd_v1';
 
-  var FALLBACK_END = 1796545140;
+  var FALLBACK_END = 1796545800;
   var S = { end: 0, skew: 0, on: false, closed: false, known: '' };
 
   function nowS() { return Math.floor(Date.now() / 1000) + S.skew; }
