@@ -1,15 +1,20 @@
 import { json } from '../api/_tst_shared.js';
+import { MOD_SEED } from './_mods.js';
 
 const DDL = [
   'CREATE TABLE IF NOT EXISTS vote_poll (id TEXT PRIMARY KEY, title TEXT, note TEXT, days INTEGER, status TEXT, created_at INTEGER, sort INTEGER)',
   'CREATE TABLE IF NOT EXISTS vote_opt (poll TEXT, oid TEXT, label TEXT, sub TEXT, link TEXT, ord INTEGER, PRIMARY KEY(poll,oid))',
   'CREATE TABLE IF NOT EXISTS vote_ballot (poll TEXT, nick TEXT, oid TEXT, ts INTEGER, PRIMARY KEY(poll,nick))',
+  'CREATE TABLE IF NOT EXISTS vote_pick (poll TEXT, nick TEXT, oid TEXT, ts INTEGER, PRIMARY KEY(poll,nick,oid))',
 ];
 
 const ALTERS = [
   'ALTER TABLE vote_opt ADD COLUMN img TEXT',
   'ALTER TABLE vote_opt ADD COLUMN by TEXT',
+  'ALTER TABLE vote_opt ADD COLUMN grp TEXT',
 ];
+
+const MULTI = { mod: 10 };
 
 const SEED = [
   {
@@ -51,6 +56,14 @@ const SEED = [
       { oid: 'g4', label: '生电服', sub: '红石机器为主' },
       { oid: 'g5', label: '建筑服', sub: '一起造，不打架' },
     ],
+  },
+  {
+    id: 'mod',
+    title: '新服要加什么模组？',
+    days: 7,
+    sort: -4,
+    note: '多选，最多勾 10 个，勾错了再点一下就取消。表里没看到的，自己传一个上来，每人限一个，传完也能被人投。',
+    opts: MOD_SEED,
   },
   {
     id: 'look',
@@ -167,20 +180,20 @@ async function seedPolls(db) {
     const st = [db.prepare('INSERT OR IGNORE INTO vote_poll (id,title,note,days,status,created_at,sort) VALUES (?,?,?,?,?,?,?)')
       .bind(p.id, p.title, p.note, p.days, 'open', t, p.sort)];
     p.opts.forEach(function (o, i) {
-      st.push(db.prepare('INSERT OR IGNORE INTO vote_opt (poll,oid,label,sub,link,ord,img,by) VALUES (?,?,?,?,?,?,?,?)')
-        .bind(p.id, o.oid, o.label, o.sub || '', o.link || '', i, o.img || '', ''));
+      st.push(db.prepare('INSERT OR IGNORE INTO vote_opt (poll,oid,label,sub,link,ord,img,by,grp) VALUES (?,?,?,?,?,?,?,?,?)')
+        .bind(p.id, o.oid, o.label, o.sub || '', o.link || '', i, o.img || '', '', o.grp || ''));
     });
     await db.batch(st);
   }
   try {
-    const p = await db.prepare("SELECT note FROM vote_poll WHERE id='anim'").first();
+    const p = await db.prepare(`SELECT note FROM vote_poll WHERE id='anim'`).first();
     if (p && p.note !== ANIM_NOTE) await db.prepare('UPDATE vote_poll SET note=? WHERE id=?').bind(ANIM_NOTE, 'anim').run();
-    const opts = await db.prepare("SELECT oid,label,sub FROM vote_opt WHERE poll='anim' AND (by IS NULL OR by='') ORDER BY ord ASC").all();
+    const opts = await db.prepare(`SELECT oid,label,sub FROM vote_opt WHERE poll='anim' AND (by IS NULL OR by='') ORDER BY ord ASC`).all();
     const st = [];
     ((opts && opts.results) || []).forEach(function (r, i) {
       const want = ORD[i];
       if (want && (r.label !== want || (r.sub || '') !== '')) {
-        st.push(db.prepare("UPDATE vote_opt SET label=?, sub='' WHERE poll='anim' AND oid=?").bind(want, r.oid));
+        st.push(db.prepare(`UPDATE vote_opt SET label=?, sub='' WHERE poll='anim' AND oid=?`).bind(want, r.oid));
       }
     });
     if (st.length) await db.batch(st);
@@ -191,27 +204,46 @@ async function ensure(db) {
   if (await missing(db)) await buildSchema(db);
   else {
     for (const a of ALTERS) { try { await db.prepare(a).run(); } catch (e) {} }
+    try { await db.prepare(DDL[3]).run(); } catch (e) {}
   }
   await seedPolls(db);
 }
 
 async function loadPolls(db, nick) {
   const polls = await db.prepare('SELECT id,title,note,days,status,created_at,sort FROM vote_poll ORDER BY sort ASC, created_at DESC').all();
-  const opts = await db.prepare('SELECT poll,oid,label,sub,link,ord,img,by FROM vote_opt ORDER BY poll ASC, ord ASC').all();
+  const opts = await db.prepare('SELECT poll,oid,label,sub,link,ord,img,by,grp FROM vote_opt ORDER BY poll ASC, ord ASC').all();
   const counts = await db.prepare('SELECT poll,oid,COUNT(*) AS c FROM vote_ballot GROUP BY poll,oid').all();
+  let picks = { results: [] };
+  let joined = { results: [] };
+  try {
+    picks = await db.prepare('SELECT poll,oid,COUNT(*) AS c FROM vote_pick GROUP BY poll,oid').all();
+    joined = await db.prepare('SELECT poll,COUNT(DISTINCT nick) AS n FROM vote_pick GROUP BY poll').all();
+  } catch (e) {}
   let mine = { results: [] };
   if (nick) mine = await db.prepare('SELECT poll,oid FROM vote_ballot WHERE nick=?').bind(nick).all();
-  const cmap = {}, mmap = {};
+  let myPicks = { results: [] };
+  if (nick) {
+    try { myPicks = await db.prepare('SELECT poll,oid FROM vote_pick WHERE nick=?').bind(nick).all(); } catch (e) {}
+  }
+  const cmap = {}, mmap = {}, pmap = {}, jmap = {}, pickOf = {};
   ((counts && counts.results) || []).forEach(function (r) { cmap[r.poll + '|' + r.oid] = Number(r.c) || 0; });
+  ((picks && picks.results) || []).forEach(function (r) { pmap[r.poll + '|' + r.oid] = Number(r.c) || 0; });
+  ((joined && joined.results) || []).forEach(function (r) { jmap[r.poll] = Number(r.n) || 0; });
   ((mine && mine.results) || []).forEach(function (r) { mmap[r.poll] = r.oid; });
+  ((myPicks && myPicks.results) || []).forEach(function (r) {
+    if (!pickOf[r.poll]) pickOf[r.poll] = [];
+    pickOf[r.poll].push(r.oid);
+  });
+
   return ((polls && polls.results) || []).map(function (p) {
+    const multi = MULTI[p.id] || 0;
     let total = 0;
     const items = ((opts && opts.results) || []).filter(function (o) { return o.poll === p.id; }).map(function (o) {
-      const c = cmap[p.id + '|' + o.oid] || 0;
+      const c = multi ? (pmap[p.id + '|' + o.oid] || 0) : (cmap[p.id + '|' + o.oid] || 0);
       total += c;
       return {
         oid: o.oid, label: o.label, sub: o.sub || '', link: o.link || '',
-        img: o.img || '', by: o.by || '', count: c,
+        img: o.img || '', by: o.by || '', grp: o.grp || '', count: c,
       };
     });
     const end = endOf(p);
@@ -220,7 +252,9 @@ async function loadPolls(db, nick) {
     return {
       id: p.id, title: p.title, note: p.note || '',
       status: p.status === 'open' && rest > 0 ? 'open' : 'closed',
-      left: left, end_at: end, total: total, mine: mmap[p.id] || '', opts: items,
+      left: left, end_at: end, multi: multi, max: multi,
+      total: multi ? (jmap[p.id] || 0) : total,
+      mine: mmap[p.id] || '', picked: pickOf[p.id] || [], opts: items,
     };
   });
 }
@@ -300,8 +334,9 @@ export async function onRequestPost(context) {
       if (!pp) return json({ ok: false, error: 'not_found' }, 404, request);
       const left = endOf(pp) - nowSec();
       if (pp.status !== 'open' || left <= 0) return json({ ok: false, error: 'closed' }, 200, request);
+      const cap = MULTI[poll] ? 1 : 2;
       const mine = await db.prepare('SELECT COUNT(*) AS n FROM vote_opt WHERE poll=? AND by=?').bind(poll, nick).first();
-      if (mine && Number(mine.n) >= 2) return json({ ok: false, error: 'too_many' }, 200, request);
+      if (mine && Number(mine.n) >= cap) return json({ ok: false, error: 'too_many' }, 200, request);
       const dup = await db.prepare('SELECT oid FROM vote_opt WHERE poll=? AND label=?').bind(poll, label).first();
       if (dup) return json({ ok: false, error: 'dup_label' }, 200, request);
 
@@ -317,9 +352,9 @@ export async function onRequestPost(context) {
         }
       }
       const c = await db.prepare('SELECT COUNT(*) AS n FROM vote_opt WHERE poll=?').bind(poll).first();
-      const ord = 100 + Number((c && c.n) || 0);
-      await db.prepare('INSERT INTO vote_opt (poll,oid,label,sub,link,ord,img,by) VALUES (?,?,?,?,?,?,?,?)')
-        .bind(poll, oid, label, note, '', ord, img, nick).run();
+      const ord = 900 + Number((c && c.n) || 0);
+      await db.prepare('INSERT INTO vote_opt (poll,oid,label,sub,link,ord,img,by,grp) VALUES (?,?,?,?,?,?,?,?,?)')
+        .bind(poll, oid, label, note, '', ord, img, nick, MULTI[poll] ? '自己上传' : '').run();
       const polls = await loadPolls(db, nick);
       return json({ ok: true, polls: polls }, 200, request);
     } catch (e) {
@@ -331,6 +366,29 @@ export async function onRequestPost(context) {
   const oid = String(body.oid || '').slice(0, 40);
   if (!poll || !oid) return json({ ok: false, error: 'bad_request' }, 400, request);
   if (!nick) return json({ ok: false, error: 'login_required' }, 401, request);
+
+  if (MULTI[poll]) {
+    try {
+      await ensure(db);
+      const p = await db.prepare('SELECT id,status,days,created_at FROM vote_poll WHERE id=?').bind(poll).first();
+      const o = await db.prepare('SELECT oid FROM vote_opt WHERE poll=? AND oid=?').bind(poll, oid).first();
+      if (!p || !o) return json({ ok: false, error: 'not_found' }, 404, request);
+      if (p.status !== 'open' || endOf(p) - nowSec() <= 0) return json({ ok: false, error: 'closed' }, 200, request);
+      const on = body.on === undefined ? true : !!body.on;
+      if (on) {
+        const have = await db.prepare('SELECT COUNT(*) AS n FROM vote_pick WHERE poll=? AND nick=?').bind(poll, nick).first();
+        if (Number((have && have.n) || 0) >= MULTI[poll]) return json({ ok: false, error: 'too_many' }, 200, request);
+        await db.prepare('INSERT OR IGNORE INTO vote_pick (poll,nick,oid,ts) VALUES (?,?,?,?)')
+          .bind(poll, nick, oid, nowSec()).run();
+      } else {
+        await db.prepare('DELETE FROM vote_pick WHERE poll=? AND nick=? AND oid=?').bind(poll, nick, oid).run();
+      }
+      const polls = await loadPolls(db, nick);
+      return json({ ok: true, polls: polls }, 200, request);
+    } catch (e) {
+      return json({ ok: false, error: 'db_error' }, 200, request);
+    }
+  }
 
   try {
     await ensure(db);
