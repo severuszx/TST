@@ -109,7 +109,14 @@ const SEED = [
 const ORD = ['第一个', '第二个', '第三个', '第四个', '第五个', '第六个'];
 const ANIM_NOTE = '看完再投，票最高的先做进服务器。';
 
+const HARD_END = { srvopen: 1796545140, srvtype: 1796545140, srvmode: 1796545140 };
+
 function nowSec() { return Math.floor(Date.now() / 1000); }
+function endOf(p) {
+  const h = HARD_END[p.id];
+  if (h) return Number(h);
+  return Number(p.created_at || 0) + Number(p.days || 0) * 86400;
+}
 function tokenOf(request) {
   const a = request.headers.get('authorization') || '';
   return (a.replace(/^Bearer\s+/i, '') || request.headers.get('x-tst-token') || '').trim();
@@ -207,11 +214,13 @@ async function loadPolls(db, nick) {
         img: o.img || '', by: o.by || '', count: c,
       };
     });
-    const left = Math.max(0, Math.ceil((Number(p.created_at || 0) + Number(p.days || 0) * 86400 - nowSec()) / 86400));
+    const end = endOf(p);
+    const rest = end - nowSec();
+    const left = Math.max(0, Math.ceil(rest / 86400));
     return {
       id: p.id, title: p.title, note: p.note || '',
-      status: p.status === 'open' && left > 0 ? 'open' : 'closed',
-      left: left, total: total, mine: mmap[p.id] || '', opts: items,
+      status: p.status === 'open' && rest > 0 ? 'open' : 'closed',
+      left: left, end_at: end, total: total, mine: mmap[p.id] || '', opts: items,
     };
   });
 }
@@ -259,7 +268,7 @@ export async function onRequestGet(context) {
   try {
     await ensure(db);
     const polls = await loadPolls(db, await nickOf(db, request));
-    return json({ ok: true, polls: polls }, 200, request);
+    return json({ ok: true, polls: polls, now: nowSec() }, 200, request);
   } catch (e) {
     return json({ ok: false, error: 'db_error', polls: [] }, 200, request);
   }
@@ -289,7 +298,7 @@ export async function onRequestPost(context) {
       await ensure(db);
       const pp = await db.prepare('SELECT id,status,days,created_at FROM vote_poll WHERE id=?').bind(poll).first();
       if (!pp) return json({ ok: false, error: 'not_found' }, 404, request);
-      const left = Number(pp.created_at || 0) + Number(pp.days || 0) * 86400 - nowSec();
+      const left = endOf(pp) - nowSec();
       if (pp.status !== 'open' || left <= 0) return json({ ok: false, error: 'closed' }, 200, request);
       const mine = await db.prepare('SELECT COUNT(*) AS n FROM vote_opt WHERE poll=? AND by=?').bind(poll, nick).first();
       if (mine && Number(mine.n) >= 2) return json({ ok: false, error: 'too_many' }, 200, request);
@@ -328,7 +337,7 @@ export async function onRequestPost(context) {
     const p = await db.prepare('SELECT id,status,days,created_at FROM vote_poll WHERE id=?').bind(poll).first();
     const o = await db.prepare('SELECT oid FROM vote_opt WHERE poll=? AND oid=?').bind(poll, oid).first();
     if (!p || !o) return json({ ok: false, error: 'not_found' }, 404, request);
-    const left = Number(p.created_at || 0) + Number(p.days || 0) * 86400 - nowSec();
+    const left = endOf(p) - nowSec();
     if (p.status !== 'open' || left <= 0) return json({ ok: false, error: 'closed' }, 200, request);
 
     const had = await db.prepare('SELECT oid FROM vote_ballot WHERE poll=? AND nick=?').bind(poll, nick).first();
