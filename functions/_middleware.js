@@ -1,6 +1,6 @@
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
-const DEADLINE_TAG = '/vote-deadline.js';
+const DEADLINE_TAG = '/vote-deadline.js?v=3';
 let CACHE = { key: '', html: '' };
 let LOGIN_CACHE = { key: '', html: '' };
 
@@ -17,6 +17,7 @@ function patchLogin(html) {
 function injectDeadline(html) {
   if (html.indexOf(DEADLINE_TAG) >= 0) return html;
   const tag = '<script src="' + DEADLINE_TAG + '" defer></script>\n';
+  if (html.indexOf('/vote-deadline.js') >= 0) return html.replace(/\/vote-deadline\.js(\?[^"'\s>]*)?/g, DEADLINE_TAG);
   if (html.indexOf('</head>') >= 0) return html.replace('</head>', tag + '</head>');
   return html + tag;
 }

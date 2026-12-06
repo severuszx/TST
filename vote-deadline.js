@@ -26,12 +26,15 @@
     '.vd-hero .vd-t{font-size:52px;line-height:.94;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;margin-left:auto}',
     '.vd-hero.done{background:#22252b}',
     '.vd-hero.done .vd-t{font-size:30px;letter-spacing:0}',
+    '.vd-hero.sm{background:rgba(127,127,127,.07);color:var(--text-secondary);border-radius:12px;padding:12px 16px;align-items:center}',
+    '.vd-hero.sm .vd-k,.vd-hero.sm .vd-s{color:var(--text-secondary);font-size:11.5px;line-height:1.5}',
+    '.vd-hero.sm .vd-t{font-size:12.5px;color:var(--text,#1b1b1f);margin:0 0 0 auto;width:auto;letter-spacing:0}',
     '@media(max-width:520px){.vd-hero{padding:15px 17px 14px}.vd-hero .vd-t{font-size:42px;margin-left:0;width:100%;margin-top:6px}}',
     '.vd-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9000;display:flex;align-items:center;gap:13px;background:#16181d;color:#fff;border-radius:999px;padding:8px 9px 8px 17px;box-shadow:0 12px 32px rgba(0,0,0,.3);font-size:12.5px;cursor:pointer;max-width:calc(100vw - 28px);user-select:none}',
     '.vd-bar .vd-bk{color:rgba(255,255,255,.62);white-space:nowrap}',
     '.vd-bar b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1}',
     '.vd-bar .vd-go{background:#fff;color:#16181d;border-radius:999px;padding:4px 11px;font-size:11.5px;white-space:nowrap}',
-    '.vd-bar.done{cursor:default}.vd-bar.done b{font-size:14px}',
+    '.vd-bar.done{cursor:pointer}.vd-bar.done b{display:none}',
     'body.vd-on{padding-bottom:58px}',
     '.vd-mask{position:fixed;inset:0;z-index:10095;background:rgba(9,13,20,.66);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}',
     '.vd-dlg{background:#16181d;color:#fff;border-radius:18px;width:100%;max-width:376px;box-sizing:border-box;padding:23px 22px 19px;box-shadow:0 32px 80px rgba(0,0,0,.4)}',
@@ -70,7 +73,7 @@
       hero = document.createElement('div');
       hero.id = 'vdHero';
       hero.className = 'vd-hero';
-      hero.innerHTML = '<div><div class="vd-k">新服三问 · 距截止</div><div class="vd-s" id="vdHeroSub">到点自动关，票定格</div></div><div class="vd-t" id="vdHeroT">--:--</div>';
+      hero.innerHTML = '<div><div class="vd-k" id="vdHeroK">新服三问 · 距截止</div><div class="vd-s" id="vdHeroSub">到点自动关，票定格</div></div><div class="vd-t" id="vdHeroT">--:--</div>';
       body.parentNode.insertBefore(hero, body);
     }
 
@@ -79,10 +82,7 @@
       bar.id = 'vdBar';
       bar.className = 'vd-bar';
       bar.innerHTML = '<span class="vd-bk">新服投票</span><b id="vdBarT">--:--</b><span class="vd-go">去投</span>';
-      bar.addEventListener('click', function () {
-        if (S.closed) return;
-        jump();
-      });
+      bar.addEventListener('click', function () { jump(); });
       document.body.appendChild(bar);
       document.body.classList.add('vd-on');
     }
@@ -134,11 +134,16 @@
 
     var ht = document.getElementById('vdHeroT');
     if (ht) {
-      ht.textContent = txt;
+      ht.textContent = done ? '结果已定' : fmt(s);
       var h = document.getElementById('vdHero');
-      if (h) h.classList.toggle('done', done);
+      if (h) {
+        h.classList.toggle('done', done);
+        h.classList.toggle('sm', done);
+      }
       var hs = document.getElementById('vdHeroSub');
-      if (hs) hs.textContent = done ? '三题都关了，票数定住' : '到点自动关，票定格';
+      if (hs) hs.textContent = done ? '三题投完了，下面还有模组多选' : '到点自动关，票定格';
+      var hk = document.getElementById('vdHeroK');
+      if (hk) hk.textContent = done ? '新服三问' : '新服三问 · 距截止';
     }
 
     var bt = document.getElementById('vdBarT');
@@ -146,8 +151,10 @@
     var b = document.getElementById('vdBar');
     if (b) {
       b.classList.toggle('done', done);
+      var bk = b.querySelector('.vd-bk');
+      if (bk) bk.textContent = done ? '投票区' : '新服投票';
       var go = b.querySelector('.vd-go');
-      if (go) go.textContent = done ? '看结果' : '去投';
+      if (go) go.textContent = done ? '去投票' : '去投';
     }
 
     var dt = document.getElementById('vdDlgT');
