@@ -3,7 +3,8 @@
   var WATCH = { '要不要开一个新服？': 1, '新服开山头还是租聘服？': 1, '新服想玩什么？': 1 };
   var SEEN = 'tst_vote_cd_v1';
 
-  var S = { end: 0, skew: 0, on: false, closed: false };
+  var FALLBACK_END = 1796545140;
+  var S = { end: 0, skew: 0, on: false, closed: false, known: '' };
 
   function nowS() { return Math.floor(Date.now() / 1000) + S.skew; }
   function left() { return Math.max(0, S.end - nowS()); }
@@ -88,6 +89,15 @@
   }
 
   function paint() {
+    var g = document.getElementById('vdGateT');
+    if (g) {
+      var gl = Math.max(0, (S.end || FALLBACK_END) - nowS());
+      g.textContent = fmt(gl);
+      if (gl <= 0) {
+        var gm = document.getElementById('vdGate');
+        if (gm && gm.parentNode) gm.parentNode.removeChild(gm);
+      }
+    }
     if (!S.on) return;
     var s = left();
     var done = s <= 0;
@@ -175,23 +185,82 @@
       if (p.status === 'open') ends.push(Number(p.end_at));
       else closedEnds.push(Number(p.end_at));
     }
+    if (!ends.length && !closedEnds.length) { S.known = 'none'; return; }
     if (!ends.length) {
-      if (!closedEnds.length) return;
       S.end = Math.max.apply(null, closedEnds);
       S.closed = true;
     } else {
       S.end = Math.min.apply(null, ends);
     }
+    S.known = 'ok';
     S.on = true;
     style();
     mount();
     paint();
     popup();
     paint();
-    setInterval(paint, 1000);
+  }
+
+  function gateActive() {
+    if (S.known === 'none') return false;
+    return nowS() < (S.end || FALLBACK_END);
+  }
+
+  var gateOpen = null;
+
+  function gateSheet() {
+    if (document.getElementById('vdGate')) return;
+    style();
+    gateOpen = document.createElement('div');
+    gateOpen.id = 'vdGate';
+    gateOpen.className = 'vd-mask';
+    gateOpen.style.zIndex = '10120';
+    gateOpen.innerHTML = '<div class="vd-dlg"><div class="vd-k">TST · 注册暂缓</div>' +
+      '<h3>新服三问还在投，投完才开注册</h3>' +
+      '<div class="vd-t" id="vdGateT">--:--</div>' +
+      '<p>这会儿注册是关的，等这个数走完，刷新这页就能填。已有的账号照常登录，不受影响。</p>' +
+      '<div class="vd-act"><button type="button" class="vd-pri" data-ok>知道了</button><button type="button" class="vd-sec" data-jump>去投票</button></div></div>';
+    gateOpen.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-jump') !== null) {
+        if (gateOpen && gateOpen.parentNode) gateOpen.parentNode.removeChild(gateOpen);
+        location.href = '/index.html#vote';
+        return;
+      }
+      if (t.getAttribute('data-ok') !== null || t === gateOpen) {
+        if (gateOpen && gateOpen.parentNode) gateOpen.parentNode.removeChild(gateOpen);
+      }
+    });
+    document.body.appendChild(gateOpen);
+    paint();
+  }
+
+  function onGateClick(e) {
+    if (!gateActive()) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('[onclick*="viewRegister"]') && !t.closest('#regBtn')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    gateSheet();
+  }
+
+  function onGateSubmit(e) {
+    if (!gateActive()) return;
+    var f = e.target;
+    if (!f || f.id !== 'registerForm') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    gateSheet();
   }
 
   function start() {
+    document.addEventListener('click', onGateClick, true);
+    document.addEventListener('submit', onGateSubmit, true);
+    setInterval(paint, 1000);
     fetch(API + '/list?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.ok) boot(d); })
