@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T22:15:00+08:00",
+  "updated_at": "2026-12-07T22:19:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -16,7 +16,7 @@
     "note": "beta47：命令助手照参考客户端整页重做，输入时逐级补全、语法高亮、候选点一下插入，内置 1.21.90 全命令树 91 条，可导入自己的命令包。",
     "force": false,
     "size": 1812357,
-    "sha256": "aad76973883f0e2fb02ddd234ef83de55bc8b195bd22c625efd42d5d85920be0"
+    "sha256": "e948fbb8c27e6e0646b46fc68b1e102368cc4bb7d61b0efff77a6ee0eece7345"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
