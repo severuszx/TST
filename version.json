@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:28:00+08:00",
+  "updated_at": "2026-12-08T21:52:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta51.apk",
-    "versionCode": 127,
-    "versionName": "2.2.0-beta51",
-    "note": "beta51：选区助手输出改成实体选择器 @e[x=…,y=…,z=…,dx=…,dy=…,dz=…]，坐标支持小数；填/克隆两种老指令还留着。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta52.apk",
+    "versionCode": 128,
+    "versionName": "2.2.0-beta52",
+    "note": "beta52：选区助手重做。删掉框选画布和胶囊按钮，按参考客户端那套排版：区域六个数、前缀可改、结果一行选择器加圆形复制。",
     "force": false,
-    "size": 1820549,
-    "sha256": "4e049d35fb84bcef5688c6c5f1db579a2c9e09d486b8aa1ee9ed8e7700437cc9"
+    "size": 1812357,
+    "sha256": "8ed1f986e9f86002c9e2855ef597ffdcd8d6f59114855e23e4448cda63cd3c68"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
