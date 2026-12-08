@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:26:00+08:00",
+  "updated_at": "2026-12-08T21:28:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta50.apk",
-    "versionCode": 126,
-    "versionName": "2.2.0-beta50",
-    "note": "beta50：选区助手重做。加了能拖 A/B 两点的框选画布，clone 目标位置单独填，fill 支持 hollow/outline/destroy/keep，目标选择器回来了。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta51.apk",
+    "versionCode": 127,
+    "versionName": "2.2.0-beta51",
+    "note": "beta51：选区助手输出改成实体选择器 @e[x=…,y=…,z=…,dx=…,dy=…,dz=…]，坐标支持小数；填/克隆两种老指令还留着。",
     "force": false,
     "size": 1820549,
-    "sha256": "331a9db87626ac727ee60348ed7c896dd8f9ab81dc96b5319b8ef676eef24b47"
+    "sha256": "4e049d35fb84bcef5688c6c5f1db579a2c9e09d486b8aa1ee9ed8e7700437cc9"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
