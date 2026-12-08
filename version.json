@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:15:00+08:00",
+  "updated_at": "2026-12-08T21:26:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta49.apk",
-    "versionCode": 125,
-    "versionName": "2.2.0-beta49",
-    "note": "beta49：全客户端换成参考那套 UI。50 多个原生页共用新的玻璃卡标题栏、白卡圆角卡片、无边框行、青绿渐变主按钮；主页头部与底部 tab、登录注册、协议、异常、内容壳、调试终端、音乐播放器一起换了底色和主色。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta50.apk",
+    "versionCode": 126,
+    "versionName": "2.2.0-beta50",
+    "note": "beta50：选区助手重做。加了能拖 A/B 两点的框选画布，clone 目标位置单独填，fill 支持 hollow/outline/destroy/keep，目标选择器回来了。",
     "force": false,
-    "size": 1812357,
-    "sha256": "fd6fa17d9fdabb612d5988c316777d5b2a7c1cc30fcd1c521a233826aa638b9b"
+    "size": 1820549,
+    "sha256": "331a9db87626ac727ee60348ed7c896dd8f9ab81dc96b5319b8ef676eef24b47"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
