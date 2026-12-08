@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T22:20:00+08:00",
+  "updated_at": "2026-12-08T22:22:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta55.apk",
-    "versionCode": 131,
-    "versionName": "2.2.0-beta55",
-    "note": "beta55：选区助手照参考 1.0 版重做。坐标六格、目标下拉、12 个过滤器折叠项、指令前缀、生成/复制/重置，输出实体选择器 @e[...]；选自定义时筛选区自动置灰。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta56.apk",
+    "versionCode": 132,
+    "versionName": "2.2.0-beta56",
+    "note": "beta56：选区助手照参考 1.0 版重做。坐标六格、目标下拉、12 个过滤器折叠项、指令前缀、生成/复制/重置，输出实体选择器 @e[...]；自定义目标时筛选区置灰，坐标输错时提示不崩。",
     "force": false,
     "size": 1820549,
-    "sha256": "bd957358b08b1134d505af8f20f23fd092fff86ab62b058ab65b38f51ffb226c"
+    "sha256": "17e55b2e48374f1ad9bfb60ab83867d512d460c2e7327887caba2c16e9bf8873"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
