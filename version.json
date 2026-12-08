@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T22:22:00+08:00",
+  "updated_at": "2026-12-08T22:28:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta56.apk",
-    "versionCode": 132,
-    "versionName": "2.2.0-beta56",
-    "note": "beta56：选区助手照参考 1.0 版重做。坐标六格、目标下拉、12 个过滤器折叠项、指令前缀、生成/复制/重置，输出实体选择器 @e[...]；自定义目标时筛选区置灰，坐标输错时提示不崩。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta57.apk",
+    "versionCode": 133,
+    "versionName": "2.2.0-beta57",
+    "note": "beta57：选区助手功能按 1.0 版，视觉换回 TST 自己的青绿外壳，不再是苹果蓝。",
     "force": false,
     "size": 1820549,
-    "sha256": "17e55b2e48374f1ad9bfb60ab83867d512d460c2e7327887caba2c16e9bf8873"
+    "sha256": "b8723861ffca35ef8e2942b45ce0736a1f1f0943b417b189419f6773b494986b"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
