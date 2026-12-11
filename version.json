@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T22:50:00+08:00",
+  "updated_at": "2026-12-11T19:10:11+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta58.apk",
-    "versionCode": 134,
-    "versionName": "2.2.0-beta58",
-    "note": "beta58：选区助手自己重排版。A/B 两行角点加实时尺寸，条件改成标签行全平铺不再折叠，结果随输入即时生成。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta59.apk",
+    "versionCode": 135,
+    "versionName": "2.2.0-beta59",
+    "note": "beta59：选区助手不再横排左标签右控件，改成整套工具页的排版——字段名在输入框上方，成对的上下限左右并列，参数名跟在中文字段后面，结果放浅色块里，底部只有复制和重置。",
     "force": false,
     "size": 1820549,
-    "sha256": "d91127b70b31a0249251b3d7a8fe0c774850d81b2b7f68b8f45e86e17bf9c8cf"
+    "sha256": "ec19e98a00f517ba453085b988500a36f753352f36382c42a4187015c1a0cb35"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
