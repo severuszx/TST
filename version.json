@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T20:05:00+08:00",
+  "updated_at": "2026-12-11T21:30:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta61.apk",
-    "versionCode": 137,
-    "versionName": "2.2.0-beta61",
-    "note": "beta61：全端页面统一到样张规格。顶栏不再悬浮成卡片，改回贴边一条，标题 18 号、副标题 11 号；卡片圆角 14 去掉描边和阴影，主按钮改墨色实底浅字、高 46 圆角 12，次级按钮改透明底细边框；命令助手和音乐页的圆角、描边、阴影一并收齐。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta62.apk",
+    "versionCode": 138,
+    "versionName": "2.2.0-beta62",
+    "note": "beta62：修检查更新。装着 beta 包时被旧版本存下的“正式通道”标记压住，只去比 2.1.1，所以永远显示已是最新；现在按安装包判定通道，beta 包一律走 beta 段，服务端缺 beta 段时退回正式段兜底。提示也改成“已是最新 · 服务端 xxx”，能直接看到拿到的版本号。",
     "force": false,
     "size": 1816453,
-    "sha256": "f86d272ac3282ea1828cb392b0a66743a54773dfe988651d3cd6f87924e54de5"
+    "sha256": "c297aac452c34bb9d4ce3d47db44f59b1cb6dad85c6c727ec283a1eaf7706a65"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
