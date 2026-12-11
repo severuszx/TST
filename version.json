@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T19:31:04+08:00",
+  "updated_at": "2026-12-11T20:05:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta60.apk",
-    "versionCode": 136,
-    "versionName": "2.2.0-beta60",
-    "note": "beta60：选区助手按样张重做。起点终点两格并排，算完给体积和格数与安全/超限判定，fill、clone、setblock 三张卡切换，结果和包围盒预览跟着变，冷绿灰底色配深墨按钮。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta61.apk",
+    "versionCode": 137,
+    "versionName": "2.2.0-beta61",
+    "note": "beta61：全端页面统一到样张规格。顶栏不再悬浮成卡片，改回贴边一条，标题 18 号、副标题 11 号；卡片圆角 14 去掉描边和阴影，主按钮改墨色实底浅字、高 46 圆角 12，次级按钮改透明底细边框；命令助手和音乐页的圆角、描边、阴影一并收齐。",
     "force": false,
     "size": 1816453,
-    "sha256": "0686025668b08162e858ff1d40f2af7ee79b2099378e681ea7d62d61ceabe791"
+    "sha256": "f86d272ac3282ea1828cb392b0a66743a54773dfe988651d3cd6f87924e54de5"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
