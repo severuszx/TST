@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T21:52:00+08:00",
+  "updated_at": "2026-12-11T22:05:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta63.apk",
-    "versionCode": 139,
-    "versionName": "2.2.0-beta63",
-    "note": "beta63：百宝箱重排。去掉重复的大标题和两列等宽方块，改成顶部搜索加一排分组筛选，下面每组一张白卡、每行一个功能显示名称和一句说明。看全部时不再把常用重复铺一遍，常用单独一个筛选项。33 个功能现在按进服、数据、社区、工具、我的五组排开，每组带数量。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta64.apk",
+    "versionCode": 140,
+    "versionName": "2.2.0-beta64",
+    "note": "beta64：整站按 TST 全界面重构样张重排。首页改成账号一行、自动部署三项清单（能直接点去开权限）、中断续做横条、在线/TPS/延迟三格真数加时间戳、公告一行。设置改分组卡，每行带图标与分隔线，右侧状态字统一 12 号灰。百宝箱吸顶胶囊搜索、常用 2×2、五组两列 88 高单元。服务器状态把地址单独成条可长按复制，在线玩家改成名单行。公告加分类 chips，置顶与分类标签，正文两行截断点开看全。强制更新整页重做：先说清哪些接口关了、只留下载一条出路、底部给版本落差。登录页输入框 46 高、人机验证独立成块。全站去掉了卡片描边与页头大标题重复。",
     "force": false,
-    "size": 1816453,
-    "sha256": "387e430335c912f0bf280dd8847dafe3dfa8ce29b2450b2ced357bafddb7bb23"
+    "size": 1856700,
+    "sha256": "b34ad05b7ef6eb4143318a6660fd82e14ed8c158bfd6b958dfb3978ce9bc6635"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
