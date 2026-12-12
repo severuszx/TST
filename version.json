@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T12:11:00+08:00",
+  "updated_at": "2026-12-12T12:16:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta67.apk",
-    "versionCode": 143,
-    "versionName": "2.2.0-beta67",
-    "note": "beta67：下载器按专业下载工具重做——分片断点续传（关掉 App 再开会接着下）、任务队列限并发、全局限速、单块重试、ETag 变了自动重下；新加 BT 种子与磁力直接下载（tracker 找 peer、分片 SHA1 校验、多文件目录、本地已有数据先校验续传），下载页加了暂停/继续/删除和限速、并发开关。ed2k 只识别不接手。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta68.apk",
+    "versionCode": 144,
+    "versionName": "2.2.0-beta68",
+    "note": "beta68：下载器收尾。限速现在对 BT 也生效，种子任务完成后点开会说清楚文件在哪个文件夹、多少个文件，不会再弹“没有能打开的应用”；队列里 BT 任务带 peer 数。直链的分片断点、队列限并发、块级重试、ETag 变更重下都在。",
     "force": false,
     "size": 1877180,
-    "sha256": "5c359352e3e4359dea8bc5e23e8e6f2f4a098881a20b8cc7a89a268b22a189bc"
+    "sha256": "0f9886ac5572e6d6660cdad15bd97a6234b4da8354517d74e85b54c1f7d7dbf6"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
