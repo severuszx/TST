@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T22:10:00+08:00",
+  "updated_at": "2026-12-12T22:14:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta74.apk",
-    "versionCode": 150,
-    "versionName": "2.2.0-beta74",
-    "note": "beta74：修好 ID 查询复制出来只有 minecraft 的 bug——配方 1147 条、实体 125 条、实体事件 290 条、粒子 142 条、结构 17 条、迷雾 73 条、相机视角 6 条，共 1800 条 ID 之前被截断成 minecraft，现在完整；默认复制不带 minecraft:，点右上角可切回带前缀；显示与素材包查表统一按去前缀的名字匹配。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta76.apk",
+    "versionCode": 152,
+    "versionName": "2.2.0-beta76",
+    "note": "beta76：命令助手的「选目标」改成和根列表同一套白卡列表——一行一个 @p/@a/@r/@s/@e/@initiator，右边写用途，选中的行右边标「已选」，不再整块反黑；第二步同理；参数改成扁平行、点＋展开；底部预览条改成白卡。选区助手不再是另一套自研界面，直接复用这个页面（只显示选择器），选完复制就完事。素材包重做到 20.8MB：贴图 1010 张（取自官方 1.21.11 资源）、wiki 图 1043 张、wiki 简介 2175 条、wiki 链接 2249 个、音效 1091 个，覆盖 6828 个 ID；已装旧包的会提示更新。",
     "force": false,
-    "size": 2287018,
-    "sha256": "dc580544502451ce51b6c036f588802c1ad1098e0fcc273b399761d905bd9027"
+    "size": 2278826,
+    "sha256": "c5dddb4e4d3c2044b8a835c31430f3af45b757aaa5b4d0c35869cce1b909c4cf"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
