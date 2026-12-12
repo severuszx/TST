@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T21:26:00+08:00",
+  "updated_at": "2026-12-12T21:52:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta72.apk",
-    "versionCode": 148,
-    "versionName": "2.2.0-beta72",
-    "note": "beta72：ID 查询装进客户端（112 个列表、8723 条、219 条语法模板）；声音 ID 78.5% 可直接点播；命令助手加选择器面板（6 个目标、22 个参数、可选方括号）；新增悬浮助手，边玩边拼；删掉自动部署、命令库、指令投稿、指令工具、雪球菜单。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta73.apk",
+    "versionCode": 149,
+    "versionName": "2.2.0-beta73",
+    "note": "beta73：ID 查询复制默认不带 minecraft:，可切回；新增素材包（贴图 937、wiki 简介 1061、音效 1091）改成按需下载，安装包瘦到 2.2MB；首页直接给「音效试听」入口，搜「音效」也能搜到；命令助手选择器重做，先选目标再选是否加方括号，参数按目标过滤、分组、给常用值；选区助手重写，不再打不开；声明为非游戏应用，减少被游戏空间接管。",
     "force": false,
-    "size": 15988804,
-    "sha256": "bb94ba1e5e99b66486aed8083af9de218b1386f47bf5ca5a408e049900bfd370"
+    "size": 2287018,
+    "sha256": "80f4d7dcf75a1b296d4d61ae6859e210971bade6646ca2eacd899bd93e6cb697"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
