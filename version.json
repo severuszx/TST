@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T12:16:00+08:00",
+  "updated_at": "2026-12-12T14:56:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta68.apk",
-    "versionCode": 144,
-    "versionName": "2.2.0-beta68",
-    "note": "beta68：下载器收尾。限速现在对 BT 也生效，种子任务完成后点开会说清楚文件在哪个文件夹、多少个文件，不会再弹“没有能打开的应用”；队列里 BT 任务带 peer 数。直链的分片断点、队列限并发、块级重试、ETag 变更重下都在。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta69.apk",
+    "versionCode": 145,
+    "versionName": "2.2.0-beta69",
+    "note": "beta69：下载链路按实测改了四处。官网下载地址从 Pages 函数代理改成 302 直出对象存储，同一个包单流 3.04s 降到 1.18s（函数那层被限到 600KB/s，源站能给 1.6MB/s）。客户端自己跟 302、每跳都带 Range，所以 206 能拿到了。GitHub 三个源改成并发测 1.5 秒吞吐再选，不再抢首包。8MB 以下单流，分块大小按线程数算，小文件不再开多路。不认 Range 的地址点暂停会提示只能从头下。",
     "force": false,
     "size": 1877180,
-    "sha256": "0f9886ac5572e6d6660cdad15bd97a6234b4da8354517d74e85b54c1f7d7dbf6"
+    "sha256": "7f4878fe1ab65bea4a9a6014823cd31417c298f364c39466b22acb41d41d55f6"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
