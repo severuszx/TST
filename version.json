@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T09:12:00+08:00",
+  "updated_at": "2026-12-12T12:11:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta66.apk",
-    "versionCode": 142,
-    "versionName": "2.2.0-beta66",
-    "note": "beta66：修经济模拟器、调试终端进页闪退；所有页面加载失败改成错误卡不再闪退；选区助手改成生成目标选择器（@p/@r/@a/@e/@s，可加类型、距离、标签、坐标范围、limit 和 NBT）。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta67.apk",
+    "versionCode": 143,
+    "versionName": "2.2.0-beta67",
+    "note": "beta67：下载器按专业下载工具重做——分片断点续传（关掉 App 再开会接着下）、任务队列限并发、全局限速、单块重试、ETag 变了自动重下；新加 BT 种子与磁力直接下载（tracker 找 peer、分片 SHA1 校验、多文件目录、本地已有数据先校验续传），下载页加了暂停/继续/删除和限速、并发开关。ed2k 只识别不接手。",
     "force": false,
-    "size": 1856700,
-    "sha256": "e693477e7a54b0561c21e099aabc06a4e190a771a998d6cbed44c497dd318329"
+    "size": 1877180,
+    "sha256": "5c359352e3e4359dea8bc5e23e8e6f2f4a098881a20b8cc7a89a268b22a189bc"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
