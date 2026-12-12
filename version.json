@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T22:22:00+08:00",
+  "updated_at": "2026-12-12T09:12:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta65.apk",
-    "versionCode": 141,
-    "versionName": "2.2.0-beta65",
-    "note": "beta65：首页部署清单加了分隔线，三格数字与公告之间拉开 24；百宝箱常用去掉计数；全站页头统一 18 号、副文 11 号，参数行带图标与细线。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta66.apk",
+    "versionCode": 142,
+    "versionName": "2.2.0-beta66",
+    "note": "beta66：修经济模拟器、调试终端进页闪退；所有页面加载失败改成错误卡不再闪退；选区助手改成生成目标选择器（@p/@r/@a/@e/@s，可加类型、距离、标签、坐标范围、limit 和 NBT）。",
     "force": false,
     "size": 1856700,
-    "sha256": "bc254f59ae1661596f9e7da95e0689d682f1bf2a616b6a182c6d05ea0f56a325"
+    "sha256": "e693477e7a54b0561c21e099aabc06a4e190a771a998d6cbed44c497dd318329"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
