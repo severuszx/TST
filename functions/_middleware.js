@@ -22,6 +22,16 @@ function injectDeadline(html) {
   return html + tag;
 }
 
+const HERO_TAG = 'data-slide="emblem-1229004"';
+
+function injectHero(html) {
+  if (html.indexOf(HERO_TAG) >= 0) return html;
+  const anchor = '<div class="slide-item"><img src="ad3.jpg" alt="轮播图3" loading="lazy"></div>';
+  if (html.indexOf(anchor) < 0) return html;
+  const slide = '<div class="slide-item" data-slide="emblem-1229004"><img src="https://aka.doubaocdn.com/s/Dh9nVJHy5O" alt="玩家 UID 1229004 用金块在出生点搭出的党徽" loading="lazy"></div>';
+  return html.replace(anchor, anchor + '\n\n' + slide);
+}
+
 export async function onRequest(context) {
   const { request, next } = context;
   let pathname = '/';
@@ -58,7 +68,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0 && CACHE.html.indexOf(HERO_TAG) >= 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
@@ -74,7 +84,7 @@ export async function onRequest(context) {
         html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js?v=2" defer></script>\n</head>');
       }
     }
-    html = injectDeadline(html);
+    html = injectHero(injectDeadline(html));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
