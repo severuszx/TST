@@ -1,4 +1,5 @@
 const MAP = {
+  'theslowtide-2.2.0-beta69.apk': 'https://aka.doubaocdn.com/s/KvzGXUqEqL',
   'theslowtide-2.2.0-beta68.apk': 'https://aka.doubaocdn.com/s/z3SIcQ6Tx7',
   'theslowtide-2.2.0-beta67.apk': 'https://aka.doubaocdn.com/s/hHWohHbsBm',
   'theslowtide-2.2.0-beta66.apk': 'https://aka.doubaocdn.com/s/M4jtfV6twv',
@@ -19,7 +20,7 @@ const MAP = {
   'theslowtide-2.2.0-beta50.apk': 'https://aka.doubaocdn.com/s/c9ewUrKPJb',
   'theslowtide-2.2.0-beta49.apk': 'https://aka.doubaocdn.com/s/0rIII0Vvix',
   'theslowtide-2.2.0-beta48.apk': 'https://aka.doubaocdn.com/s/VXwp5GmWav',
-  'theslowtide-beta.apk': 'https://aka.doubaocdn.com/s/z3SIcQ6Tx7',
+  'theslowtide-beta.apk': 'https://aka.doubaocdn.com/s/KvzGXUqEqL',
   'theslowtide-2.2.0-beta47.apk': 'https://aka.doubaocdn.com/s/i7M233FOlU',
   'theslowtide-2.2.0-beta46.apk': 'https://aka.doubaocdn.com/s/VpzCvbEou5',
   'theslowtide-2.2.0-beta45.apk': 'https://aka.doubaocdn.com/s/jTlXWXazps',
@@ -72,32 +73,13 @@ function keyOf(params) {
   return String(Array.isArray(raw) ? raw.join('/') : raw).toLowerCase().replace(/^\/+/, '');
 }
 
-function fileName(key) {
-  return key.replace('theslowtide', 'TheSlowTide');
-}
-
-function redirect(src) {
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: src,
-      'cache-control': 'no-store',
-      'access-control-allow-origin': '*',
-      'content-disposition': 'attachment; filename="' + fileName('x') + '"',
-    },
-  });
-}
-
 export async function onRequestHead({ params }) {
   const key = keyOf(params);
   const src = MAP[key];
   if (!src) {
     return new Response('没有这个安装包', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
-  return new Response(null, {
-    status: 302,
-    headers: { location: src, 'cache-control': 'no-store' },
-  });
+  return new Response(null, { status: 302, headers: { location: src, 'cache-control': 'no-store' } });
 }
 
 export async function onRequestGet({ params }) {
@@ -115,7 +97,7 @@ export async function onRequestGet({ params }) {
       location: src,
       'cache-control': 'no-store',
       'access-control-allow-origin': '*',
-      'content-disposition': 'attachment; filename="' + fileName(key) + '"',
+      'content-disposition': 'attachment; filename="' + key.replace('theslowtide', 'TheSlowTide') + '"',
     },
   });
 }
