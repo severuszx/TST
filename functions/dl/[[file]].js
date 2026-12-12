@@ -76,14 +76,28 @@ function fileName(key) {
   return key.replace('theslowtide', 'TheSlowTide');
 }
 
+function redirect(src) {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: src,
+      'cache-control': 'no-store',
+      'access-control-allow-origin': '*',
+      'content-disposition': 'attachment; filename="' + fileName('x') + '"',
+    },
+  });
+}
+
 export async function onRequestHead({ params }) {
   const key = keyOf(params);
-  const ok = !!MAP[key];
-  const h = new Headers();
-  h.set('content-type', ok ? 'application/vnd.android.package-archive' : 'text/plain; charset=utf-8');
-  h.set('content-disposition', 'attachment; filename="' + fileName(key) + '"');
-  h.set('cache-control', ok ? 'public, max-age=600' : 'no-store');
-  return new Response(null, { status: ok ? 200 : 404, headers: h });
+  const src = MAP[key];
+  if (!src) {
+    return new Response('没有这个安装包', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  }
+  return new Response(null, {
+    status: 302,
+    headers: { location: src, 'cache-control': 'no-store' },
+  });
 }
 
 export async function onRequestGet({ params }) {
@@ -95,19 +109,13 @@ export async function onRequestGet({ params }) {
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
     });
   }
-  const up = await fetch(src, { method: 'GET', redirect: 'follow' });
-  if (!up.ok) {
-    return new Response('源站没给包（' + up.status + '），稍后重试。', {
-      status: 502,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
-    });
-  }
-  const buf = new Uint8Array(await up.arrayBuffer());
-  const h = new Headers();
-  h.set('content-type', 'application/vnd.android.package-archive');
-  h.set('content-disposition', 'attachment; filename="' + fileName(key) + '"');
-  h.set('cache-control', 'public, max-age=600');
-  h.set('access-control-allow-origin', '*');
-  h.set('content-length', String(buf.length));
-  return new Response(buf, { status: 200, headers: h });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: src,
+      'cache-control': 'no-store',
+      'access-control-allow-origin': '*',
+      'content-disposition': 'attachment; filename="' + fileName(key) + '"',
+    },
+  });
 }
