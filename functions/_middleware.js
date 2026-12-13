@@ -24,6 +24,23 @@ function injectDeadline(html) {
   return html + tag;
 }
 
+const VOTE_STRIPS = [
+  '<button class="nav-link nav-disabled" data-nav="vote" type="button" title="投票功能维护中，暂未开放">投票</button>',
+  '<button class="nav-link" onclick="location.href=\'index.html#vote\'">投票</button>',
+  '<a class="nav-link" href="#vote">投票</a>',
+  '<button class="admin-tab" data-tab="vote">投票管理</button>',
+];
+
+function stripVote(html) {
+  for (let i = 0; i < VOTE_STRIPS.length; i++) {
+    html = html.split(VOTE_STRIPS[i]).join('');
+  }
+  html = html.replace(/<section id="vote" class="page">[\s\S]*?<\/section>/, '');
+  html = html.replace(/<script[^>]*vote-widget\.js[^>]*><\/script>\s*/g, '');
+  html = html.replace(/<script[^>]*vote-deadline\.js[^>]*><\/script>\s*/g, '');
+  return html;
+}
+
 const EVENT_TAG = 'data-event="skysprint-s1"';
 
 function injectEvent(html) {
@@ -34,11 +51,11 @@ function injectEvent(html) {
   }
   const stale = '<p class="empty-hint">暂无进行中赛事；已结束的赛事会在回放区标注「已结束」，不再占用这里。</p>';
   if (html.indexOf(stale) >= 0) {
-    html = html.replace(stale, '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:4px 0;"><b>破空竞速 S1</b><span style="color:var(--text-secondary);">报名中 · 2026-12-20 22:00 截止</span></div>');
+    html = html.replace(stale, '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:4px 0;"><b>破空竞速 S1</b><span style="color:var(--text-secondary);">报名中 · 2026-12-19 22:00 截止</span></div>');
   }
   const homeCard = '定期举办裂痕杯等赛事，官方统一发放装备，公平竞技赢取奖励。';
   if (html.indexOf(homeCard) >= 0) {
-    html = html.replace(homeCard, '定期举办裂痕杯、破空竞速等赛事。破空竞速 S1 报名中，12-20 22:00 截止。');
+    html = html.replace(homeCard, '定期举办裂痕杯、破空竞速等赛事。破空竞速 S1 报名中，12-19 22:00 截止。');
   }
   return html;
 }
@@ -91,14 +108,14 @@ export async function onRequest(context) {
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('text/html')) return res;
     const tag = res.headers.get('etag') || '';
-    if (tag && LOGIN_CACHE.key === tag && LOGIN_CACHE.html && LOGIN_CACHE.html.indexOf(DEADLINE_TAG) >= 0) {
+    if (tag && LOGIN_CACHE.key === tag && LOGIN_CACHE.html) {
       const hc = new Headers(res.headers);
       hc.delete('content-length');
       hc.set('cache-control', 'no-store');
       return new Response(LOGIN_CACHE.html, { status: res.status, statusText: res.statusText, headers: hc });
     }
     try {
-      const html = injectDeadline(patchLogin(await res.text()));
+      const html = patchLogin(await res.text());
       const headers = new Headers(res.headers);
       headers.delete('content-length');
       headers.set('content-type', 'text/html; charset=utf-8');
@@ -117,7 +134,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0 && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0 && CACHE.html.indexOf('全服只此一支') >= 0) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0 && CACHE.html.indexOf('全服只此一支') >= 0 && CACHE.html.indexOf('id="vote"') < 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
@@ -126,14 +143,7 @@ export async function onRequest(context) {
 
   try {
     let html = await res.text();
-    if (html.indexOf('/vote-widget.js?v=') < 0) {
-      if (html.indexOf('/vote-widget.js') >= 0) {
-        html = html.replace('/vote-widget.js', '/vote-widget.js?v=2');
-      } else {
-        html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js?v=2" defer></script>\n</head>');
-      }
-    }
-    html = patchPost(injectEvent(injectHero(injectDeadline(html))));
+    html = patchPost(injectEvent(injectHero(stripVote(html))));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
