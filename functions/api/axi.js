@@ -1,7 +1,9 @@
 const SITE = 'https://theslowtide.pages.dev';
+const ME_URL = 'https://theslowtidefk.pages.dev/api/me';
 const POSTS = 'https://theslowtidefk.pages.dev/api/posts/list?limit=6';
 const PROXY = 'https://theslowtidefk.pages.dev/api/axi';
 const GATE = 'tst-axi-9f2c';
+const DAILY_DEFAULT = 30;
 
 const PERSONA = `你是「阿汐」，The Slow Tide（TST）服务器官网的吉祥物，也是站里的接待。
 形象：蓝色长发、头顶一块草方块、抱着钻石块的少女。
@@ -14,11 +16,36 @@ const PERSONA = `你是「阿汐」，The Slow Tide（TST）服务器官网的�
 - 不发链接，除非上面内容里明确给了。
 - 回答默认 1 到 3 句；确实要列步骤才用短列表。中文回答，对方用英文就用英文。`;
 
-function json(obj, status) {
+function json(obj, status, extra) {
   return new Response(JSON.stringify(obj), {
     status: status || 200,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, extra || {}),
   });
+}
+
+function cors(request) {
+  const origin = request.headers.get('Origin') || '';
+  return {
+    'access-control-allow-origin': origin || '*',
+    'access-control-allow-headers': 'content-type, authorization',
+    'access-control-allow-methods': 'POST, GET, OPTIONS',
+  };
+}
+
+async function accountOf(request) {
+  const tk = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!tk) return '';
+  try {
+    const r = await fetch(ME_URL, { headers: { Authorization: 'Bearer ' + tk } });
+    const d = await r.json();
+    if (d && d.ok) {
+      const mail = String(d.email || '').trim().toLowerCase();
+      if (mail) return mail;
+      const nick = String(d.nickname || '').trim().toLowerCase();
+      return nick ? 'nick:' + nick : '';
+    }
+  } catch (e) { }
+  return '';
 }
 
 async function latestPosts() {
@@ -58,6 +85,31 @@ const EVENT = `破空竞速 S1（基岩版 · 网易版）
 
 const buckets = new Map();
 
+function today() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+async function quotaLeft(db, account, limit) {
+  if (!db) return { left: limit, used: 0 };
+  await db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS axi_daily (day TEXT, account TEXT, n INTEGER, PRIMARY KEY (day, account))'),
+  ]);
+  const row = await db.prepare('SELECT n FROM axi_daily WHERE day=? AND account=?').bind(today(), account).first();
+  const used = Number(row && row.n) || 0;
+  return { left: Math.max(0, limit - used), used };
+}
+
+async function quotaBump(db, account) {
+  if (!db) return;
+  try {
+    await db.prepare('INSERT INTO axi_daily (day,account,n) VALUES (?,?,1) ON CONFLICT(day,account) DO UPDATE SET n=n+1').bind(today(), account).run();
+  } catch (e) { }
+}
+
+export async function onRequestOptions(context) {
+  return new Response(null, { status: 204, headers: cors(context.request) });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const ip = request.headers.get('CF-Connecting-IP') || '0';
@@ -66,17 +118,29 @@ export async function onRequestPost(context) {
   if (now - rec.t > 60000) { rec.n = 0; rec.t = now; }
   rec.n += 1;
   buckets.set(ip, rec);
-  if (rec.n > 12) return json({ ok: false, error: 'rate' }, 429);
+  if (rec.n > 12) return json({ ok: false, error: 'rate', msg: '一分钟说太多了' }, 429, cors(request));
+
+  const account = await accountOf(request);
+  if (!account) return json({ ok: false, error: 'login_required', msg: '先登录官网账号，才能跟阿汐聊' }, 401, cors(request));
+
+  const db = env && env.TST_DB;
+  const limit = Number(env.AXI_DAILY || DAILY_DEFAULT) || DAILY_DEFAULT;
+  let left = limit;
+  try {
+    const q = await quotaLeft(db, account, limit);
+    left = q.left;
+  } catch (e) { }
+  if (left <= 0) return json({ ok: false, error: 'quota', limit: limit, left: 0, msg: '今天的额度用完了' }, 429, cors(request));
 
   let body = {};
-  try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_body' }, 400); }
+  try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_body' }, 400, cors(request)); }
   const raw = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   const msgs = raw.filter(function (m) {
     return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim();
   }).map(function (m) {
     return { role: m.role, content: m.content.slice(0, 800) };
   });
-  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ ok: false, error: 'bad_body' }, 400);
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ ok: false, error: 'bad_body' }, 400, cors(request));
 
   const key = env.AXI_API_KEY || env.OPENAI_API_KEY || '';
   const base = (env.AXI_BASE || 'https://api.deepseek.com').replace(/\/+$/, '');
@@ -97,17 +161,27 @@ export async function onRequestPost(context) {
   try {
     const r = await fetch(target, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
     const d = await r.json().catch(function () { return null; });
-    if (!d) return json({ ok: false, error: 'upstream' }, 502);
-    if (d.error === 'rate') return json({ ok: false, error: 'rate' }, 429);
+    if (!d) return json({ ok: false, error: 'upstream' }, 502, cors(request));
+    if (d.error === 'rate') return json({ ok: false, error: 'rate', msg: '一分钟说太多了' }, 429, cors(request));
     const reply = d.reply || (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
-    if (!reply) return json({ ok: false, error: 'empty', msg: String(d.msg || d.error || '').slice(0, 160) }, 502);
-    return json({ ok: true, reply: String(reply).trim() });
+    if (!reply) return json({ ok: false, error: 'empty', msg: String(d.msg || d.error || '').slice(0, 160) }, 502, cors(request));
+    await quotaBump(db, account);
+    return json({ ok: true, reply: String(reply).trim(), left: Math.max(0, left - 1), limit: limit }, 200, cors(request));
   } catch (e) {
-    return json({ ok: false, error: 'network' }, 502);
+    return json({ ok: false, error: 'network' }, 502, cors(request));
   }
 }
 
 export async function onRequestGet(context) {
-  const env = (context && context.env) || {};
-  return json({ ok: true, mascot: '阿汐', ready: true, model: env.AXI_MODEL || 'deepseek-chat' });
+  const { request, env } = context;
+  const limit = Number((env && env.AXI_DAILY) || DAILY_DEFAULT) || DAILY_DEFAULT;
+  const account = await accountOf(request);
+  let left = limit;
+  if (account) {
+    try {
+      const q = await quotaLeft(env && env.TST_DB, account, limit);
+      left = q.left;
+    } catch (e) { }
+  }
+  return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: !!account, left: left, limit: limit }, 200, cors(request));
 }
