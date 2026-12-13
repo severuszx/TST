@@ -18,8 +18,7 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
 .row{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px}
 .row.me{flex-direction:row-reverse}
 .av{width:36px;height:36px;border-radius:6px;overflow:hidden;flex:none;background:#dcdcdc;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:600}
-.av img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
-.av.axi img{image-rendering:auto;object-fit:cover}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
 .bub{max-width:calc(100% - 64px);padding:9px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6;position:relative}
 .row.them .bub{background:#fff}
 .row.them .bub::before{content:'';position:absolute;left:-5px;top:12px;border:5px solid transparent;border-right-color:#fff;border-left:0}
@@ -104,13 +103,35 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
     logEl.innerHTML = html;
   }
 
-  var meReady = fetch('/api/me', { headers: { 'Authorization': 'Bearer ' + tk } })
+  function pickAvatar(d){
+    var keys = ['avatar','avatar_url','avatarDataUri','avatar_data','head','face','ava','pic','skin_head'];
+    for(var i=0;i<keys.length;i++){
+      var v = d[keys[i]];
+      if(v && typeof v === 'string' && v.length > 8) return v;
+    }
+    return '';
+  }
+
+  var meReady = fetch('/api/me', { headers: { 'Authorization': 'Bearer ' + tk }, cache: 'no-store' })
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(d && d.ok){
-        ME.name = d.nickname || d.name || d.username || '';
-        ME.avatar = d.avatar || d.avatar_url || d.head || d.face || '';
+        ME.name = d.nickname || d.name || d.username || (String(d.email||'').split('@')[0]) || '';
+        ME.avatar = pickAvatar(d);
       }
+    }).catch(function(){})
+    .then(function(){
+      if(ME.avatar || !ME.name) return;
+      return fetch('/api/posts', { cache: 'no-store' })
+        .then(function(r){ return r.json(); })
+        .then(function(p){
+          if(!p || !p.ok) return;
+          var list = p.posts || [];
+          for(var i=0;i<list.length;i++){
+            var n = String(list[i].author_nickname || list[i].name || '');
+            if(n && n === ME.name && list[i].author_avatar){ ME.avatar = list[i].author_avatar; return; }
+          }
+        }).catch(function(){});
     }).catch(function(){});
 
   meReady.then(function(){
