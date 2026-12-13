@@ -1,10 +1,12 @@
 export const AXI_HTML = `<style>
-#axiFab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;border:1px solid #E3EAE5;padding:0;background:#fff;box-shadow:0 8px 22px rgba(24,37,34,.16);cursor:pointer;z-index:99990;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
-#axiFab img{width:46px;height:auto;margin-bottom:-7px;}
-#axiPanel{position:fixed;right:16px;bottom:82px;width:334px;max-width:calc(100vw - 32px);height:452px;max-height:calc(100vh - 118px);background:#fff;border:1px solid #E3EAE5;border-radius:14px;box-shadow:0 18px 48px rgba(24,37,34,.22);display:none;flex-direction:column;overflow:hidden;z-index:99991;}
+#axiFab{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;border:none;padding:0;background:none;box-shadow:0 6px 18px rgba(24,37,34,.22);cursor:pointer;z-index:99990;overflow:hidden;display:block;transition:transform .18s ease,box-shadow .18s ease;}
+#axiFab img{width:100%;height:100%;display:block;object-fit:cover;}
+#axiFab:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,37,34,.26);}
+#axiFab:focus-visible{outline:2px solid #2F6F5E;outline-offset:3px;}
+#axiPanel{position:fixed;right:16px;bottom:86px;width:334px;max-width:calc(100vw - 32px);height:452px;max-height:calc(100vh - 120px);background:#fff;border:1px solid #E3EAE5;border-radius:14px;box-shadow:0 18px 48px rgba(24,37,34,.22);display:none;flex-direction:column;overflow:hidden;z-index:99991;}
 #axiPanel.on{display:flex;}
 #axiHead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #EEF2EF;}
-#axiHead img{width:34px;height:auto;display:block;}
+#axiHead img{width:36px;height:36px;display:block;border-radius:50%;}
 #axiHead b{font-size:14px;color:#182522;display:block;}
 #axiHead span{font-size:11px;color:#69766F;}
 #axiHead button{margin-left:auto;border:none;background:none;font-size:18px;line-height:1;color:#69766F;cursor:pointer;}
@@ -19,11 +21,11 @@ export const AXI_HTML = `<style>
 #axiIn{flex:1;border:1px solid #E3EAE5;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;resize:none;height:38px;line-height:20px;}
 #axiSend{border:none;background:#182522;color:#F8FAF8;border-radius:10px;padding:0 14px;font-size:13px;cursor:pointer;}
 #axiSend:disabled{opacity:.5;}
-@media (max-width:520px){#axiPanel{right:8px;left:8px;width:auto;bottom:78px;height:70vh;}#axiFab{right:12px;bottom:12px;}}
+@media (max-width:520px){#axiPanel{right:8px;left:8px;width:auto;bottom:80px;height:70vh;}#axiFab{right:14px;bottom:14px;width:52px;height:52px;}}
 </style>
-<button id="axiFab" type="button" aria-label="阿汐"><img src="https://aka.doubaocdn.com/s/ZGySxop070" alt=""></button>
+<button id="axiFab" type="button" aria-label="阿汐"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""></button>
 <div id="axiPanel" role="dialog" aria-label="和阿汐聊天">
-  <div id="axiHead"><img src="https://aka.doubaocdn.com/s/ZGySxop070" alt=""><div><b>阿汐</b><span>站里的事，问我</span></div><button id="axiClose" type="button" aria-label="关闭">×</button></div>
+  <div id="axiHead"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""><div><b>阿汐</b><span>站里的事，问我</span></div><button id="axiClose" type="button" aria-label="关闭">×</button></div>
   <div id="axiBody"></div>
   <div id="axiChips"><button data-q="破空竞速怎么报名">赛事怎么报名</button><button data-q="最近有什么新帖子">最近帖子</button><button data-q="服务器最近有什么公告">看公告</button></div>
   <div id="axiFoot"><textarea id="axiIn" maxlength="300" placeholder="说点什么…"></textarea><button id="axiSend" type="button">发送</button></div>
