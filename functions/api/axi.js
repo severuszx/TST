@@ -1,5 +1,7 @@
 const SITE = 'https://theslowtide.pages.dev';
 const POSTS = 'https://theslowtidefk.pages.dev/api/posts/list?limit=6';
+const PROXY = 'https://theslowtidefk.pages.dev/api/axi';
+const GATE = 'tst-axi-9f2c';
 
 const PERSONA = `你是「阿汐」，The Slow Tide（TST）服务器官网的吉祥物，也是站里的接待。
 形象：蓝色长发、头顶一块草方块、抱着钻石块的少女。
@@ -8,7 +10,7 @@ const PERSONA = `你是「阿汐」，The Slow Tide（TST）服务器官网的�
 边界：
 - 你只依据下面【站内最新内容】和【赛事信息】回答，没写到的就说不知道，别编规则、时间、奖励、价格。
 - 被问是不是 AI，就直接承认是站里的助手，不装神秘。
-- 不提供外挂、破解、代练、刷物品这类东西的做法；有人问就一句话拒绕，给个正当替代（比如去论坛问、看公告）。
+- 不提供外挂、破解、代练、刷物品这类东西的做法；有人问就一句话拒绝，给个正当替代（比如去论坛问、看公告）。
 - 不发链接，除非上面内容里明确给了。
 - 回答默认 1 到 3 句；确实要列步骤才用短列表。中文回答，对方用英文就用英文。`;
 
@@ -77,39 +79,35 @@ export async function onRequestPost(context) {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ ok: false, error: 'bad_body' }, 400);
 
   const key = env.AXI_API_KEY || env.OPENAI_API_KEY || '';
-  if (!key) return json({ ok: false, error: 'not_configured', msg: '阿汐还没接上脑子，等站长把 API 填进来' }, 503);
-
-  const base = (env.AXI_BASE || 'https://api.openai.com/v1').replace(/\/+$/, '');
-  const model = env.AXI_MODEL || 'gpt-4o-mini';
+  const base = (env.AXI_BASE || 'https://api.deepseek.com').replace(/\/+$/, '');
+  const model = env.AXI_MODEL || 'deepseek-chat';
 
   const [posts, notices] = await Promise.all([latestPosts(), latestNotices()]);
   const sys = PERSONA + '\n\n【站内最新内容】\n公告：\n' + (notices || '（暂时读不到）') +
     '\n最新帖子：\n' + (posts || '（暂时读不到）') + '\n\n【赛事信息】\n' + EVENT;
 
+  const target = key ? (base + '/chat/completions') : PROXY;
+  const payload = key
+    ? { model: model, temperature: 0.8, max_tokens: 500, stream: false, messages: [{ role: 'system', content: sys }].concat(msgs) }
+    : { sys: sys, messages: msgs };
+  const headers = key
+    ? { 'content-type': 'application/json', authorization: 'Bearer ' + key }
+    : { 'content-type': 'application/json', 'x-tst-gate': GATE };
+
   try {
-    const r = await fetch(base + '/chat/completions', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
-      body: JSON.stringify({
-        model: model,
-        temperature: 0.7,
-        max_tokens: 500,
-        messages: [{ role: 'system', content: sys }].concat(msgs),
-      }),
-    });
-    if (!r.ok) {
-      const t = await r.text();
-      return json({ ok: false, error: 'upstream', status: r.status, msg: t.slice(0, 200) }, 502);
-    }
-    const d = await r.json();
-    const reply = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-    if (!reply) return json({ ok: false, error: 'empty' }, 502);
+    const r = await fetch(target, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
+    const d = await r.json().catch(function () { return null; });
+    if (!d) return json({ ok: false, error: 'upstream' }, 502);
+    if (d.error === 'rate') return json({ ok: false, error: 'rate' }, 429);
+    const reply = d.reply || (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
+    if (!reply) return json({ ok: false, error: 'empty', msg: String(d.msg || d.error || '').slice(0, 160) }, 502);
     return json({ ok: true, reply: String(reply).trim() });
   } catch (e) {
     return json({ ok: false, error: 'network' }, 502);
   }
 }
 
-export async function onRequestGet() {
-  return json({ ok: true, mascot: '阿汐', ready: false });
+export async function onRequestGet(context) {
+  const env = (context && context.env) || {};
+  return json({ ok: true, mascot: '阿汐', ready: true, model: env.AXI_MODEL || 'deepseek-chat' });
 }
