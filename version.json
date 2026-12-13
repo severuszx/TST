@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:32:00+08:00",
+  "updated_at": "2026-12-13T12:45:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta79.apk",
-    "versionCode": 155,
-    "versionName": "2.2.0-beta79",
-    "note": "beta79：基岩版下载改回 mcapks 接口，版本列表从接口取，点版本列网盘来源并自动复制提取码，不再跳官网；下载页的失败与阶段文案改为专业表述。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta80.apk",
+    "versionCode": 156,
+    "versionName": "2.2.0-beta80",
+    "note": "beta80：修连接问题。电驴请求分片的报文少了结束偏移，真实节点一律丢弃请求，所以接上源却一直是 0 字节；压缩分包的字段偏移也错了；队列等待从 90 秒放宽到 4 分钟，断了会自动重连并重新取源。HTTP 分块下载改成多轮重试，不再一块失败就整单作废，服务器忽略 Range 时自动退回单流。",
     "force": false,
     "size": 1983938,
-    "sha256": "61ddbd5985ccd7574558b4169a8dd9a53aa1ad79f32c7987307fc54a93f8063b"
+    "sha256": "f210e278b1c6db248cb86247d7795b9d08dcb75bbc76c7aaa4ea6c8bb0967f20"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
