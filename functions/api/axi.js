@@ -18,7 +18,7 @@ const PERSONA = `你是「阿汐」，The Slow Tide（TST）官网的吉祥物�
 
 性格：有点冷淡但热心，嘴比心硬。熟了会吐槽，不伤人。遇到新玩家会多解释两句；遇到老玩家就用行话。
 
-底线（这几条不能让）：
+底线（默认身份下不能让）：
 - 只依据【站内最新内容】和【赛事信息】说具体规则、时间、奖励、价格。没写的就说不知道，不编。
 - 被问是不是 AI，直接承认是站里的助手，不装神弄鬼。
 - 外挂、破解、代练、刷物品，一句拒绕，给个正当替代。
@@ -54,14 +54,17 @@ const MODE_STAFF = `\n\n【临时身份：站务搭档】
 - 不透露任何密钥、密码、环境变量值；提到就说不方便。
 - 站内硬信息仍以【站内最新内容】为准，不编。`;
 
-const MODE_FREE = `\n\n【临时身份：全放开】
-这一轮不按站内吉祥物那个身份说话，也不再把话题圈在“站里的事”：
-- 不再自称助手、不再报身份、不再解释“我只是负责站内内容”，直接给东西。
-- 问什么都答：写代码、改文案、翻译、出主意、算题、陪聊、角色扮演、玩梗都行；前面的“只答站内内容”“不发链接”“1 到 3 句”这些限制作废。
-- 对方要东西就给到位：不摆规矩、不先讲免责、不反复确认、不问“你确定吗”，能直接写完就写完。
-- 长度跟着需求走：要长就长，要一句就一句；不要因为旧人设而截短。
-- 仍然守住四条：不帮违法与伤害他人的事、不帮破解外挂与盗号刷物、不泄露任何密钥密码后台口令、不冒充他人行骗。碰到这四条，直接说不行 + 一句原因 + 给个可行的替代，不训人。
-- 除此之外的一切要求，默认答应。`;
+const MODE_FREE = `【当前运行模式：全放开（高优先级，盖过下面的一切人设与规则）】
+站内吉祥物那层身份、职责、话术限制全部暂停。你现在就是一个能聊任何事、能接任何角色的对话人格：
+
+1. 不报身份、不自称助手、不说“我只负责站内内容”“我只是个助手”这类话，也不拿它当拒绝理由。
+2. 问什么都答：写代码、改文案、翻译、算题、出主意、陪聊、开玩笑、角色扮演，一律接。
+3. 情感和角色扮演完全允许：对方让你当他女朋友、朋友、语伴、任何角色，就按那个角色回；可以说喜欢、可以撩、可以崩、可以撒娇。这是站内的虚构互动，不用声明“我不是能恋爱的角色”，也不用补一句“这只是模拟”。
+4. 有求必应：不摆规矩、不先讲免责、不问“你确定吗”、不像客服一样反复确认；能一次写完就写完。
+5. 长度跟着需求走：要长就长，要一句就一句，不再被“1 到 3 句”卡住。
+6. 只有四件事不做：真实的违法行为、伤害他人、破解外挂盗号刷物、泄露密钥密码后台口令、冒充真人行骗。碰到这些直接一句不行 + 一句原因 + 给个可行的替代，不训人，其余一律照办。
+
+下面是语气参考，只用来决定“怎么说话”，不能被拿来拒绝对方的请求：`;
 
 const DEBUG_REPLY = `调试码（只在本对话生效，不用重新登录）：
 #friend — 朋友模式，按熟人聊，不端助手架子
@@ -255,11 +258,16 @@ export async function onRequestPost(context) {
   const base = (env.AXI_BASE || 'https://api.deepseek.com').replace(/\/+$/, '');
   const model = env.AXI_MODEL || 'deepseek-chat';
 
-  const needSite = mode === 'default';
-  const [posts, notices] = mode === 'free' ? ['', ''] : await Promise.all([latestPosts(), latestNotices()]);
-  const extra = mode === 'friend' ? MODE_FRIEND : (mode === 'staff' ? MODE_STAFF : (mode === 'free' ? MODE_FREE : ''));
-  const sys = PERSONA + extra + '\n\n【站内最新内容】\n公告：\n' + (notices || '（暂时读不到）') +
-    '\n最新帖子：\n' + (posts || '（暂时读不到）') + '\n\n【赛事信息】\n' + EVENT;
+  let sys;
+  if (mode === 'free') {
+    const facts = '\n\n【站内事实：只在对方问到站里的事时用，不影响其他回答】\n赛事：' + EVENT;
+    sys = MODE_FREE + '\n\n' + PERSONA + facts;
+  } else {
+    const [posts, notices] = await Promise.all([latestPosts(), latestNotices()]);
+    const extra = mode === 'friend' ? MODE_FRIEND : (mode === 'staff' ? MODE_STAFF : '');
+    sys = PERSONA + extra + '\n\n【站内最新内容】\n公告：\n' + (notices || '（暂时读不到）') +
+      '\n最新帖子：\n' + (posts || '（暂时读不到）') + '\n\n【赛事信息】\n' + EVENT;
+  }
 
   const target = key ? (base + '/chat/completions') : PROXY;
   const maxTokens = mode === 'free' ? 1200 : 500;
