@@ -1,4 +1,7 @@
-export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}</style>
+export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}
+[data-annshare]{margin-top:10px;padding:6px 12px;font-size:13px;color:#2E7D6B;border-color:#CFE0DA;background:#fff;}
+[data-annshare]:hover{background:#F1F7F4;}
+</style>
 <script>
 (function(){
   if(window.__tstShare) return; window.__tstShare=1;
