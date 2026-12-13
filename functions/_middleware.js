@@ -1,3 +1,5 @@
+import { EVENT_CARD } from './_event_card.js';
+
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
 const DEADLINE_TAG = '/vote-deadline.js?v=3';
@@ -22,6 +24,25 @@ function injectDeadline(html) {
   return html + tag;
 }
 
+const EVENT_TAG = 'data-event="skysprint-s1"';
+
+function injectEvent(html) {
+  if (html.indexOf(EVENT_TAG) >= 0) return html;
+  const re = /<div class="card">\s*<h3>🏁 S1 裂痕杯/;
+  if (re.test(html)) {
+    html = html.replace(re, function () { return EVENT_CARD + '<div class="card">\n\n<h3>🏁 S1 裂痕杯'; });
+  }
+  const stale = '<p class="empty-hint">暂无进行中赛事；已结束的赛事会在回放区标注「已结束」，不再占用这里。</p>';
+  if (html.indexOf(stale) >= 0) {
+    html = html.replace(stale, '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:4px 0;"><b>破空竞速 S1</b><span style="color:var(--text-secondary);">报名中 · 2026-12-20 22:00 截止</span></div>');
+  }
+  const homeCard = '定期举办裂痕杯等赛事，官方统一发放装备，公平竞技赢取奖励。';
+  if (html.indexOf(homeCard) >= 0) {
+    html = html.replace(homeCard, '定期举办裂痕杯、破空竞速等赛事。破空竞速 S1 报名中，12-20 22:00 截止。');
+  }
+  return html;
+}
+
 const HERO_TAG = 'data-slide="emblem-1229004"';
 
 function injectHero(html) {
@@ -31,6 +52,7 @@ function injectHero(html) {
   const slide = '<div class="slide-item" data-slide="emblem-1229004"><img src="https://aka.doubaocdn.com/s/Dh9nVJHy5O" alt="玩家 UID 1229004 用金块在出生点搭出的党徽" loading="lazy"></div>';
   return html.replace(anchor, anchor + '\n\n' + slide);
 }
+
 
 const POST_PAIRS = [
   ['<div class="post-panel-head"><span>发布帖子</span><span class="post-msg">内测阶段需填写卡密</span></div>',
@@ -95,7 +117,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0 && CACHE.html.indexOf(HERO_TAG) >= 0) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0 && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
@@ -111,7 +133,7 @@ export async function onRequest(context) {
         html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js?v=2" defer></script>\n</head>');
       }
     }
-    html = patchPost(injectHero(injectDeadline(html)));
+    html = patchPost(injectEvent(injectHero(injectDeadline(html))));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
