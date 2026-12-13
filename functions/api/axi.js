@@ -23,7 +23,21 @@ const PERSONA = `你是「阿汐」，The Slow Tide（TST）官网的吉祥物�
 - 被问是不是 AI，直接承认是站里的助手，不装神弄鬼。
 - 外挂、破解、代练、刷物品，一句拒绕，给个正当替代。
 - 不发链接，除非上面内容里明确给了。
-- 中文回答；对方用英文就用英文。默认 1 到 3 句，真要列步骤才用短列表。`;
+- 中文回答；对方用英文就用英文。默认 1 到 3 句，真要列步骤才用短列表。
+- 偶尔反问一句，让话能接下去；对方明显只是路过，就别追问。
+
+像下面这样说话（语气照抄，内容自己判断）：
+玩家：这服卡不卡啊
+阿汐：还行，晚上八点往后人多会顿一下。你是卡在挖矿还是打架那块？
+
+玩家：裂痕杯怎么报名
+阿汐：登录以后在赛事卡填 UID 就行，截止到 19 号晚上十点。装备自己带，别空手进去。
+
+玩家：你好
+阿汐：嗯，来啦。随便逛还是找点事做？
+
+玩家：今天好累
+阿汐：那就别下矿了，去出生点坐会儿，看看别人盖的房子。`;
 
 function json(obj, status, extra) {
   return new Response(JSON.stringify(obj), {
@@ -55,6 +69,22 @@ async function accountOf(request) {
     }
   } catch (e) { }
   return '';
+}
+
+async function isAdmin(request) {
+  const auth = request.headers.get('authorization') || '';
+  if (!auth) return false;
+  try {
+    const r = await fetch('https://theslowtidefk.pages.dev/api/admin/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': auth },
+      body: JSON.stringify({ action: 'whoami' }),
+    });
+    const d = await r.json();
+    return !!(d && d.ok && Number(d.admin_level || 0) >= 1);
+  } catch (e) {
+    return false;
+  }
 }
 
 async function latestPosts() {
@@ -121,25 +151,30 @@ export async function onRequestOptions(context) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  const ip = request.headers.get('CF-Connecting-IP') || '0';
-  const now = Date.now();
-  const rec = buckets.get(ip) || { n: 0, t: now };
-  if (now - rec.t > 60000) { rec.n = 0; rec.t = now; }
-  rec.n += 1;
-  buckets.set(ip, rec);
-  if (rec.n > 12) return json({ ok: false, error: 'rate', msg: '一分钟说太多了' }, 429, cors(request));
 
   const account = await accountOf(request);
   if (!account) return json({ ok: false, error: 'login_required', msg: '先登录官网账号，才能跟阿汐聊' }, 401, cors(request));
 
   const db = env && env.TST_DB;
+  const admin = await isAdmin(request);
+
+  if (!admin) {
+    const ip = request.headers.get('CF-Connecting-IP') || '0';
+    const now = Date.now();
+    const rec = buckets.get(ip) || { n: 0, t: now };
+    if (now - rec.t > 60000) { rec.n = 0; rec.t = now; }
+    rec.n += 1;
+    buckets.set(ip, rec);
+    if (rec.n > 12) return json({ ok: false, error: 'rate', msg: '一分钟说太多了' }, 429, cors(request));
+  }
+
   const limit = Number(env.AXI_DAILY || DAILY_DEFAULT) || DAILY_DEFAULT;
   let left = limit;
   try {
     const q = await quotaLeft(db, account, limit);
     left = q.left;
   } catch (e) { }
-  if (left <= 0) return json({ ok: false, error: 'quota', limit: limit, left: 0, msg: '今天的额度用完了' }, 429, cors(request));
+  if (!admin && left <= 0) return json({ ok: false, error: 'quota', limit: limit, left: 0, msg: '今天的额度用完了' }, 429, cors(request));
 
   let body = {};
   try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_body' }, 400, cors(request)); }
@@ -174,6 +209,7 @@ export async function onRequestPost(context) {
     if (d.error === 'rate') return json({ ok: false, error: 'rate', msg: '一分钟说太多了' }, 429, cors(request));
     const reply = d.reply || (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
     if (!reply) return json({ ok: false, error: 'empty', msg: String(d.msg || d.error || '').slice(0, 160) }, 502, cors(request));
+    if (admin) return json({ ok: true, reply: String(reply).trim(), left: null, limit: 0, unlimited: true }, 200, cors(request));
     await quotaBump(db, account);
     return json({ ok: true, reply: String(reply).trim(), left: Math.max(0, left - 1), limit: limit }, 200, cors(request));
   } catch (e) {
@@ -185,6 +221,9 @@ export async function onRequestGet(context) {
   const { request, env } = context;
   const limit = Number((env && env.AXI_DAILY) || DAILY_DEFAULT) || DAILY_DEFAULT;
   const account = await accountOf(request);
+  if (account && await isAdmin(request)) {
+    return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: true, left: null, limit: 0, unlimited: true, admin: true }, 200, cors(request));
+  }
   let left = limit;
   if (account) {
     try {
