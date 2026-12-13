@@ -1,6 +1,6 @@
 const ME_URL = 'https://theslowtidefk.pages.dev/api/me';
 const EV = 'skysprint-s1';
-const DEADLINE = Date.UTC(2026, 11, 20, 14, 0, 0);
+const DEADLINE = Date.UTC(2026, 11, 19, 14, 0, 0);
 
 function cors(request) {
   const origin = request.headers.get('Origin') || '';
@@ -59,7 +59,7 @@ async function state(db, account) {
       }
     } catch (e) {  }
   }
-  return { ok: true, count, me, login: !!account, closed: Date.now() > DEADLINE, deadline: '2026-12-20 22:00' };
+  return { ok: true, count, me, login: !!account, closed: Date.now() > DEADLINE, deadline: '2026-12-19 22:00' };
 }
 
 async function isAdmin(request) {
