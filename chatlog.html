@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ededed">
+<title>聊天记录 · 阿汐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;padding-bottom:env(safe-area-inset-bottom)}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));background:#ededed;border-bottom:.5px solid #dcdcdc}
+.bar h1{font-size:16px;font-weight:600;margin:0;flex:1}
+.bar a,.bar button{font-size:13px;border:none;background:#fff;color:#111;padding:6px 12px;border-radius:8px;text-decoration:none;cursor:pointer}
+.bar button:active,.bar a:active{opacity:.7}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+.time{text-align:center;color:#999;font-size:12px;margin:14px 0 10px}
+.row{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px}
+.row.me{flex-direction:row-reverse}
+.av{width:36px;height:36px;border-radius:6px;overflow:hidden;flex:none;background:#dcdcdc;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.me{background:#5b6675}
+.bub{max-width:calc(100% - 64px);padding:9px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6;position:relative}
+.row.them .bub{background:#fff}
+.row.them .bub::before{content:'';position:absolute;left:-5px;top:12px;border:5px solid transparent;border-right-color:#fff;border-left:0}
+.row.me .bub{background:#95ec69}
+.row.me .bub::before{content:'';position:absolute;right:-5px;top:12px;border:5px solid transparent;border-left-color:#95ec69;border-right:0}
+.state{text-align:center;color:#999;font-size:13px;padding:40px 0}
+.tip{max-width:720px;margin:0 auto;padding:0 12px 12px;color:#999;font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="bar"><h1>和阿汐的聊天记录</h1><button id="save" type="button">存成图片</button><a href="/">回首页</a></div>
+<div class="wrap" id="log"><div class="state">读取中…</div></div>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+  var logEl = document.getElementById('log');
+  var tipEl = document.getElementById('tip');
+  var AV = 'https://aka.doubaocdn.com/s/DvzS7BLilW';
+  var DATA = [];
+  var tk = localStorage.getItem('tst_token') || '';
+  if(!tk){ logEl.innerHTML = '<div class="state">先<a href="/login">登录</a>再来看。</div>'; return; }
+
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function hm(ts){
+    if(!ts) return '';
+    var d = new Date(ts), now = new Date();
+    var p = function(n){ return n<10?'0'+n:''+n; };
+    var day = (d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate()) ? '今天' : (d.getMonth()+1)+'月'+d.getDate()+'日';
+    return day + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function paint(){
+    if(!DATA.length){ logEl.innerHTML = '<div class="state">还没聊过。</div>'; return; }
+    var html = '', last = 0;
+    DATA.forEach(function(m){
+      if(m.ts && m.ts - last > 300000){ html += '<div class="time">' + hm(m.ts) + '</div>'; last = m.ts; }
+      var me = m.role === 'user';
+      html += '<div class="row ' + (me?'me':'them') + '">' +
+        '<div class="av ' + (me?'me':'') + '">' + (me ? '你' : '<img src="' + AV + '" alt="阿汐">') + '</div>' +
+        '<div class="bub">' + esc(m.content) + '</div></div>';
+    });
+    logEl.innerHTML = html;
+  }
+
+  fetch('/api/axi-log', { headers: { 'Authorization': 'Bearer ' + tk } })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.ok){ DATA = d.messages || []; paint(); if(DATA.length) tipEl.textContent = '共 ' + DATA.length + ' 条，存成图片以后可以去相册看。'; }
+      else if(d && d.error === 'forbidden'){ logEl.innerHTML = '<div class="state">这张记录只有管理员能看。</div>'; }
+      else if(d && d.error === 'login_required'){ logEl.innerHTML = '<div class="state">先<a href="/login">登录</a>再来看。</div>'; }
+      else { logEl.innerHTML = '<div class="state">读取失败，刷一下再试。</div>'; }
+    })
+    .catch(function(){ logEl.innerHTML = '<div class="state">网络断了。</div>'; });
+
+  function wrapLines(ctx, text, maxW){
+    var out = [], line = '';
+    var chars = String(text).split('');
+    for(var i=0;i<chars.length;i++){
+      var ch = chars[i];
+      if(ch === '\n'){ out.push(line); line=''; continue; }
+      var test = line + ch;
+      if(ctx.measureText(test).width > maxW && line){ out.push(line); line = ch; }
+      else line = test;
+    }
+    if(line) out.push(line);
+    return out.slice(0, 400);
+  }
+
+  function rrect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+
+  document.getElementById('save').addEventListener('click', function(){
+    if(!DATA.length) return;
+    var W = 750, PAD = 24, AVT = 72, GAP = 10, MAXTXT = 430;
+    var c = document.createElement('canvas');
+    var ctx = c.getContext('2d');
+    var FONT = '30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    var LH = 44, BP = 18, BS = 14;
+    var blocks = [];
+    ctx.font = FONT;
+    var total = PAD;
+    DATA.forEach(function(m){
+      var lines = wrapLines(ctx, m.content, MAXTXT);
+      var bh = lines.length * LH + BP * 2;
+      blocks.push({ me: m.role === 'user', lines: lines, h: bh, ts: m.ts });
+      total += Math.max(bh, AVT) + GAP * 2 + BS;
+    });
+    total += PAD;
+    if(total > 16000) total = 16000;
+    c.width = W; c.height = total;
+    ctx = c.getContext('2d');
+    ctx.fillStyle = '#ededed'; ctx.fillRect(0,0,W,total);
+    ctx.font = FONT; ctx.textBaseline = 'top';
+    var y = PAD, lastTs = 0;
+    blocks.forEach(function(b){
+      if(b.ts && b.ts - lastTs > 300000){
+        ctx.fillStyle = '#9b9b9b'; ctx.font = '24px -apple-system,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(hm(b.ts), W/2, y);
+        y += 40; ctx.textAlign = 'left'; ctx.font = FONT;
+        lastTs = b.ts;
+      }
+      var bw = 0;
+      b.lines.forEach(function(l){ bw = Math.max(bw, ctx.measureText(l).width); });
+      bw = Math.min(MAXTXT, bw) + BP * 2;
+      var bx = b.me ? (W - PAD - AVT - GAP - bw) : (PAD + AVT + GAP);
+      ctx.fillStyle = b.me ? '#95ec69' : '#ffffff';
+      rrect(ctx, bx, y, bw, b.h, 12); ctx.fill();
+      ctx.fillStyle = '#111827';
+      b.lines.forEach(function(l,i){ ctx.fillText(l, bx + BP, y + BP + i*LH); });
+      ctx.fillStyle = '#b8b8b8';
+      rrect(ctx, b.me ? (W - PAD - AVT) : PAD, y, AVT, AVT, 14); ctx.fill();
+      if(b.me){ ctx.fillStyle = '#7a7a7a'; ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('你', b.me ? (W - PAD - AVT/2) : PAD + AVT/2, y + 22); ctx.textAlign = 'left'; ctx.font = FONT; }
+      y += Math.max(b.h, AVT) + GAP * 2 + BS;
+    });
+    c.toBlob(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '阿汐聊天记录.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      tipEl.textContent = '存好了，去相册/下载里看。';
+    }, 'image/png');
+  });
+})();
+</script>
+</body>
+</html>
