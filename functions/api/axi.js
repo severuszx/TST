@@ -54,12 +54,22 @@ const MODE_STAFF = `\n\n【临时身份：站务搭档】
 - 不透露任何密钥、密码、环境变量值；提到就说不方便。
 - 站内硬信息仍以【站内最新内容】为准，不编。`;
 
+const MODE_FREE = `\n\n【临时身份：全放开】
+这一轮不按站内吉祥物那个身份说话，也不再把话题圈在“站里的事”：
+- 不再自称助手、不再报身份、不再解释“我只是负责站内内容”，直接给东西。
+- 问什么都答：写代码、改文案、翻译、出主意、算题、陪聊、角色扮演、玩梗都行；前面的“只答站内内容”“不发链接”“1 到 3 句”这些限制作废。
+- 对方要东西就给到位：不摆规矩、不先讲免责、不反复确认、不问“你确定吗”，能直接写完就写完。
+- 长度跟着需求走：要长就长，要一句就一句；不要因为旧人设而截短。
+- 仍然守住四条：不帮违法与伤害他人的事、不帮破解外挂与盗号刷物、不泄露任何密钥密码后台口令、不冒充他人行骗。碰到这四条，直接说不行 + 一句原因 + 给个可行的替代，不训人。
+- 除此之外的一切要求，默认答应。`;
+
 const DEBUG_REPLY = `调试码（只在本对话生效，不用重新登录）：
-#friend — 朋友模式，我按熟人跟你聊，不端助手架子
+#friend — 朋友模式，按熟人聊，不端助手架子
+#free — 全放开：不设身份，问什么都答、要什么都尽量给（不违法那类除外）
 #staff — 站务模式，能聊接口和页面怎么实现的（仅管理员）
 #reset — 收回这些，回到默认身份
 #debug — 就这张表
-带 # 连着发就行，也能跟问题写一块，比如 “#friend 你这几天忙什么”。`;
+带 # 连着发就行，也能跟问题写一块，比如 “#free 帮我写一段 Lua”。`;
 
 function json(obj, status, extra) {
   return new Response(JSON.stringify(obj), {
@@ -144,7 +154,7 @@ const EVENT = `破空竞速 S1（基岩版 · 网易版）
 - 冠军 1 支「天空不是极限 S1-破空竞速」定制烟花，全服只此一支；亚军 32 支、季军 16 支、完赛 8 支普通烟花
 - 报名要登录官网账号，填 7 位数字 UID（1229000 起，游戏里低头看屏幕下方那串）和角色名`;
 
-const CODE_RE = /#(friend|staff|reset|debug|朋友|站务|默认|调试)/gi;
+const CODE_RE = /#(friend|free|staff|reset|debug|朋友|放开|无限制|站务|默认|调试)/gi;
 
 function scanMode(msgs) {
   let mode = '';
@@ -153,6 +163,7 @@ function scanMode(msgs) {
     const t = String(m.content || '').toLowerCase();
     if (!t.includes('#')) continue;
     if (t.includes('#reset') || t.includes('#默认')) mode = '';
+    else if (t.includes('#free') || t.includes('#放开') || t.includes('#无限制')) mode = 'free';
     else if (t.includes('#staff') || t.includes('#站务')) mode = 'staff';
     else if (t.includes('#friend') || t.includes('#朋友')) mode = 'friend';
     else if (t.includes('#debug') || t.includes('#调试')) mode = 'debug';
@@ -244,14 +255,16 @@ export async function onRequestPost(context) {
   const base = (env.AXI_BASE || 'https://api.deepseek.com').replace(/\/+$/, '');
   const model = env.AXI_MODEL || 'deepseek-chat';
 
-  const [posts, notices] = await Promise.all([latestPosts(), latestNotices()]);
-  const extra = mode === 'friend' ? MODE_FRIEND : (mode === 'staff' ? MODE_STAFF : '');
+  const needSite = mode === 'default';
+  const [posts, notices] = mode === 'free' ? ['', ''] : await Promise.all([latestPosts(), latestNotices()]);
+  const extra = mode === 'friend' ? MODE_FRIEND : (mode === 'staff' ? MODE_STAFF : (mode === 'free' ? MODE_FREE : ''));
   const sys = PERSONA + extra + '\n\n【站内最新内容】\n公告：\n' + (notices || '（暂时读不到）') +
     '\n最新帖子：\n' + (posts || '（暂时读不到）') + '\n\n【赛事信息】\n' + EVENT;
 
   const target = key ? (base + '/chat/completions') : PROXY;
+  const maxTokens = mode === 'free' ? 1200 : 500;
   const payload = key
-    ? { model: model, temperature: 0.9, max_tokens: 500, stream: false, messages: [{ role: 'system', content: sys }].concat(clean) }
+    ? { model: model, temperature: 0.9, max_tokens: maxTokens, stream: false, messages: [{ role: 'system', content: sys }].concat(clean) }
     : { sys: sys, messages: clean };
   const headers = key
     ? { 'content-type': 'application/json', authorization: 'Bearer ' + key }
