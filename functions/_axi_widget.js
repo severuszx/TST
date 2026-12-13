@@ -22,6 +22,7 @@ export const AXI_HTML = `<style>
 #axiHead b{font-size:14px;color:#182522;display:block;}
 #axiHead span{font-size:11px;color:#69766F;display:block;}
 #axiHead .x{margin-left:auto;border:none;background:none;font-size:22px;line-height:1;color:#69766F;cursor:pointer;padding:6px 8px;}
+#axiHead .clr{margin-left:auto;border:none;background:none;font-size:11.5px;color:#69766F;cursor:pointer;padding:6px 4px;}
 #axiBody{flex:1;overflow-y:auto;padding:12px 14px;background:#FBFCFB;-webkit-overflow-scrolling:touch;}
 #axiBody .m{max-width:86%;font-size:13px;line-height:1.65;padding:9px 12px;border-radius:12px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word;}
 #axiBody .u{margin-left:auto;background:#182522;color:#F8FAF8;border-bottom-right-radius:4px;}
@@ -49,7 +50,7 @@ html.axiLock,html.axiLock body{overflow:hidden;}
 <button id="axiFab" type="button" aria-label="阿汐"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt="阿汐"></button>
 <div id="axiBubble" role="status" aria-live="polite"></div>
 <div id="axiPanel" role="dialog" aria-modal="true" aria-label="和阿汐聊天">
-  <div id="axiHead"><button class="av" id="axiAvatar" type="button" aria-label="摸摸阿汐"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""></button><div><b>阿汐</b><span id="axiSub">站里的事，问我</span></div><button class="x" id="axiClose" type="button" aria-label="关闭">×</button></div>
+  <div id="axiHead"><button class="av" id="axiAvatar" type="button" aria-label="摸摸阿汐"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""></button><div><b>阿汐</b><span id="axiSub">站里的事，问我</span></div><button class="clr" id="axiClear" type="button">清空</button><button class="x" id="axiClose" type="button" aria-label="关闭">×</button></div>
   <div id="axiBody"></div>
   <div id="axiChips"><button data-q="破空竞速怎么报名">赛事怎么报名</button><button data-q="最近有什么新帖子">最近帖子</button><button data-q="服务器最近有什么公告">看公告</button></div>
   <div id="axiFoot"><textarea id="axiIn" maxlength="300" placeholder="说点什么…" rows="1"></textarea><button id="axiSend" type="button">发送</button></div>
@@ -113,6 +114,14 @@ html.axiLock,html.axiLock body{overflow:hidden;}
     body.appendChild(m); body.scrollTop=body.scrollHeight;
   });
   document.getElementById('axiClose').addEventListener('click',close);
+  document.getElementById('axiClear').addEventListener('click',function(){
+    var tk=token(); if(!tk) return;
+    if(!window.confirm('清掉之前聊过的记录？')) return;
+    fetch('/api/axi',{method:'DELETE',headers:{'Authorization':'Bearer '+tk}})
+      .then(function(r){return r.json();})
+      .then(function(d){ if(d&&d.ok){ H=[]; try{ sessionStorage.removeItem('tst_axi'); }catch(e){} render(); } })
+      .catch(function(){});
+  });
   window.addEventListener('resize',fit);
   if(window.visualViewport){ window.visualViewport.addEventListener('resize',fit); window.visualViewport.addEventListener('scroll',fit); }
   function fit(){
@@ -120,10 +129,27 @@ html.axiLock,html.axiLock body{overflow:hidden;}
     var vv=window.visualViewport; if(!vv) return;
     panel.style.height=vv.height+'px'; panel.style.top=vv.offsetTop+'px';
   }
+  function subLabel(d){
+    if(d.mode==='friend') return '朋友 · 随便聊';
+    if(d.mode==='staff') return '站务对话中';
+    if(d.unlimited) return '管理员 · 不限次数';
+    if(d.login && typeof d.left==='number') return '今天还能问 '+d.left+' 条';
+    return '登录后才能聊';
+  }
   function loadState(){
     fetch('/api/axi',{headers:token()?{'Authorization':'Bearer '+token()}:{}})
       .then(function(r){return r.json();})
-      .then(function(d){ if(d&&d.ok){ sub.textContent = d.unlimited ? '管理员 · 不限次数' : (d.login ? ('今天还能问 '+d.left+' 条') : '登录后才能聊'); } })
+      .then(function(d){
+        if(!d||!d.ok) return;
+        sub.textContent = subLabel(d);
+        var list = d.history;
+        if(!Array.isArray(list)||!list.length) return;
+        var lastLocal = H.length ? H[H.length-1].content : '';
+        var lastSrv = list[list.length-1].content;
+        if(lastLocal===lastSrv && H.length>=list.length) return;
+        if(busy) return;
+        H = list.slice(-12); save(); render();
+      })
       .catch(function(){});
   }
   function needLogin(){
@@ -166,11 +192,9 @@ html.axiLock,html.axiLock body{overflow:hidden;}
           var el=document.createElement('div'); el.className='m a'; body.appendChild(el);
           type(el, d.reply, function(){
             H.push({role:'assistant',content:d.reply}); save();
-            if(d.mode==='friend') sub.textContent='朋友 · 随便聊';
-            else if(d.mode==='staff') sub.textContent='站务对话中';
-            else if(d.unlimited) sub.textContent='管理员 · 不限次数';
-            else if(typeof d.left==='number') sub.textContent='今天还能问 '+d.left+' 条';
+            sub.textContent = subLabel(d);
           });
+          if(d.clear){ H=[{role:'assistant',content:d.reply}]; save(); }
         }
         else if(d&&d.error==='login_required'){ H.pop(); save(); needLogin(); }
         else if(d&&d.error==='quota'){ add('assistant','今天的 '+d.limit+' 条用完了，明天零点再来。急事去 QQ 群 833470853。'); sub.textContent='今天额度已用完'; }
