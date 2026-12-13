@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(248,250,248,.94);backdrop
 .bar .brand{font-size:13px;color:var(--sub);}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;}
 .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
-.avatar{width:34px;height:34px;border-radius:50%;background:#DCEDE8;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none;}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#DCEDE8;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none;}
 .who b{font-size:15px;}
 .who span{display:block;font-size:12px;color:var(--sub);}
 .pin{margin-left:auto;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;}
@@ -86,21 +86,19 @@ header{position:sticky;top:0;z-index:5;background:rgba(248,250,248,.94);backdrop
     if(diff<86400*7) return Math.floor(diff/86400)+' 天前';
     return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
   }
-  function pageUrl(id){
-    return location.origin+'/post?id='+id;
-  }
+  function pageUrl(id){ return location.origin+'/post?id='+id; }
   function state(html){main.innerHTML='<div class="card"><div class="state">'+html+'</div></div>';}
 
   function render(p){
     var initial=esc((p.name||'?').slice(0,1));
     var meta=[pt(p.created_at)];
     if(p.official) meta.push('管理员');
-    var img=p.image?'<img src="'+esc(p.image)+'" alt="帖子配图">':'';
+    var img=p.image?'<img src="'+esc(p.image)+'" alt="帖子配图" loading="lazy">':'';
     var bodyText=(p.content||'').trim();
     main.innerHTML=''+
       '<div class="card">'+
         '<div class="head">'+
-          '<div class="avatar">'+initial+'</div>'+
+          (p.avatar?'<img class="avatar" src="'+esc(p.avatar)+'" alt="">':'<div class="avatar">'+initial+'</div>')+
           '<div class="who"><b>'+esc(p.name||'匿名')+'</b><span>'+meta.join(' · ')+'</span></div>'+
           (p.pinned?'<span class="pin">置顶</span>':'')+
         '</div>'+
@@ -116,7 +114,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(248,250,248,.94);backdrop
           '<button class="btn" id="qqBtn">QQ</button>'+
           '<button class="btn" id="wxBtn">微信</button>'+
         '</div>'+
-        '<div class="linkbox"><input id="linkInput" readonly value="'+esc(pageUrl(p.id))+'"'+' ></div>'+
+        '<div class="linkbox"><input id="linkInput" readonly value="'+esc(pageUrl(p.id))+'"></div>'+
         '<p class="tip" id="tipText">别人打开这个链接就能看到这条帖子，不用登录。</p>'+
       '</div>'+
       '<div class="card" style="text-align:center;"><a href="/#feed">看全部动态 ›</a></div>';
@@ -129,39 +127,35 @@ header{position:sticky;top:0;z-index:5;background:rgba(248,250,248,.94);backdrop
 
     function copy(){
       var ok=function(){toast('链接已复制');};
-      if(navigator.clipboard&&location.protocol==='https:'){
-        navigator.clipboard.writeText(link).then(ok,fallback);
-      }else fallback();
       function fallback(){
         var inp=document.getElementById('linkInput');
         inp.removeAttribute('readonly');inp.select();inp.setSelectionRange(0,99999);
         try{document.execCommand('copy');ok();}catch(e){toast('长按上面的链接手动复制');}
         inp.setAttribute('readonly','readonly');
       }
+      if(navigator.clipboard&&location.protocol==='https:'){
+        navigator.clipboard.writeText(link).then(ok,fallback);
+      }else fallback();
     }
     document.getElementById('copyBtn').onclick=copy;
+
+    function sysShare(){
+      if(navigator.share){
+        return navigator.share({title:(p.name||'玩家')+' 在 The Slow Tide 发的帖子',text:(p.content||'').slice(0,80),url:link}).catch(function(){});
+      }
+      copy();
+      document.getElementById('tipText').textContent='链接复制好了，去 QQ 或微信里粘贴发出去。';
+    }
 
     if(navigator.share){
       var sb=document.getElementById('sysBtn');
       sb.style.display='inline-flex';
-      sb.onclick=function(){
-        navigator.share({
-          title:(p.name||'玩家')+' 在 The Slow Tide 发的帖子',
-          text:(p.content||'').slice(0,80),
-          url:link
-        }).catch(function(){});
-      };
+      sb.onclick=sysShare;
+      document.getElementById('tipText').textContent='点 QQ 或微信，会弹出手机自己的分享面板，在列表里挑聊天对象。';
     }
 
-    document.getElementById('qqBtn').onclick=function(){
-      var u='https://connect.qq.com/widget/shareqq/index.html?url='+encodeURIComponent(link)+'&title='+encodeURIComponent((p.content||'The Slow Tide 帖子').slice(0,40))+'&summary='+encodeURIComponent((p.content||'').slice(0,80));
-      window.open(u,'_blank','noopener');
-    };
-
-    document.getElementById('wxBtn').onclick=function(){
-      copy();
-      document.getElementById('tipText').textContent='链接已经复制好了，打开微信粘贴到聊天里发出去就行。';
-    };
+    document.getElementById('qqBtn').onclick=sysShare;
+    document.getElementById('wxBtn').onclick=sysShare;
   }
 
   var id=Number(new URLSearchParams(location.search).get('id')||0);
@@ -172,7 +166,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(248,250,248,.94);backdrop
       render(d.post);
       return;
     }
-    if(d&&d.error==='not_found'){ state('<b>这条帖子不在了</b>可能被作者删掉了，或者编号不对。'); return; }
+    if(d&&d.error==='not_found'){ state('<b>这条帖子不在了</b>可能被作者删了，或者编号不对。'); return; }
     state('<b>没读到帖子</b>网络抖了一下，<a href="javascript:location.reload()">重试</a>一次。');
   }).catch(function(){
     state('<b>没读到帖子</b>网络不通，检查一下连接再<a href="javascript:location.reload()">重试</a>。');
