@@ -50,6 +50,38 @@ const BUSY_HTML = `<style>
 <div id="tstBusy" role="status" aria-live="polite"><div class="bx"><img src="https://aka.doubaocdn.com/s/ZGySxop070" alt=""><div class="ring"></div><div><b id="tstBusyT">处理中…</b><em>别关页面，马上好</em></div></div></div>
 <script>window.tstBusy=function(on,t){var e=document.getElementById('tstBusy');if(!e)return;if(on){var b=document.getElementById('tstBusyT');if(t&&b)b.textContent=t;e.classList.add('on');}else{e.classList.remove('on');}};window.tstBusy(0);</script>`;
 
+const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}</style>
+<script>
+(function(){
+  if(window.__tstShare) return; window.__tstShare=1;
+  window.tstShare=function(o){
+    var url=o.url, title=o.title||'The Slow Tide', text=o.text||'';
+    if(navigator.share){ navigator.share({title:title,text:text,url:url}).catch(function(){}); return; }
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ if(window.showToast) showToast('链接已复制，去 QQ 或微信粘贴'); },function(){ window.prompt('复制这个链接',url); }); return; }
+    window.prompt('复制这个链接',url);
+  };
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    var ab=t.closest('[data-annshare]');
+    if(ab){
+      e.preventDefault();
+      var id=ab.getAttribute('data-annshare')||'';
+      var card=ab.closest('.card');
+      var h=card?card.querySelector('h3'):null;
+      tstShare({title:h?h.textContent.trim():'服务器公告', text:'', url:location.origin+'/announcement?a='+encodeURIComponent(id)});
+      return;
+    }
+    var c=t.closest('.post-pcard');
+    if(!c) return;
+    if(t.closest('button,a,input,textarea,select,.post-cm')) return;
+    var pid=c.getAttribute('data-pid')||'';
+    if(pid.indexOf('feed-')===0) location.href='/notice?f='+encodeURIComponent(pid.slice(5));
+    else if(pid) location.href='/post?id='+encodeURIComponent(pid);
+  },false);
+})();
+</script>`;
+
 function injectBusy(html) {
   if (html.indexOf('id="tstBusy"') >= 0) return html;
   const i = html.lastIndexOf('</body>');
@@ -58,6 +90,10 @@ function injectBusy(html) {
   if (out.indexOf('id="axiFab"') < 0) {
     const j = out.lastIndexOf('</body>');
     if (j >= 0) out = out.slice(0, j) + AXI_HTML + out.slice(j);
+  }
+  if (out.indexOf('__tstShare') < 0) {
+    const k = out.lastIndexOf('</body>');
+    if (k >= 0) out = out.slice(0, k) + SHARE_HTML + out.slice(k);
   }
   return out;
 }
@@ -68,7 +104,7 @@ function injectEvent(html) {
   if (html.indexOf(EVENT_TAG) >= 0) return html;
   const re = /<div class="card">\s*<h3>🏁 S1 裂痕杯/;
   if (re.test(html)) {
-    html = html.replace(re, function () { return EVENT_CARD + '<div class="card">\n\n<h3>🏁 S1 裂痕杯'; });
+    html = html.replace(re, function () { return EVENT_CARD + '<div class="card">\n<h3>🏁 S1 裂痕杯'; });
   }
   const stale = '<p class="empty-hint">暂无进行中赛事；已结束的赛事会在回放区标注「已结束」，不再占用这里。</p>';
   if (html.indexOf(stale) >= 0) {
@@ -115,14 +151,16 @@ const POST_FIX_PAIRS = [
    "      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; })\n      box.querySelectorAll('[data-act=\"del\"]').forEach(b=>{ b.onclick=function(){ delPost(b); }; });"],
   ["  async function toggleCm(btn){",
    "  async function delPost(btn){\n    const card=btn.closest('.card'); const pid=card.getAttribute('data-pid');\n    if(!pid) return;\n    if(!confirm('删掉这条帖子？删了没法恢复。')) return;\n    btn.disabled=true; btn.textContent='删除中…';\n    try{\n      const r=await fetch(POST_API+'/delete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('tst_token')||'')},body:JSON.stringify({post_id:Number(pid)})});\n      const d=await r.json().catch(function(){return {};});\n      if(d&&d.ok){ card.remove(); showToast('已删除'); return; }\n      btn.disabled=false; btn.textContent='删除';\n      if(d&&d.error==='unauthorized') showToast('登录后才能删自己的帖子');\n      else showToast('删除失败：'+((d&&d.msg)||(d&&d.error)||'接口没返回 ok'));\n    }catch(e){ btn.disabled=false; btn.textContent='删除'; showToast('网络异常，稍后重试'); }\n  }\n  async function toggleCm(btn){"],
-  ["    document.getElementById('poOpenBtn').onclick=function(){\n      const p=document.getElementById('postPanel');\n      p.style.display=(p.style.display==='none')?'block':'none';\n      this.textContent=(p.style.display==='none')?'\u270d \u53d1\u5e16':'\u6536\u8d77';\n    };",
+  ["    document.getElementById('poOpenBtn').onclick=function(){\n      const p=document.getElementById('postPanel');\n      p.style.display=(p.style.display==='none')?'block':'none';\n      this.textContent=(p.style.display==='none')?'✍ 发帖':'收起';\n    };",
    "    document.getElementById('poOpenBtn').onclick=function(){ location.href='/write'; };"],
   ["const r=await fetch(POST_API+'/list?sort='+poSort+'&filter='+poFilter+'&dev='+encodeURIComponent(pDev()),{cache:'no-store'});",
    "const r=await fetch('/api/posts?sort='+poSort+'&filter='+poFilter,{cache:'no-store'});"],
   ["        if(!p.feed){",
    "        if(p.feed){\n          body+='<div style=\"display:flex;gap:10px;margin-top:12px;font-size:13px;justify-content:flex-end;\"><a class=\"btn\" href=\"/notice?f='+encodeURIComponent(String(p.id).replace('feed-',''))+'\">分享</a></div>';\n        }\n        if(!p.feed){"],
   ['<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><b>',
-   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">\'+\'\'+(p.feed||!p.author_avatar?\'<span style="width:28px;height:28px;border-radius:50%;background:#DCEDE8;color:#2E7D6B;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none;">\'+esc(String(p.name||\'?\').slice(0,1))+\'</span>\':\'<img src="\'+esc(p.author_avatar)+\'" alt="" loading="lazy" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:#DCEDE8;flex:none;" onerror="this.remove()">\')+\'<b>'],
+   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">\'+\'\'+(p.feed||!p.author_avatar?\'<span style="width:30px;height:30px;border-radius:50%;background:#D5E9E1;color:#1E5647;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;">\'+esc(String(p.name||\'?\').slice(0,1))+\'</span>\':\'<img src="\'+esc(p.author_avatar)+'" alt="" loading="lazy" style="width:30px;height:30px;border-radius:50%;object-fit:cover;background:#D5E9E1;flex:none;" onerror="this.remove()">\')+\'<b>'],
+  ['      <button class="collapse-btn" data-box="nbox-${esc(a.id)}" style="display:none;">展开全部</button>',
+   '      <button class="collapse-btn" data-box="nbox-${esc(a.id)}" style="display:none;">展开全部</button>\n      <button class="btn" data-annshare="${esc(a.id)}" style="margin-top:12px;">分享这条公告</button>'],
 ];
 
 const BUSY_PAIRS = [
