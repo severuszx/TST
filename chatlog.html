@@ -17,9 +17,9 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
 .time{text-align:center;color:#999;font-size:12px;margin:14px 0 10px}
 .row{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px}
 .row.me{flex-direction:row-reverse}
-.av{width:36px;height:36px;border-radius:6px;overflow:hidden;flex:none;background:#5b6675;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:600}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
-.row.them .av{background:#dcdcdc;font-size:0}
+.av{width:36px;height:36px;border-radius:6px;overflow:hidden;flex:none;background:#dcdcdc;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:600}
+.av img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.av.axi img{image-rendering:auto;object-fit:cover}
 .bub{max-width:calc(100% - 64px);padding:9px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6;position:relative}
 .row.them .bub{background:#fff}
 .row.them .bub::before{content:'';position:absolute;left:-5px;top:12px;border:5px solid transparent;border-right-color:#fff;border-left:0}
@@ -48,10 +48,33 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
   var sendBtn = document.getElementById('send');
   var AV = 'https://aka.doubaocdn.com/s/DvzS7BLilW';
   var DATA = [];
-  var ME = { name: '你', avatar: '' };
+  var ME = { name: '', avatar: '' };
   var busy = false;
   var tk = localStorage.getItem('tst_token') || '';
   if(!tk){ logEl.innerHTML = '<div class="state">先<a href="/login">登录</a>再来看。</div>'; return; }
+
+  function fnv(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h>>>0;}
+  var SKIN=['#e8b796','#d8a07a','#c98f6a','#f0c8a8','#b87b56'];
+  var HAIR=['#2b1b12','#4a2f1b','#1c1c1c','#6b4a2a','#8c6239','#d9c27a'];
+  var SHIRT=['#3b6ea5','#2f7d5b','#a53b3b','#6a4fa3','#3f3f46','#b07a2c'];
+  function pixelFace(name){
+    var h=fnv(name||'?');
+    var skin=SKIN[h%SKIN.length], hair=HAIR[(h>>>5)%HAIR.length], shirt=SHIRT[(h>>>9)%SHIRT.length];
+    var r=[];
+    for(var y=0;y<8;y++){
+      for(var x=0;x<8;x++){
+        var c=skin;
+        if(y<2){ c=(((h>>>(y*8+x))&3)===0)?skin:hair; }
+        else if(y===7){ c=shirt; }
+        r.push('<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>');
+      }
+    }
+    r.push('<rect x="2" y="3" width="1" height="1" fill="#1f2328"/>');
+    r.push('<rect x="5" y="3" width="1" height="1" fill="#1f2328"/>');
+    r.push('<rect x="3" y="5" width="2" height="1" fill="#b07a72"/>');
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="36" height="36" shape-rendering="crispEdges">'+r.join('')+'</svg>';
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  }
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function hm(ts){
@@ -62,10 +85,10 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
     return day + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
   function meAv(){
-    if(ME.avatar) return '<img src="' + esc(ME.avatar) + '" alt="">';
-    return esc((ME.name || '你').slice(0,1));
+    var src = ME.avatar || pixelFace(ME.name || '你');
+    return '<img src="' + esc(src) + '" alt="">';
   }
-  function atBottom(){ return (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 120; }
+  function themAv(){ return '<div class="av axi"><img src="' + AV + '" alt="阿汐"></div>'; }
   function toBottom(){ window.scrollTo(0, document.body.scrollHeight); }
 
   function paint(){
@@ -75,51 +98,48 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
       if(m.ts && m.ts - last > 300000){ html += '<div class="time">' + hm(m.ts) + '</div>'; last = m.ts; }
       var me = m.role === 'user';
       html += '<div class="row ' + (me?'me':'them') + '">' +
-        '<div class="av">' + (me ? meAv() : '<img src="' + AV + '" alt="阿汐">') + '</div>' +
+        (me ? ('<div class="av">' + meAv() + '</div>') : themAv()) +
         '<div class="bub">' + esc(m.content) + '</div></div>';
     });
     logEl.innerHTML = html;
   }
 
-  fetch('/api/me', { headers: { 'Authorization': 'Bearer ' + tk } })
+  var meReady = fetch('/api/me', { headers: { 'Authorization': 'Bearer ' + tk } })
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(d && d.ok){
-        ME.name = d.nickname || d.name || d.username || '你';
+        ME.name = d.nickname || d.name || d.username || '';
         ME.avatar = d.avatar || d.avatar_url || d.head || d.face || '';
       }
     }).catch(function(){});
 
-  fetch('/api/axi-log', { headers: { 'Authorization': 'Bearer ' + tk } })
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if(d && d.ok){
-        DATA = d.messages || [];
-        comp.hidden = false;
-        paint(); toBottom();
-        if(DATA.length) tipEl.textContent = '共 ' + DATA.length + ' 条，存成图片以后可以去相册看。';
-      }
-      else if(d && d.error === 'forbidden'){ logEl.innerHTML = '<div class="state">这张记录只有管理员能看。</div>'; }
-      else if(d && d.error === 'login_required'){ logEl.innerHTML = '<div class="state">先<a href="/login">登录</a>再来看。</div>'; }
-      else { logEl.innerHTML = '<div class="state">读取失败，刷一下再试。</div>'; }
-    })
-    .catch(function(){ logEl.innerHTML = '<div class="state">网络断了。</div>'; });
-
-  function scrollTip(){ var b=document.body; }
+  meReady.then(function(){
+    return fetch('/api/axi-log', { headers: { 'Authorization': 'Bearer ' + tk } })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok){
+          DATA = d.messages || [];
+          comp.hidden = false;
+          paint(); toBottom();
+          if(DATA.length) tipEl.textContent = '共 ' + DATA.length + ' 条，下面可以直接接着聊，也能存成图片。';
+        }
+        else if(d && d.error === 'forbidden'){ logEl.innerHTML = '<div class="state">这张记录只有管理员能看。</div>'; }
+        else if(d && d.error === 'login_required'){ logEl.innerHTML = '<div class="state">先<a href="/login">登录</a>再来看。</div>'; }
+        else { logEl.innerHTML = '<div class="state">读取失败，刷一下再试。</div>'; }
+      });
+  }).catch(function(){ logEl.innerHTML = '<div class="state">网络断了。</div>'; });
 
   function ask(){
     var text = (inp.value || '').trim();
     if(!text || busy) return;
-    inp.value = '';
-    var now = Date.now();
-    var mine = { role: 'user', content: text, ts: now };
-    DATA.push(mine);
+    inp.value = ''; inp.style.height = 'auto';
+    DATA.push({ role: 'user', content: text, ts: Date.now() });
     logEl.insertAdjacentHTML('beforeend', '<div class="row me"><div class="av">' + meAv() + '</div><div class="bub">' + esc(text) + '</div></div>');
     toBottom();
     busy = true; sendBtn.disabled = true;
     var hold = document.createElement('div');
     hold.className = 'row them';
-    hold.innerHTML = '<div class="av"><img src="' + AV + '" alt=""></div><div class="bub pending">…</div>';
+    hold.innerHTML = themAv() + '<div class="bub pending">…</div>';
     logEl.appendChild(hold);
     toBottom();
     var msgs = DATA.slice(-10).map(function(m){ return { role: m.role, content: m.content }; });
@@ -130,21 +150,13 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
         if(d && d.ok){
           var reply = String(d.reply || '');
           DATA.push({ role: 'assistant', content: reply, ts: Date.now() });
-          logEl.insertAdjacentHTML('beforeend', '<div class="row them"><div class="av"><img src="' + AV + '" alt=""></div><div class="bub">' + esc(reply) + '</div></div>');
+          logEl.insertAdjacentHTML('beforeend', '<div class="row them">' + themAv() + '<div class="bub">' + esc(reply) + '</div></div>');
           toBottom();
         }
-        else if(d && d.error === 'quota'){
-          logEl.insertAdjacentHTML('beforeend', '<div class="time">今天的额度用完了，明天零点再来</div>');
-        }
-        else if(d && d.error === 'rate'){
-          logEl.insertAdjacentHTML('beforeend', '<div class="time">说太快了，歇一分钟</div>');
-        }
-        else if(d && d.error === 'login_required'){
-          logEl.insertAdjacentHTML('beforeend', '<div class="time">登录过期了，回首页重新登一下</div>');
-        }
-        else {
-          logEl.insertAdjacentHTML('beforeend', '<div class="time">刚才没接上，再发一次</div>');
-        }
+        else if(d && d.error === 'quota'){ logEl.insertAdjacentHTML('beforeend', '<div class="time">今天的额度用完了，明天零点再来</div>'); }
+        else if(d && d.error === 'rate'){ logEl.insertAdjacentHTML('beforeend', '<div class="time">说太快了，歇一分钟</div>'); }
+        else if(d && d.error === 'login_required'){ logEl.insertAdjacentHTML('beforeend', '<div class="time">登录过期了，回首页重新登一下</div>'); }
+        else { logEl.insertAdjacentHTML('beforeend', '<div class="time">刚才没接上，再发一次</div>'); }
       })
       .catch(function(){
         hold.remove();
@@ -193,7 +205,7 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
     DATA.forEach(function(m){
       var lines = wrapLines(ctx, m.content, MAXTXT);
       var bh = lines.length * LH + BP * 2;
-      blocks.push({ me: m.role === 'user', lines: lines, h: bh, ts: m.ts, name: m.role === 'user' ? (ME.name || '你') : '阿汐' });
+      blocks.push({ me: m.role === 'user', lines: lines, h: bh, ts: m.ts });
       total += Math.max(bh, AVA) + GAP * 2 + BS;
     });
     total += PAD;
@@ -218,12 +230,12 @@ body{background:#ededed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang
       rrect(ctx, bx, y, bw, b.h, 12); ctx.fill();
       ctx.fillStyle = '#111827';
       b.lines.forEach(function(l,i){ ctx.fillText(l, bx + BP, y + BP + i*LH); });
-      ctx.fillStyle = b.me ? '#5b6675' : '#dcdcdc';
+      ctx.fillStyle = b.me ? '#3b6ea5' : '#e6f0ea';
       rrect(ctx, b.me ? (W - PAD - AVA) : PAD, y, AVA, AVA, 14); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.font = '28px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(b.me ? String(b.name || '你').slice(0,1) : '汐', b.me ? (W - PAD - AVA/2) : PAD + AVA/2, y + AVA/2 - 14);
+      ctx.fillText(b.me ? String(ME.name || '你').slice(0,1) : '汐', b.me ? (W - PAD - AVA/2) : PAD + AVA/2, y + AVA/2 - 14);
       ctx.textAlign = 'left'; ctx.font = FONT;
-      y += Math.max(b.h, AVA) + GAP * 2 + BS;
+      y += Math.max(b.h, AVA) + GAP*2 + BS;
     });
     c.toBlob(function(blob){
       var a = document.createElement('a');
