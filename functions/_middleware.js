@@ -9,18 +9,10 @@ function patchLogin(html) {
   const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
   const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；一直不出来就直接输密码登'; renderTs(); return; }";
   const oldErr = "'error-callback':function(){ tsToken=''; }";
-  const newErr = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来，多半是网络拦了 challenges.cloudflare.com。换流量或关代理再试；这次直接输密码也能登。'; } }";
+  const newErr = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来。换流量或关代理再试；这次直接输密码也能登。'; } }";
   if (html.indexOf(oldBlock) >= 0) html = html.replace(oldBlock, newBlock);
   if (html.indexOf(oldErr) >= 0) html = html.replace(oldErr, newErr);
   return html;
-}
-
-function injectDeadline(html) {
-  if (html.indexOf(DEADLINE_TAG) >= 0) return html;
-  const tag = '<script src="' + DEADLINE_TAG + '" defer></script>\n';
-  if (html.indexOf('/vote-deadline.js') >= 0) return html.replace(/\/vote-deadline\.js(\?[^"'\s>]*)?/g, DEADLINE_TAG);
-  if (html.indexOf('</head>') >= 0) return html.replace('</head>', tag + '</head>');
-  return html + tag;
 }
 
 const VOTE_STRIPS = [
@@ -43,8 +35,6 @@ function stripVote(html) {
   }
   return html;
 }
-
-
 
 const BUSY_HTML = `<style>
 #tstBusy{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(24,37,34,.42);z-index:99998;display:none;align-items:center;justify-content:center;padding:20px;}
@@ -101,7 +91,6 @@ function injectHero(html) {
   return html.replace(anchor, anchor + '\n' + slide);
 }
 
-
 const POST_PAIRS = [
   ['<div class="post-panel-head"><span>发布帖子</span><span class="post-msg">内测阶段需填写卡密</span></div>',
    '<div class="post-panel-head"><span>发布帖子</span><span class="post-msg">登录后直接发布，每天首次 +20 积分</span></div>'],
@@ -111,26 +100,29 @@ const POST_PAIRS = [
   ["    const card=document.getElementById('poCard').value.trim().toUpperCase();", "    const tk=localStorage.getItem('tst_token')||'';"],
   ["    if(!name){ msg.textContent='请填写游戏昵称'; return; }", "    if(!tk){ msg.textContent='请先登录后再发帖'; return; }"],
   ["    if(!card){ msg.textContent='请填写卡密（内测阶段需要）'; return; }\n", ''],
-  ["fetch(POST_API+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,content:content,tags:tags,card:card,dev:pDev(),image:poImgData||''})})",
-   "fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:name,content:content,tags:tags,dev:pDev(),image:poImgData||''})})"],
-  ["      else if(d&&d.error==='card_invalid'){ msg.textContent=d.msg||'卡密无效'; }",
-   "      else if(d&&d.error==='login_required'){ msg.textContent='这是登录后才有的权限，先登录再发'; }\n      else if(d&&d.error==='banned'){ msg.textContent=d.msg||'帖子里有违禁词，改一下再发'; }"],
-  ["      else if(d&&d.error==='card_used'){ msg.textContent=d.msg||'卡密已被使用'; }\n", ''],
   ["document.getElementById('poCard').value=''; ", ''],
-  ['<div class="card">\n\n<div class="form-row"><label>生成内测卡密</label><input type="number" id="pcGenCount" value="5" min="1" max="50" style="width:80px;"><button class="btn btn-primary" id="pcGenBtn">生成</button></div>\n\n<div class="hint" style="font-size:12px;color:var(--text-secondary);margin-top:6px;">每张卡密只能发布一条帖子，发布后自动核销；重置可恢复为未使用。</div>', ''],
 ];
 
 const POST_FIX_PAIRS = [
+  ["fetch(POST_API+'/create',", "fetch('/api/post',"],
+  ["      else msg.textContent='发布失败：'+((d&&d.error)||'未知错误');",
+   "      else if(d&&d.error==='banned'){ msg.textContent=d.msg||'帖子里有违禁词，改一下再发'; }\n      else msg.textContent='发布失败：'+((d&&(d.msg||d.error))||'未知错误');"],
   ["      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';",
-   "      list.sort(function(a,b){var pa=a.pinned?1:0,pb=b.pinned?1:0;if(pa!==pb)return pb-pa;var ta=String(a.created_at||''),tb=String(b.created_at||'');if(ta!==tb)return tb.localeCompare(ta);var ia=Number(a.id)||0,ib=Number(b.id)||0;return ib-ia;});\n      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';"],
+   "      list.sort(function(a,b){var pa=a.pinned?1:0,pb=b.pinned?1:0;if(pa!==pb)return pb-pa;var ta=String(a.created_at||''),tb=String(b.created_at||'');if(ta!==tb)return tb.localeCompare(ta);var ia=Number(a.id)||0,ib=Number(b.id)||0;return ib-ia;})\n      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';"],
   ["            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+",
    "            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+'<button class=\"btn\" data-act=\"del\" style=\"margin-left:auto;color:#A33B32;\">删除</button>'+'<a class=\"btn\" href=\"/post?id='+(p.id||'')+'\">分享</a>'+"],
   ["      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });",
-   "      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });\n      box.querySelectorAll('[data-act=\"del\"]').forEach(b=>{ b.onclick=function(){ delPost(b); }; });"],
+   "      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; })\n      box.querySelectorAll('[data-act=\"del\"]').forEach(b=>{ b.onclick=function(){ delPost(b); }; });"],
   ["  async function toggleCm(btn){",
    "  async function delPost(btn){\n    const card=btn.closest('.card'); const pid=card.getAttribute('data-pid');\n    if(!pid) return;\n    if(!confirm('删掉这条帖子？删了没法恢复。')) return;\n    btn.disabled=true; btn.textContent='删除中…';\n    try{\n      const r=await fetch(POST_API+'/delete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('tst_token')||'')},body:JSON.stringify({post_id:Number(pid)})});\n      const d=await r.json().catch(function(){return {};});\n      if(d&&d.ok){ card.remove(); showToast('已删除'); return; }\n      btn.disabled=false; btn.textContent='删除';\n      if(d&&d.error==='unauthorized') showToast('登录后才能删自己的帖子');\n      else showToast('删除失败：'+((d&&d.msg)||(d&&d.error)||'接口没返回 ok'));\n    }catch(e){ btn.disabled=false; btn.textContent='删除'; showToast('网络异常，稍后重试'); }\n  }\n  async function toggleCm(btn){"],
   ["    document.getElementById('poOpenBtn').onclick=function(){\n      const p=document.getElementById('postPanel');\n      p.style.display=(p.style.display==='none')?'block':'none';\n      this.textContent=(p.style.display==='none')?'\u270d \u53d1\u5e16':'\u6536\u8d77';\n    };",
    "    document.getElementById('poOpenBtn').onclick=function(){ location.href='/write'; };"],
+  ["const r=await fetch(POST_API+'/list?sort='+poSort+'&filter='+poFilter+'&dev='+encodeURIComponent(pDev()),{cache:'no-store'});",
+   "const r=await fetch('/api/posts?sort='+poSort+'&filter='+poFilter,{cache:'no-store'});"],
+  ["        if(!p.feed){",
+   "        if(p.feed){\n          body+='<div style=\"display:flex;gap:10px;margin-top:12px;font-size:13px;justify-content:flex-end;\"><a class=\"btn\" href=\"/notice?f='+encodeURIComponent(String(p.id).replace('feed-',''))+'\">分享</a></div>';\n        }\n        if(!p.feed){"],
+  ['<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><b>',
+   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">\'+\'\'+(p.feed||!p.author_avatar?\'<span style="width:28px;height:28px;border-radius:50%;background:#DCEDE8;color:#2E7D6B;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none;">\'+esc(String(p.name||\'?\').slice(0,1))+\'</span>\':\'<img src="\'+esc(p.author_avatar)+\'" alt="" loading="lazy" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:#DCEDE8;flex:none;" onerror="this.remove()">\')+\'<b>'],
 ];
 
 const BUSY_PAIRS = [
@@ -183,7 +175,6 @@ export async function onRequest(context) {
   const res = await next();
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('text/html')) return res;
-
 
   try {
     let html = await res.text();
