@@ -62,6 +62,8 @@ html.axiLock,html.axiLock body{overflow:hidden;}
   var body=document.getElementById('axiBody'), inp=document.getElementById('axiIn'), send=document.getElementById('axiSend'), sub=document.getElementById('axiSub');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var POKES=['草方块要掉了','别戳头发，会乱','嗯？','痒','再戳就不理你了'];
+  var WAITS=['嗯…','唔…','等等哈','让我想想','我找找','翻一下','这题得想一下','在，稍等','让我理理','回忆一下','我去看看','你等下','我想想怎么说','让我捋一下','刚睡醒，缓一下','别急，我琢磨下','这个…','我翻翻小本本','我记得好像','等我想清楚','你这话我得想想','我看看我记的对不对','嗯——','让我组织下语言','先别催','脑子转一下','想想','嗯哼','稍等两秒','翻翻脑子','等我一下下','糟，忘了一半，让我回忆','哎我想起来了','让我数数','这个得慢慢说'];
+  function wait(){ return WAITS[Math.floor(Math.random()*WAITS.length)]; }
   var pokes=0, tapT=0, bubT=0, skipType=false;
   var H=[]; try{ H=JSON.parse(sessionStorage.getItem('tst_axi')||'[]')||[]; }catch(e){ H=[]; }
   function token(){ return localStorage.getItem('tst_token')||''; }
@@ -155,7 +157,7 @@ html.axiLock,html.axiLock body{overflow:hidden;}
     markMet();
     inp.value=''; H.push({role:'user',content:text}); add('user',text); save();
     busy=true; send.disabled=true;
-    var tip=add('assistant','…'); tip.className='m a t'; tip.textContent='阿汐正在看帖子…';
+    var tip=add('assistant','…'); tip.className='m a t'; tip.textContent=wait();
     fetch('/api/axi',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({messages:H})})
       .then(function(r){ return r.json(); })
       .then(function(d){
@@ -164,7 +166,10 @@ html.axiLock,html.axiLock body{overflow:hidden;}
           var el=document.createElement('div'); el.className='m a'; body.appendChild(el);
           type(el, d.reply, function(){
             H.push({role:'assistant',content:d.reply}); save();
-            if(d.unlimited) sub.textContent='管理员 · 不限次数'; else if(typeof d.left==='number') sub.textContent='今天还能问 '+d.left+' 条';
+            if(d.mode==='friend') sub.textContent='朋友 · 随便聊';
+            else if(d.mode==='staff') sub.textContent='站务对话中';
+            else if(d.unlimited) sub.textContent='管理员 · 不限次数';
+            else if(typeof d.left==='number') sub.textContent='今天还能问 '+d.left+' 条';
           });
         }
         else if(d&&d.error==='login_required'){ H.pop(); save(); needLogin(); }
