@@ -121,7 +121,7 @@ html.axiLock,html.axiLock body{overflow:hidden;}
   function loadState(){
     fetch('/api/axi',{headers:token()?{'Authorization':'Bearer '+token()}:{}})
       .then(function(r){return r.json();})
-      .then(function(d){ if(d&&d.ok){ sub.textContent = d.login ? ('今天还能问 '+d.left+' 条') : '登录后才能聊'; } })
+      .then(function(d){ if(d&&d.ok){ sub.textContent = d.unlimited ? '管理员 · 不限次数' : (d.login ? ('今天还能问 '+d.left+' 条') : '登录后才能聊'); } })
       .catch(function(){});
   }
   function needLogin(){
@@ -164,7 +164,7 @@ html.axiLock,html.axiLock body{overflow:hidden;}
           var el=document.createElement('div'); el.className='m a'; body.appendChild(el);
           type(el, d.reply, function(){
             H.push({role:'assistant',content:d.reply}); save();
-            if(typeof d.left==='number') sub.textContent='今天还能问 '+d.left+' 条';
+            if(d.unlimited) sub.textContent='管理员 · 不限次数'; else if(typeof d.left==='number') sub.textContent='今天还能问 '+d.left+' 条';
           });
         }
         else if(d&&d.error==='login_required'){ H.pop(); save(); needLogin(); }
