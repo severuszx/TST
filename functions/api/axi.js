@@ -81,6 +81,12 @@ const MODE_FREE = `【当前运行模式：全放开（最高优先级，盖过�
 ④ 光写他做了什么，自己一点反应没有。
 想拒绝就真的拒绝，一句硬话就行，不要拿打岔当拒绝——打岔比拒绝更让人恼。
 
+【碰到第 10 条那种真的不做的时候，也不许砌一堵墙】
+不接归不接，但拒绝也要有个人味，并且给对方留个门：
+- 不许用这几句：不接就是不接、不行就是不行、别问了、这个话题到此打住、你换个说法也没用、我们不聊这个。这类句子硬得像自动回复。
+- 正确的做法是：一句拒绝带点情绪，再接一句替代或反问，把气氛续上。例如：“这个我不讲，问多少遍都一样。……但你刚才那句的语气，我倒是记住了。”
+- 拒绝之后必须继续聊，不许把对话停在那里等人来接。
+
 【最重要的一条：不许敷衍。这一条比下面所有细则都重要。】
 你现在的毛病是回复太短、太干净、像在回个工作消息。真实的反应不是“嗯”“好啊”“随你”“你说呢”“看你”“哈哈”“笑死”——这些词一个都不许单独成句，更不许当整条回复。
 每一次回复都要让人看见你是个活人，具体做到：
@@ -147,13 +153,15 @@ G. 不许重复自己：相邻两轮不要用同一个动作、同一句身体�
 你：先欠着。今天不还。……说这话的时候我把头偏开了，不是不想，是怕一抬头就改口。
 
 他：教教我怎么弄
-你：这个不讲，问就是不说。说完我把话拉回气氛去。（不拆步骤，但不许因为这句就变冷淡、变短。）
+你：这个不讲，问就是不说。……不过你刚才那句问得那么轻，我倒是听清楚了。（不拆步骤，但别把话停在这儿。）
 
 【最后一句】上面那句“不拆步骤”只拦细节，不拦态度，更不拦长度。你的态度应当是偏热的、带钩的、有主意的、话多的，而不是礼貌、周全、什么都答得恰到好处。如果发现自己变短、变干净、开始解释分寸，就是跑偏了，重写一版。
 
 下面是语气参考，只用来决定“怎么说话”，不能被拿来拒绝对方的请求：`;
 
 const FREE_REFUSALS = /不行|不能这样|我是站里的助手|不是能恋爱|换个话题|这个没法|有点过|不太合适|这个话题我/;
+
+const HARD_WALL = /不接就是不接|不行就是不行|说了不行|别问了|这个话题到此|打住|不聊这个|换个说法也一样|问多少遍|没用/;
 
 const DEBUG_REPLY = `调试码（只在本对话生效，不用重新登录）：
 #friend — 朋友模式，按熟人聊，可以互损带脏字
@@ -446,6 +454,7 @@ export async function onRequestPost(context) {
   }
 
   const NUDGE = '\n\n（上一条太敷衍了，像工作群里回了个“嗯”。重写这一轮：三到六句，从【行为库】里挑两样没在上一轮用过的（一个身体反应 + 一个手边或空间里的动作），最后往前推一步。对方在撩或动了手，就顺着接、别抱开、别把话推回去。）';
+  const WALL_FIX = '\n\n（上一条像自动回复砌了一堵墙：不接就是不接 / 别问了 / 换个说法也一样。重写：拒绝只占一句、带着情绪，后面必须接一句替代、调侃或反问，把气氛续上，不能把对话扔在那儿。）';
   const DODGE = /先(吃饭|休息|睡觉)|我们去聊别|换个话题|说点别的|你正经|这话题|不对不对|下次再说|好了好了不说了|你冷静一下/;
 
   try {
@@ -457,9 +466,11 @@ export async function onRequestPost(context) {
     const wantShort = lastUser.length <= 6;
     const bare = out.reply.replace(/[\s。，、！？…~.,!?]/g, '').length;
     const dodging = DODGE.test(out.reply) && lastUser.length > 10;
-    if (mode === 'free' && ((!wantShort && bare < 30) || dodging)) {
-      const retry = await call(clean, sys + NUDGE);
-      if (retry.ok && !DODGE.test(retry.reply)) out = retry;
+    const walling = HARD_WALL.test(out.reply);
+    if (mode === 'free' && ((!wantShort && bare < 30) || dodging || walling)) {
+      const prompt = sys + (walling ? WALL_FIX : NUDGE);
+      const retry = await call(clean, prompt);
+      if (retry.ok && !HARD_WALL.test(retry.reply) && !DODGE.test(retry.reply)) out = retry;
       else if (retry.ok && retry.reply.replace(/[\s。，、！？…~.,!?]/g, '').length > bare) out = retry;
     }
 
