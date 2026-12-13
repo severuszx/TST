@@ -32,6 +32,32 @@ function injectHero(html) {
   return html.replace(anchor, anchor + '\n\n' + slide);
 }
 
+const POST_PAIRS = [
+  ['<div class="post-panel-head"><span>发布帖子</span><span class="post-msg">内测阶段需填写卡密</span></div>',
+   '<div class="post-panel-head"><span>发布帖子</span><span class="post-msg">登录后直接发布，每天首次 +20 积分</span></div>'],
+  ['<div class="form-row"><label>卡密</label><input type="text" id="poCard" maxlength="20" placeholder="TSTP-XXXXXXXXXX"></div>\n', ''],
+  ['<div class="form-row"><label>游戏昵称</label><input type="text" id="poName" maxlength="24" placeholder="你的游戏名称"></div>',
+   '<div class="form-row"><label>昵称（可选）</label><input type="text" id="poName" maxlength="24" placeholder="留空就用账号昵称"></div>'],
+  ["    const card=document.getElementById('poCard').value.trim().toUpperCase();", "    const tk=localStorage.getItem('tst_token')||'';"],
+  ["    if(!name){ msg.textContent='请填写游戏昵称'; return; }", "    if(!tk){ msg.textContent='请先登录后再发帖'; return; }"],
+  ["    if(!card){ msg.textContent='请填写卡密（内测阶段需要）'; return; }\n", ''],
+  ["fetch(POST_API+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,content:content,tags:tags,card:card,dev:pDev(),image:poImgData||''})})",
+   "fetch(POST_API+'/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:name,content:content,tags:tags,dev:pDev(),image:poImgData||''})})"],
+  ["      else if(d&&d.error==='card_invalid'){ msg.textContent=d.msg||'卡密无效'; }",
+   "      else if(d&&d.error==='login_required'){ msg.textContent='这是登录后才有的权限，先登录再发'; }"],
+  ["      else if(d&&d.error==='card_used'){ msg.textContent=d.msg||'卡密已被使用'; }\n", ''],
+  ["document.getElementById('poCard').value=''; ", '']
+];
+
+function patchPost(html) {
+  if (html.indexOf("'Authorization':'Bearer '+tk") >= 0) return html;
+  for (let i = 0; i < POST_PAIRS.length; i++) {
+    const a = POST_PAIRS[i][0], b = POST_PAIRS[i][1];
+    if (html.indexOf(a) >= 0) html = html.split(a).join(b);
+  }
+  return html;
+}
+
 export async function onRequest(context) {
   const { request, next } = context;
   let pathname = '/';
@@ -84,7 +110,7 @@ export async function onRequest(context) {
         html = html.replace('</head>', '<script>window.TST_VOTE_API="/vote-api";</script>\n<script src="/vote-widget.js?v=2" defer></script>\n</head>');
       }
     }
-    html = injectHero(injectDeadline(html));
+    html = patchPost(injectHero(injectDeadline(html)));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
