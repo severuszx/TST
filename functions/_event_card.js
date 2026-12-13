@@ -3,13 +3,16 @@ export const EVENT_CARD = `
 <div class="card" id="skysprint" data-event="skysprint-s1">
 <h3>🏁 破空竞速 S1 <span class="x-tag live">报名中</span></h3>
 <div class="x-meta"><span class="t">基岩版 · 网易版服务器 · 鞘翅竞速 · 单人计时</span></div>
-<div class="content">全程靠鞘翅和烟花跑完一条 12 检查点的空中赛道，按用时排名。装备自带，官方只发奖。</div>
+<div class="content">全程靠鞘翅和烟花飞完，按用时排名。装备自带，官方只发奖。</div>
+
+<div class="ss-mascot">
+<img src="https://aka.doubaocdn.com/s/ZGySxop070" alt="吉祥物 阿汐" loading="lazy">
+<div><b>阿汐</b><span>本届赛事吉祥物，场内场外都归她管气氛。</span></div>
+</div>
 
 <div class="x-facts">
-<div><b>报名截止</b><span>2026-12-20 22:00</span></div>
-<div><b>开赛</b><span>2026-12-26 20:00（周六），主城东门集合</span></div>
-<div><b>赛制</b><span>4 人一组、间隔 30 秒出发，跑 2 轮取最快；满 8 人开赛</span></div>
-<div><b>赛道</b><span>起点平台 → 北侧信标线 → 峡谷段 → 高空环线 → 终点平台，12 个检查点</span></div>
+<div><b>报名截止</b><span>2026-12-19 22:00</span></div>
+<div><b>开赛</b><span>2026-12-20 15:00（周日）</span></div>
 </div>
 
 <div class="ss-rules">
@@ -17,7 +20,7 @@ export const EVENT_CARD = `
 <ul>
 <li>网易版基岩客户端（手机端或电脑端网易版启动器）进入服务器，账号需已完成 <code>/bind</code>。</li>
 <li>自备鞘翅 1 件、烟花火箭至少 64 支（建议 2 组），食物、火把、备用鞘翅自便。</li>
-<li>开赛前 10 分钟到起点箱区装填，迟到 5 分钟按弃权处理。</li>
+<li>迟到 5 分钟按弃权处理。</li>
 <li>比赛期间开启死亡不掉落，死亡后装备与物品都留在背包。</li>
 </ul>
 <h4>限制</h4>
@@ -31,10 +34,8 @@ export const EVENT_CARD = `
 </ul>
 <h4>计时与判罚</h4>
 <ul>
-<li>裁判发令后起跳。抢跑 1 次加 3 秒，2 次取消资格。</li>
-<li>漏检 1 个检查点加 5 秒，漏检 3 个及以上不计成绩；飞出赛道边界按未完赛处理。</li>
-<li>检查点由计分板记录、裁判复核，以服务器 tick 时间为准，端上掉帧不计。</li>
-<li>坠落可回起点复活继续，计时不停；连续 3 次坠落且未过第 3 检查点按未完赛处理。</li>
+<li>成绩以裁判记录与服务器日志为准，端上掉帧不计。</li>
+<li>抄近路、飞出赛道范围、借助禁用手段，按违规处理。</li>
 <li>对成绩有异议，公布后 30 分钟内提交录屏申诉；无录屏以裁判视角为准。</li>
 </ul>
 <h4>奖励</h4>
@@ -51,6 +52,10 @@ export const EVENT_CARD = `
 </div>
 </div>
 <style>
+#skysprint .ss-mascot{display:flex;align-items:center;gap:12px;margin:6px 0 14px;}
+#skysprint .ss-mascot img{width:76px;height:auto;display:block;}
+#skysprint .ss-mascot b{font-size:14px;display:block;margin-bottom:2px;}
+#skysprint .ss-mascot span{font-size:12px;color:var(--text-secondary);}
 #skysprint .ss-rules h4{margin:16px 0 6px;font-size:14px;}
 #skysprint .ss-rules ul{margin:0;padding-left:18px;}
 #skysprint .ss-rules li{margin:6px 0;line-height:1.7;font-size:13px;color:var(--text-secondary);}
@@ -94,7 +99,7 @@ export const EVENT_CARD = `
       return;
     }
     if(d.me){
-      box.innerHTML='<div class="ss-mine"><div><b>'+esc(d.me.uid)+'</b> · '+esc(d.me.mc)+'</div><p class="ss-note">已报名，第 '+(d.me.no||0)+' 位。开赛前 10 分钟到主城东门集合。</p><button class="btn" id="ssCancel" type="button">取消报名</button></div>';
+      box.innerHTML='<div class="ss-mine"><div><b>'+esc(d.me.uid)+'</b> · '+esc(d.me.mc)+'</div><p class="ss-note">已报名，第 '+(d.me.no||0)+' 位。2026-12-20 15:00 开赛，别迟到。</p><button class="btn" id="ssCancel" type="button">取消报名</button></div>';
       var c=document.getElementById('ssCancel');
       if(c) c.onclick=cancel;
       return;
@@ -102,7 +107,7 @@ export const EVENT_CARD = `
     box.innerHTML='<div class="form-row"><label>游戏 UID</label><input id="ssUid" inputmode="numeric" maxlength="7" placeholder="7 位数字，1229000 起，例如 1229004"></div>'+
       '<div class="form-row"><label>角色名</label><input id="ssMc" maxlength="16" placeholder="服务器里显示的名字"></div>'+
       '<div class="form-row"><label>联系方式</label><input id="ssContact" maxlength="40" placeholder="QQ 或邮箱，选填"></div>'+
-      '<div class="ss-actions"><button class="btn btn-primary" id="ssGo" type="button">提交报名</button><span class="ss-hint">UID 在网易版启动器「我的」页，7 位数字。</span></div>';
+      '<div class="ss-actions"><button class="btn btn-primary" id="ssGo" type="button">提交报名</button><span class="ss-hint">UID 在游戏里低头看屏幕下方，那串 7 位数字就是。</span></div>';
     var g=document.getElementById('ssGo');
     if(g) g.onclick=submit;
   }
