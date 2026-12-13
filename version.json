@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T22:14:00+08:00",
+  "updated_at": "2026-12-13T12:10:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta76.apk",
-    "versionCode": 152,
-    "versionName": "2.2.0-beta76",
-    "note": "beta76：命令助手的「选目标」改成和根列表同一套白卡列表——一行一个 @p/@a/@r/@s/@e/@initiator，右边写用途，选中的行右边标「已选」，不再整块反黑；第二步同理；参数改成扁平行、点＋展开；底部预览条改成白卡。选区助手不再是另一套自研界面，直接复用这个页面（只显示选择器），选完复制就完事。素材包重做到 20.8MB：贴图 1010 张（取自官方 1.21.11 资源）、wiki 图 1043 张、wiki 简介 2175 条、wiki 链接 2249 个、音效 1091 个，覆盖 6828 个 ID；已装旧包的会提示更新。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta77.apk",
+    "versionCode": 153,
+    "versionName": "2.2.0-beta77",
+    "note": "beta77：下载器多了电驴。粘贴 ed2k://|file|名字|大小|哈希|/ 这类链接就能下——自己登录电驴服务器拿源，连上 peer 走分片传输，每个 9.5MB 分片都用 MD4 对一遍，坏的分片丢掉重下，下完再核整文件 MD4，断网续传接着上一次的分片位图。BT 这边补了 DHT：磁力链接就算一个 tracker 都不回，也能靠 DHT 找到做种的人；tracker 回的 peer 不够 80 个时也会再去 DHT 补一批。",
     "force": false,
-    "size": 2278826,
-    "sha256": "c5dddb4e4d3c2044b8a835c31430f3af45b757aaa5b4d0c35869cce1b909c4cf"
+    "size": 1979842,
+    "sha256": "2b9c789498d8796ce0e73bba8c49d9ce538546a15d5dbee5cad297abbde14f5a"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
