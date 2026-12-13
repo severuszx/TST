@@ -1,76 +1,105 @@
-
 export const EVENT_CARD = `
 <div class="card" id="skysprint" data-event="skysprint-s1">
-<h3>🏁 破空竞速 S1 <span class="x-tag live">报名中</span></h3>
-<div class="x-meta"><span class="t">基岩版 · 网易版服务器 · 鞘翅竞速 · 单人计时</span></div>
-<div class="content">全程靠鞘翅和烟花飞完，按用时排名。装备自带，官方只发奖。</div>
-
-<div class="ss-mascot">
-<img src="https://aka.doubaocdn.com/s/ZGySxop070" alt="吉祥物 阿汐" loading="lazy">
-<div><b>阿汐</b><span>本届赛事吉祥物，场内场外都归她管气氛。</span></div>
+<div class="ss-top">
+  <h3>破空竞速 S1 <span class="x-tag live">报名中</span></h3>
+  <div class="ss-sub">基岩版 · 网易版服务器 · 鞘翅竞速 · 单人计时</div>
 </div>
+<p class="ss-lead">全程靠鞘翅和烟花飞完，按用时排名。装备自己带，官方只发奖。</p>
 
-<div class="x-facts">
-<div><b>报名截止</b><span>2026-12-19 22:00</span></div>
-<div><b>开赛</b><span>2026-12-20 15:00（周日）</span></div>
-</div>
-
-<div class="ss-rules">
-<h4>参赛准备</h4>
-<ul>
-<li>网易版基岩客户端（手机端或电脑端网易版启动器）进入服务器，账号需已完成 <code>/bind</code>。</li>
-<li>自备鞘翅 1 件、烟花火箭至少 64 支（建议 2 组），食物、火把、备用鞘翅自便。</li>
-<li>迟到 5 分钟按弃权处理。</li>
-<li>比赛期间开启死亡不掉落，死亡后装备与物品都留在背包。</li>
-</ul>
-<h4>限制</h4>
-<ul>
-<li>位移只认鞘翅滑翔与烟花推进。船、矿车、马、末影珍珠、落地水、气泡柱、蜂蜜块滑行、传送门与 <code>/tp</code> 一律禁用。</li>
-<li>基岩版的激流三叉戟只在水中或雨天生效，赛道全程为空中段，出现即判违规。</li>
-<li>禁用速度、跳跃提升、缓降等增益效果；金苹果、紫颂果等提供额外位移或免伤的物品一并禁用。</li>
-<li>网易版客户端装不了模组，这里禁的是外挂、辅助 APP、自动抬头、自动放烟花、透视与飞行类作弊，判定以服务器日志和裁判观察为准。</li>
-<li>禁止攻击、阻挡、投掷滞留药水、放置方块影响他人；基岩版碰撞判定不追责。</li>
-<li>烟花不限规格，自带的超标烟花（飞行时间 99）也可以正常使用。</li>
-</ul>
-<h4>计时与判罚</h4>
-<ul>
-<li>成绩以裁判记录与服务器日志为准，端上掉帧不计。</li>
-<li>抄近路、飞出赛道范围、借助禁用手段，按违规处理。</li>
-<li>对成绩有异议，公布后 30 分钟内提交录屏申诉；无录屏以裁判视角为准。</li>
-</ul>
-<h4>奖励</h4>
-<ul>
-<li>冠军：「天空不是极限 S1-破空竞速」烟花火箭 1 支 —— 网易版定制道具，飞行时间 99，附魔保护、锋利、火焰附加、抢夺、耐久、击退、效率、多重射击、穿透、快速装填，等级 32767，超出常规上限，全服只此一支。</li>
-<li>亚军 32 支、季军 16 支、完赛 8 支，为普通烟花火箭（飞行时间 3，无附魔）。</li>
-</ul>
+<div class="ss-facts">
+  <div><i>报名截止</i><b>12-19 22:00</b></div>
+  <div><i>开赛</i><b>12-20 15:00</b></div>
+  <div><i>已报名</i><b id="ssCount">读取中…</b></div>
 </div>
 
 <div class="ss-signup">
-<div class="ss-head"><b>报名</b><span id="ssCount" class="ss-count">读取中…</span></div>
-<div id="ssBox" class="ss-box"><p class="ss-note">正在读取报名状态…</p></div>
-<p id="ssMsg" class="ss-msg"></p>
+  <div id="ssBox" class="ss-box"><p class="ss-note">正在读取报名状态…</p></div>
+  <p id="ssMsg" class="ss-msg"></p>
+</div>
+
+<details class="ss-more">
+  <summary>赛制、限制与计时判罚</summary>
+  <div class="ss-rules">
+    <h4>参赛准备</h4>
+    <ul>
+      <li>网易版基岩客户端（手机端或电脑端网易版启动器）进入服务器，账号需已完成 <code>/bind</code>。</li>
+      <li>自备鞘翅 1 件、烟花火箭至少 64 支（建议 2 组），食物、火把、备用鞘翅自便。</li>
+      <li>迟到 5 分钟按弃权处理。</li>
+      <li>比赛期间开启死亡不掉落，死亡后装备与物品都留在背包。</li>
+    </ul>
+    <h4>限制</h4>
+    <ul>
+      <li>位移只认鞘翅滑翔与烟花推进。船、矿车、马、末影珍珠、落地水、气泡柱、蜂蜜块滑行、传送门与 <code>/tp</code> 一律禁用。</li>
+      <li>基岩版的激流三叉戟只在水中或雨天生效，赛道全程为空中段，出现即判违规。</li>
+      <li>禁用速度、跳跃提升、缓降等增益效果；金苹果、紫颂果等提供额外位移或免伤的物品一并禁用。</li>
+      <li>网易版客户端装不了模组，这里禁的是外挂、辅助 APP、自动抬头、自动放烟花、透视与飞行类作弊，判定以服务器日志和裁判观察为准。</li>
+      <li>禁止攻击、阻挡、投掷滞留药水、放置方块影响他人；基岩版碰撞判定不追责。</li>
+      <li>烟花不限规格，自带的超标烟花（飞行时间 99）也可以正常使用。</li>
+    </ul>
+    <h4>计时与判罚</h4>
+    <ul>
+      <li>成绩以裁判记录与服务器日志为准，端上掉帧不计。</li>
+      <li>抄近路、飞出赛道范围、借助禁用手段，按违规处理。</li>
+      <li>对成绩有异议，公布后 30 分钟内提交录屏申诉；无录屏以裁判视角为准。</li>
+    </ul>
+  </div>
+</details>
+
+<div class="ss-prizes">
+  <div class="p1"><i>冠军</i><b>定制烟花 1 支</b><span>飞行 99、全属性 32767，全服只此一支</span></div>
+  <div><i>亚军</i><b>32 支</b><span>普通烟花火箭</span></div>
+  <div><i>季军</i><b>16 支</b><span>普通烟花火箭</span></div>
+  <div><i>完赛</i><b>8 支</b><span>飞完全程就有</span></div>
+</div>
+
+<div class="ss-mascot">
+  <img src="https://aka.doubaocdn.com/s/ZGySxop070" alt="吉祥物 阿汐" loading="lazy">
+  <div><b>阿汐在终点等佽。</b><span>本届吉祥物。少飞一段她不会说，但会记着。</span></div>
 </div>
 </div>
 <style>
-#skysprint .ss-mascot{display:flex;align-items:center;gap:12px;margin:6px 0 14px;}
-#skysprint .ss-mascot img{width:76px;height:auto;display:block;}
-#skysprint .ss-mascot b{font-size:14px;display:block;margin-bottom:2px;}
-#skysprint .ss-mascot span{font-size:12px;color:var(--text-secondary);}
-#skysprint .ss-rules h4{margin:16px 0 6px;font-size:14px;}
-#skysprint .ss-rules ul{margin:0;padding-left:18px;}
-#skysprint .ss-rules li{margin:6px 0;line-height:1.7;font-size:13px;color:var(--text-secondary);}
-#skysprint .ss-rules code{font-size:12px;}
-#skysprint .ss-signup{margin-top:18px;border-top:1px solid var(--border,rgba(0,0,0,.08));padding-top:16px;}
-#skysprint .ss-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-#skysprint .ss-count{font-size:12px;color:var(--text-secondary);}
+#skysprint .ss-top h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#skysprint .ss-sub{font-size:12px;color:var(--text-secondary);}
+#skysprint .ss-lead{margin:10px 0 14px;font-size:13.5px;color:var(--text-secondary);line-height:1.7;}
+#skysprint .ss-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;}
+#skysprint .ss-facts div{border:1px solid var(--border);border-radius:10px;padding:9px 10px;background:var(--bg);}
+#skysprint .ss-facts i{display:block;font-style:normal;font-size:11.5px;color:var(--text-secondary);}
+#skysprint .ss-facts b{display:block;font-size:14px;margin-top:2px;font-weight:600;}
+#skysprint .ss-signup{margin:0 0 14px;}
+#skysprint .ss-count{display:none;}
 #skysprint .ss-note{font-size:13px;color:var(--text-secondary);margin:0 0 10px;line-height:1.7;}
 #skysprint .ss-hint{font-size:12px;color:var(--text-secondary);}
-#skysprint .ss-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-#skysprint .ss-mine{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-#skysprint .ss-mine b{font-size:15px;}
-#skysprint .ss-mine .ss-note{flex:1;min-width:200px;margin:0;}
-#skysprint .ss-msg{font-size:12px;margin:10px 0 0;color:var(--text-secondary);min-height:16px;}
+#skysprint .ss-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;}
+#skysprint .ss-mine{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg);}
+#skysprint .ss-mine .ss-note{flex:1;min-width:180px;margin:0;}
+#skysprint .ss-msg{font-size:12px;margin:8px 0 0;color:var(--text-secondary);min-height:16px;}
 #skysprint .ss-msg.bad{color:#c0392b;}
+#skysprint .ss-more{border-top:1px solid var(--border);padding-top:12px;margin-bottom:16px;}
+#skysprint .ss-more summary{cursor:pointer;font-size:13px;color:var(--text-secondary);list-style:none;display:flex;align-items:center;gap:6px;}
+#skysprint .ss-more summary::-webkit-details-marker{display:none;}
+#skysprint .ss-more summary::after{content:'展开';font-size:11.5px;border:1px solid var(--border);border-radius:999px;padding:0 8px;}
+#skysprint .ss-more[open] summary::after{content:'收起';}
+#skysprint .ss-rules h4{margin:14px 0 4px;font-size:13px;color:var(--text);}
+#skysprint .ss-rules ul{margin:0;padding-left:18px;}
+#skysprint .ss-rules li{margin:5px 0;line-height:1.7;font-size:12.5px;color:var(--text-secondary);}
+#skysprint .ss-rules code{font-size:12px;}
+#skysprint .ss-prizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+#skysprint .ss-prizes div{border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg);}
+#skysprint .ss-prizes div.p1{border-color:#d8c69a;background:#fdf8ec;}
+html[data-theme="dark"] #skysprint .ss-prizes div.p1{border-color:#5a4c28;background:#242017;}
+#skysprint .ss-prizes i{display:block;font-style:normal;font-size:11.5px;color:var(--text-secondary);}
+#skysprint .ss-prizes b{display:block;font-size:13.5px;margin:3px 0 2px;}
+#skysprint .ss-prizes span{display:block;font-size:11px;color:var(--text-secondary);line-height:1.5;}
+#skysprint .ss-mascot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding-top:12px;}
+#skysprint .ss-mascot img{width:44px;height:44px;object-fit:contain;flex:none;}
+#skysprint .ss-mascot b{display:block;font-size:13px;}
+#skysprint .ss-mascot span{display:block;font-size:12px;color:var(--text-secondary);}
+@media (max-width:640px){
+  #skysprint .ss-facts{grid-template-columns:repeat(3,1fr);gap:6px;}
+  #skysprint .ss-facts div{padding:8px;}
+  #skysprint .ss-facts b{font-size:13px;}
+  #skysprint .ss-prizes{grid-template-columns:repeat(2,1fr);}
+}
 </style>
 <script>
 (function(){
@@ -89,9 +118,9 @@ export const EVENT_CARD = `
     }).catch(function(){ say('网络异常，稍后刷新',1); });
   }
   function paint(d){
-    if(cnt) cnt.textContent='已报名 '+(d.count||0)+' 人';
+    if(cnt) cnt.textContent=(d.count||0)+' 人';
     if(!d.login){
-      box.innerHTML='<p class="ss-note">报名需要登录官网账号，UID 和角色名用于开赛点名与发奖。</p><a class="btn btn-primary" href="/login?next=/index.html%23event">登录后报名</a>';
+      box.innerHTML='<p class="ss-note">报名需登录官网账号。UID 和角色名用于开赛点名与发奖。</p><a class="btn btn-primary" href="/login?next=/index.html%23event">登录后报名</a>';
       return;
     }
     if(d.closed && !d.me){
@@ -99,7 +128,7 @@ export const EVENT_CARD = `
       return;
     }
     if(d.me){
-      box.innerHTML='<div class="ss-mine"><div><b>'+esc(d.me.uid)+'</b> · '+esc(d.me.mc)+'</div><p class="ss-note">已报名，第 '+(d.me.no||0)+' 位。2026-12-20 15:00 开赛，别迟到。</p><button class="btn" id="ssCancel" type="button">取消报名</button></div>';
+      box.innerHTML='<div class="ss-mine"><div><b>'+esc(d.me.uid)+'</b> · '+esc(d.me.mc)+'</div><p class="ss-note">已报名，第 '+(d.me.no||0)+' 位。12-20 15:00 开赛，提前十分钟进场。</p><button class="btn" id="ssCancel" type="button">取消报名</button></div>';
       var c=document.getElementById('ssCancel');
       if(c) c.onclick=cancel;
       return;
