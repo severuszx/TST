@@ -1,4 +1,5 @@
 import { EVENT_CARD } from './_event_card.js';
+import { AXI_HTML } from './_axi_widget.js';
 
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
@@ -39,6 +40,32 @@ function stripVote(html) {
   html = html.replace(/<script[^>]*vote-widget\.js[^>]*><\/script>\s*/g, '');
   html = html.replace(/<script[^>]*vote-deadline\.js[^>]*><\/script>\s*/g, '');
   return html;
+}
+
+const BUSY_HTML = `<style>
+#tstBusy{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(24,37,34,.42);z-index:99998;display:none;align-items:center;justify-content:center;padding:20px;}
+#tstBusy.on{display:flex;}
+#tstBusy .bx{background:#F8FAF8;border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 34px rgba(0,0,0,.2);max-width:320px;}
+#tstBusy img{width:52px;height:auto;display:block;flex:none;}
+#tstBusy b{display:block;font-size:14px;color:#182522;}
+#tstBusy em{display:block;font-style:normal;font-size:12px;color:#69766F;margin-top:3px;line-height:1.6;}
+#tstBusy .ring{width:18px;height:18px;border:2px solid #DDE5E0;border-top-color:#182522;border-radius:50%;animation:tstSpin .8s linear infinite;flex:none;}
+@keyframes tstSpin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion: reduce){#tstBusy .ring{animation:none;}}
+</style>
+<div id="tstBusy" role="status" aria-live="polite"><div class="bx"><img src="https://aka.doubaocdn.com/s/ZGySxop070" alt=""><div class="ring"></div><div><b id="tstBusyT">处理中…</b><em>别关页面，马上好</em></div></div></div>
+<script>window.tstBusy=function(on,t){var e=document.getElementById('tstBusy');if(!e)return;if(on){var b=document.getElementById('tstBusyT');if(t&&b)b.textContent=t;e.classList.add('on');}else{e.classList.remove('on');}};window.tstBusy(0);</script>`;
+
+function injectBusy(html) {
+  if (html.indexOf('id="tstBusy"') >= 0) return html;
+  const i = html.lastIndexOf('</body>');
+  if (i < 0) return html;
+  let out = html.slice(0, i) + BUSY_HTML + html.slice(i);
+  if (out.indexOf('id="axiFab"') < 0) {
+    const j = out.lastIndexOf('</body>');
+    if (j >= 0) out = out.slice(0, j) + AXI_HTML + out.slice(j);
+  }
+  return out;
 }
 
 const EVENT_TAG = 'data-event="skysprint-s1"';
@@ -89,7 +116,35 @@ const POST_PAIRS = [
   ['<div class="card">\n\n<div class="form-row"><label>生成内测卡密</label><input type="number" id="pcGenCount" value="5" min="1" max="50" style="width:80px;"><button class="btn btn-primary" id="pcGenBtn">生成</button></div>\n\n<div class="hint" style="font-size:12px;color:var(--text-secondary);margin-top:6px;">每张卡密只能发布一条帖子，发布后自动核销；重置可恢复为未使用。</div>', ''],
 ];
 
+const POST_FIX_PAIRS = [
+  ["      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';",
+   "      list.sort(function(a,b){var pa=a.pinned?1:0,pb=b.pinned?1:0;if(pa!==pb)return pb-pa;var ta=String(a.created_at||''),tb=String(b.created_at||'');if(ta!==tb)return tb.localeCompare(ta);var ia=Number(a.id)||0,ib=Number(b.id)||0;return ib-ia;});\n      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';"],
+  ["            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+",
+   "            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+'<button class=\"btn\" data-act=\"del\" style=\"margin-left:auto;color:#A33B32;\">删除</button>'+"],
+  ["      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });",
+   "      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });\n      box.querySelectorAll('[data-act=\"del\"]').forEach(b=>{ b.onclick=function(){ delPost(b); }; });"],
+  ["  async function toggleCm(btn){",
+   "  async function delPost(btn){\n    const card=btn.closest('.card'); const pid=card.getAttribute('data-pid');\n    if(!pid) return;\n    if(!confirm('删掉这条帖子？删了没法恢复。')) return;\n    btn.disabled=true; btn.textContent='删除中…';\n    try{\n      const r=await fetch(POST_API+'/delete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('tst_token')||'')},body:JSON.stringify({id:Number(pid)})});\n      const d=await r.json().catch(function(){return {};});\n      if(d&&d.ok){ card.remove(); showToast('已删除'); return; }\n      btn.disabled=false; btn.textContent='删除';\n      if(d&&d.error==='unauthorized') showToast('登录后才能删自己的帖子');\n      else showToast('删除失败，稍后重试');\n    }catch(e){ btn.disabled=false; btn.textContent='删除'; showToast('网络异常，稍后重试'); }\n  }\n  async function toggleCm(btn){"],
+  ["    document.getElementById('poOpenBtn').onclick=function(){\n      const p=document.getElementById('postPanel');\n      p.style.display=(p.style.display==='none')?'block':'none';\n      this.textContent=(p.style.display==='none')?'\u270d \u53d1\u5e16':'\u6536\u8d77';\n    };",
+   "    document.getElementById('poOpenBtn').onclick=function(){ location.href='/write'; };"],
+];
+
+const BUSY_PAIRS = [
+  ["      const r=await fetch(POST_API+'/create'",
+   "      tstBusy(1,'正在发布…');\n      const r=await fetch(POST_API+'/create'"],
+  ["      const d=await r.json();\n      if(d&&d.ok){ msg.textContent='发布成功！';",
+   "      const d=await r.json();\n      tstBusy(0);\n      if(d&&d.ok){ msg.textContent='发布成功！';"],
+  ["    }catch(e){ msg.textContent='网络异常，请稍后重试';",
+   "    }catch(e){ tstBusy(0); msg.textContent='网络异常，请稍后重试';"],
+];
+
 function patchPost(html) {
+  for (let q = 0; q < POST_FIX_PAIRS.length; q++) {
+    if (html.indexOf(POST_FIX_PAIRS[q][0]) >= 0) html = html.split(POST_FIX_PAIRS[q][0]).join(POST_FIX_PAIRS[q][1]);
+  }
+  for (let k = 0; k < BUSY_PAIRS.length; k++) {
+    if (html.indexOf(BUSY_PAIRS[k][0]) >= 0) html = html.split(BUSY_PAIRS[k][0]).join(BUSY_PAIRS[k][1]);
+  }
   if (html.indexOf('id="poCard"') < 0) return html;
   for (let i = 0; i < POST_PAIRS.length; i++) {
     const a = POST_PAIRS[i][0], b = POST_PAIRS[i][1];
@@ -134,7 +189,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0 && CACHE.html.indexOf('全服只此一支') >= 0 && CACHE.html.indexOf('id="vote"') < 0) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0 && CACHE.html.indexOf('全服只此一支') >= 0 && CACHE.html.indexOf('id="vote"') < 0 && CACHE.html.indexOf('id="axiFab"') >= 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
@@ -143,7 +198,7 @@ export async function onRequest(context) {
 
   try {
     let html = await res.text();
-    html = patchPost(injectEvent(injectHero(stripVote(html))));
+    html = patchPost(injectBusy(injectEvent(injectHero(stripVote(html)))));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
