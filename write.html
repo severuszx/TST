@@ -58,7 +58,6 @@ button:disabled{opacity:.55;cursor:default;}
 
 <script>
 (function(){
-  var API='https://theslowtidefk.pages.dev/api/posts';
   var $=function(id){return document.getElementById(id);};
   var imgData='';
   function tok(){ try{ return localStorage.getItem('tst_token')||''; }catch(e){ return ''; } }
@@ -106,7 +105,7 @@ button:disabled{opacity:.55;cursor:default;}
     var btn=this;
     btn.disabled=true; busy(1); say('正在发布…');
     try{
-      var r=await fetch(API+'/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:$('nm').value.trim(),content:content,tags:$('tg').value.trim(),image:imgData||''})});
+      var r=await fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:$('nm').value.trim(),content:content,tags:$('tg').value.trim(),image:imgData||''})});
       var d=await r.json().catch(function(){return {};});
       busy(0); btn.disabled=false;
       if(d&&d.ok){
@@ -118,6 +117,7 @@ button:disabled{opacity:.55;cursor:default;}
       }
       if(d&&d.error==='unauthorized'){ say('登录已过期，重新登录后再发',1); return; }
       if(d&&d.error==='rate'){ say('发得太快了，等一会儿再试',1); return; }
+      if(d&&d.error==='banned'){ say(d.msg||'帖子里有违禁词，改一下再发',1); return; }
       say('发布失败：'+((d&&(d.msg||d.error))||'未知错误'),1);
     }catch(e){ busy(0); btn.disabled=false; say('网络异常，内容已留在草稿里，刷新后还在',1); }
   };
