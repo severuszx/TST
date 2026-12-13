@@ -33,7 +33,7 @@ export async function onRequestGet(context) {
   try {
     const r = await fetch(FK + '/api/posts/list?sort=new&limit=100', {
       headers: { 'user-agent': 'TST-site/1.0' },
-      cf: { cacheTtl: 20, cacheEverything: true },
+      cf: { cacheTtl: 120, cacheEverything: true },
     });
     if (!r.ok) return json({ ok: false, error: 'upstream_' + r.status }, 502);
     const d = await r.json();
@@ -47,7 +47,9 @@ export async function onRequestGet(context) {
         name: p.name,
         content: p.content,
         tags: p.tags || '',
-        image: p.image || '',
+        image: p.image ? '/api/post-img?id=' + p.id + '&k=p' : '',
+        avatar: p.author_avatar ? '/api/post-img?id=' + p.id + '&k=a' : '',
+        author_nickname: p.author_nickname || '',
         pinned: !!p.pinned,
         official: !!p.official,
         comments: p.comments || 0,
