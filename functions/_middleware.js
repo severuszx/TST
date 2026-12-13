@@ -60,6 +60,35 @@ const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}</style>
     if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ if(window.showToast) showToast('链接已复制，去 QQ 或微信粘贴'); },function(){ window.prompt('复制这个链接',url); }); return; }
     window.prompt('复制这个链接',url);
   };
+  function makeAva(pid,name){
+    var wrap=document.createElement('span');
+    wrap.style.cssText='width:30px;height:30px;border-radius:50%;background:#D5E9E1;color:#1E5647;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;overflow:hidden;';
+    wrap.textContent=String(name||'?').slice(0,1);
+    if(pid && pid.indexOf('feed-')!==0){
+      var img=document.createElement('img');
+      img.src='/api/post-img?id='+encodeURIComponent(pid)+'&k=a';
+      img.alt=''; img.loading='lazy';
+      img.style.cssText='width:100%;height:100%;object-fit:cover;display:none;';
+      img.onload=function(){ wrap.textContent=''; wrap.appendChild(img); img.style.display='block'; };
+      img.onerror=function(){ img.remove(); };
+      wrap.appendChild(img);
+    }
+    return wrap;
+  }
+  function deco(){
+    var box=document.getElementById('postList'); if(!box) return;
+    var cards=box.querySelectorAll('.post-pcard');
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(c.getAttribute('data-tstava')) continue;
+      var bar=c.firstElementChild;
+      if(!bar || !bar.querySelector('b')) continue;
+      c.setAttribute('data-tstava','1');
+      var pid=c.getAttribute('data-pid')||'';
+      var nm=(bar.querySelector('b').textContent||'').trim();
+      bar.insertBefore(makeAva(pid,nm),bar.firstChild);
+    }
+  }
   document.addEventListener('click',function(e){
     var t=e.target;
     if(!t||!t.closest) return;
@@ -79,6 +108,9 @@ const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}</style>
     if(pid.indexOf('feed-')===0) location.href='/notice?f='+encodeURIComponent(pid.slice(5));
     else if(pid) location.href='/post?id='+encodeURIComponent(pid);
   },false);
+  var mo=new MutationObserver(function(){ deco(); });
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState!=='loading') deco(); else document.addEventListener('DOMContentLoaded',deco);
 })();
 </script>`;
 
@@ -157,8 +189,6 @@ const POST_FIX_PAIRS = [
    "const r=await fetch('/api/posts?sort='+poSort+'&filter='+poFilter,{cache:'no-store'});"],
   ["        if(!p.feed){",
    "        if(p.feed){\n          body+='<div style=\"display:flex;gap:10px;margin-top:12px;font-size:13px;justify-content:flex-end;\"><a class=\"btn\" href=\"/notice?f='+encodeURIComponent(String(p.id).replace('feed-',''))+'\">分享</a></div>';\n        }\n        if(!p.feed){"],
-  ['<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><b>',
-   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">\'+\'\'+(p.feed||!p.author_avatar?\'<span style="width:30px;height:30px;border-radius:50%;background:#D5E9E1;color:#1E5647;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;">\'+esc(String(p.name||\'?\').slice(0,1))+\'</span>\':\'<img src="\'+esc(p.author_avatar)+" alt=\"\" loading=\"lazy\" style=\"width:30px;height:30px;border-radius:50%;object-fit:cover;background:#D5E9E1;flex:none;\" onerror=\"this.remove()\">\')+\'<b>'],
   ['      <button class="collapse-btn" data-box="nbox-${esc(a.id)}" style="display:none;">展开全部</button>',
    '      <button class="collapse-btn" data-box="nbox-${esc(a.id)}" style="display:none;">展开全部</button>\n      <button class="btn" data-annshare="${esc(a.id)}" style="margin-top:12px;">分享这条公告</button>'],
 ];
