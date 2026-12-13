@@ -23,7 +23,7 @@ export const AXI_HTML = `<style>
 #axiSend:disabled{opacity:.5;}
 @media (max-width:520px){#axiPanel{right:8px;left:8px;width:auto;bottom:80px;height:70vh;}#axiFab{right:14px;bottom:14px;width:52px;height:52px;}}
 </style>
-<button id="axiFab" type="button" aria-label="阿汐"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""></button>
+<button id="axiFab" type="button" aria-label="和阿汐聊天"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt="阿汐"></button>
 <div id="axiPanel" role="dialog" aria-label="和阿汐聊天">
   <div id="axiHead"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""><div><b>阿汐</b><span>站里的事，问我</span></div><button id="axiClose" type="button" aria-label="关闭">×</button></div>
   <div id="axiBody"></div>
@@ -32,8 +32,9 @@ export const AXI_HTML = `<style>
 </div>
 <script>
 (function(){
-  if(document.getElementById('axiFab')) return;
+  if(window.__axiInit) return; window.__axiInit=1;
   var fab=document.getElementById('axiFab'), panel=document.getElementById('axiPanel');
+  if(!fab||!panel) return;
   var body=document.getElementById('axiBody'), inp=document.getElementById('axiIn'), send=document.getElementById('axiSend');
   var H=[]; try{ H=JSON.parse(sessionStorage.getItem('tst_axi')||'[]')||[]; }catch(e){ H=[]; }
   function save(){ try{ sessionStorage.setItem('tst_axi',JSON.stringify(H.slice(-12))); }catch(e){} }
@@ -43,11 +44,11 @@ export const AXI_HTML = `<style>
   }
   function render(){ body.innerHTML=''; if(!H.length){ add('assistant','我是阿汐。赛事、公告、帖子的事都能问我。'); } H.forEach(function(m){ add(m.role,m.content); }); }
   render();
-  fab.onclick=function(){ panel.classList.toggle('on'); if(panel.classList.contains('on')) setTimeout(function(){ inp.focus(); },120); };
-  document.getElementById('axiClose').onclick=function(){ panel.classList.remove('on'); };
-  document.querySelectorAll('#axiChips button').forEach(function(b){ b.onclick=function(){ ask(b.getAttribute('data-q')); }; });
+  fab.addEventListener('click',function(e){ e.preventDefault(); panel.classList.toggle('on'); if(panel.classList.contains('on')) setTimeout(function(){ inp.focus(); },120); });
+  document.getElementById('axiClose').addEventListener('click',function(){ panel.classList.remove('on'); });
+  document.querySelectorAll('#axiChips button').forEach(function(b){ b.addEventListener('click',function(){ ask(b.getAttribute('data-q')); }); });
   inp.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask(inp.value); } });
-  send.onclick=function(){ ask(inp.value); };
+  send.addEventListener('click',function(){ ask(inp.value); });
   var busy=false;
   function ask(text){
     text=(text||'').trim(); if(!text||busy) return;
@@ -66,5 +67,6 @@ export const AXI_HTML = `<style>
       .catch(function(){ tip.remove(); add('assistant','网络断了，等会儿再试。'); })
       .then(function(){ busy=false; send.disabled=false; });
   }
+  window.axiAsk=ask;
 })();
 </script>`;
