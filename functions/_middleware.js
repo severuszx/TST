@@ -104,7 +104,7 @@ function injectEvent(html) {
   if (html.indexOf(EVENT_TAG) >= 0) return html;
   const re = /<div class="card">\s*<h3>🏁 S1 裂痕杯/;
   if (re.test(html)) {
-    html = html.replace(re, function () { return EVENT_CARD + '<div class="card">\n<h3>🏁 S1 裂痕杯'; });
+    html = html.replace(re, function () { return EVENT_CARD + '<div class="card">\n\n<h3>🏁 S1 裂痕杯'; });
   }
   const stale = '<p class="empty-hint">暂无进行中赛事；已结束的赛事会在回放区标注「已结束」，不再占用这里。</p>';
   if (html.indexOf(stale) >= 0) {
@@ -158,7 +158,7 @@ const POST_FIX_PAIRS = [
   ["        if(!p.feed){",
    "        if(p.feed){\n          body+='<div style=\"display:flex;gap:10px;margin-top:12px;font-size:13px;justify-content:flex-end;\"><a class=\"btn\" href=\"/notice?f='+encodeURIComponent(String(p.id).replace('feed-',''))+'\">分享</a></div>';\n        }\n        if(!p.feed){"],
   ['<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><b>',
-   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">\'+\'\'+(p.feed||!p.author_avatar?\'<span style="width:30px;height:30px;border-radius:50%;background:#D5E9E1;color:#1E5647;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;">\'+esc(String(p.name||\'?\').slice(0,1))+\'</span>\':\'<img src="\'+esc(p.author_avatar)+'" alt="" loading="lazy" style="width:30px;height:30px;border-radius:50%;object-fit:cover;background:#D5E9E1;flex:none;" onerror="this.remove()">\')+\'<b>'],
+   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">\'+\'\'+(p.feed||!p.author_avatar?\'<span style="width:30px;height:30px;border-radius:50%;background:#D5E9E1;color:#1E5647;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;">\'+esc(String(p.name||\'?\').slice(0,1))+\'</span>\':\'<img src="\'+esc(p.author_avatar)+" alt=\"\" loading=\"lazy\" style=\"width:30px;height:30px;border-radius:50%;object-fit:cover;background:#D5E9E1;flex:none;\" onerror=\"this.remove()\">\')+\'<b>'],
   ['      <button class="collapse-btn" data-box="nbox-${esc(a.id)}" style="display:none;">展开全部</button>',
    '      <button class="collapse-btn" data-box="nbox-${esc(a.id)}" style="display:none;">展开全部</button>\n      <button class="btn" data-annshare="${esc(a.id)}" style="margin-top:12px;">分享这条公告</button>'],
 ];
