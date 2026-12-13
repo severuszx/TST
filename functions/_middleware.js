@@ -117,7 +117,7 @@ export async function onRequest(context) {
   if (!ct.includes('text/html')) return res;
 
   const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0 && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0) {
+  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(DEADLINE_TAG) >= 0 && CACHE.html.indexOf('/vote-widget.js?v=') >= 0 && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0 && CACHE.html.indexOf('全服只此一支') >= 0) {
     const hc = new Headers(res.headers);
     hc.delete('content-length');
     hc.set('cache-control', 'no-store');
