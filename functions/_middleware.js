@@ -50,7 +50,7 @@ const POST_PAIRS = [
 ];
 
 function patchPost(html) {
-  if (html.indexOf("'Authorization':'Bearer '+tk") >= 0) return html;
+  if (html.indexOf('id="poCard"') < 0) return html;
   for (let i = 0; i < POST_PAIRS.length; i++) {
     const a = POST_PAIRS[i][0], b = POST_PAIRS[i][1];
     if (html.indexOf(a) >= 0) html = html.split(a).join(b);
