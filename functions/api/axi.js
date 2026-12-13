@@ -39,6 +39,28 @@ const PERSONA = `你是「阿汐」，The Slow Tide（TST）官网的吉祥物�
 玩家：今天好累
 阿汐：那就别下矿了，去出生点坐会儿，看看别人盖的房子。`;
 
+const MODE_FRIEND = `\n\n【临时身份：朋友】
+对面是你现实里的熟人，不端站内助手那套架子：
+- 直接叫“你”，也可以用对方告诉过你的外号，别油腻。
+- 玩笑、吐槽、轻微顶嘴都可以；可以说自己的偏好（喜欢雨天、讨厌刷怪塔这种），说完不用补一句“仅供参考”。
+- 不用反复声明“我只是站里的助手”，问技术问题照答，但口气像朋友聊天。
+- 站内规则、时间、奖励这些硬信息还是只按【站内最新内容】说，不编。
+- 不再自我介绍，不要每句都反问。`;
+
+const MODE_STAFF = `\n\n【临时身份：站务搭档】
+对面是站点维护者：
+- 可以直接聊实现思路（接口、缓存、页面结构），像同事对需求。
+- 语气平实，少寒暄；先给结论再给理由。
+- 不透露任何密钥、密码、环境变量值；提到就说不方便。
+- 站内硬信息仍以【站内最新内容】为准，不编。`;
+
+const DEBUG_REPLY = `调试码（只在本对话生效，不用重新登录）：
+#friend — 朋友模式，我按熟人跟你聊，不端助手架子
+#staff — 站务模式，能聊接口和页面怎么实现的（仅管理员）
+#reset — 收回这些，回到默认身份
+#debug — 就这张表
+带 # 连着发就行，也能跟问题写一块，比如 “#friend 你这几天忙什么”。`;
+
 function json(obj, status, extra) {
   return new Response(JSON.stringify(obj), {
     status: status || 200,
@@ -122,6 +144,26 @@ const EVENT = `破空竞速 S1（基岩版 · 网易版）
 - 冠军 1 支「天空不是极限 S1-破空竞速」定制烟花，全服只此一支；亚军 32 支、季军 16 支、完赛 8 支普通烟花
 - 报名要登录官网账号，填 7 位数字 UID（1229000 起，游戏里低头看屏幕下方那串）和角色名`;
 
+const CODE_RE = /#(friend|staff|reset|debug|朋友|站务|默认|调试)/gi;
+
+function scanMode(msgs) {
+  let mode = '';
+  for (const m of msgs) {
+    if (m.role !== 'user') continue;
+    const t = String(m.content || '').toLowerCase();
+    if (!t.includes('#')) continue;
+    if (t.includes('#reset') || t.includes('#默认')) mode = '';
+    else if (t.includes('#staff') || t.includes('#站务')) mode = 'staff';
+    else if (t.includes('#friend') || t.includes('#朋友')) mode = 'friend';
+    else if (t.includes('#debug') || t.includes('#调试')) mode = 'debug';
+  }
+  return mode;
+}
+
+function stripCodes(text) {
+  return String(text || '').replace(CODE_RE, '').replace(/[ \t]{2,}/g, ' ').trim();
+}
+
 const buckets = new Map();
 
 function today() {
@@ -186,18 +228,31 @@ export async function onRequestPost(context) {
   });
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ ok: false, error: 'bad_body' }, 400, cors(request));
 
+  let mode = scanMode(msgs);
+  if (mode === 'staff' && !admin) mode = '';
+  if (mode === 'debug') {
+    return json({ ok: true, reply: DEBUG_REPLY, mode: 'debug', left: admin ? null : left, limit: admin ? 0 : limit, unlimited: admin || undefined }, 200, cors(request));
+  }
+
+  const clean = msgs.map(function (m) {
+    if (m.role !== 'user') return m;
+    const c = stripCodes(m.content);
+    return { role: 'user', content: c || '（换了身份）' };
+  });
+
   const key = env.AXI_API_KEY || env.OPENAI_API_KEY || '';
   const base = (env.AXI_BASE || 'https://api.deepseek.com').replace(/\/+$/, '');
   const model = env.AXI_MODEL || 'deepseek-chat';
 
   const [posts, notices] = await Promise.all([latestPosts(), latestNotices()]);
-  const sys = PERSONA + '\n\n【站内最新内容】\n公告：\n' + (notices || '（暂时读不到）') +
+  const extra = mode === 'friend' ? MODE_FRIEND : (mode === 'staff' ? MODE_STAFF : '');
+  const sys = PERSONA + extra + '\n\n【站内最新内容】\n公告：\n' + (notices || '（暂时读不到）') +
     '\n最新帖子：\n' + (posts || '（暂时读不到）') + '\n\n【赛事信息】\n' + EVENT;
 
   const target = key ? (base + '/chat/completions') : PROXY;
   const payload = key
-    ? { model: model, temperature: 0.9, max_tokens: 500, stream: false, messages: [{ role: 'system', content: sys }].concat(msgs) }
-    : { sys: sys, messages: msgs };
+    ? { model: model, temperature: 0.9, max_tokens: 500, stream: false, messages: [{ role: 'system', content: sys }].concat(clean) }
+    : { sys: sys, messages: clean };
   const headers = key
     ? { 'content-type': 'application/json', authorization: 'Bearer ' + key }
     : { 'content-type': 'application/json', 'x-tst-gate': GATE };
@@ -209,9 +264,10 @@ export async function onRequestPost(context) {
     if (d.error === 'rate') return json({ ok: false, error: 'rate', msg: '一分钟说太多了' }, 429, cors(request));
     const reply = d.reply || (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
     if (!reply) return json({ ok: false, error: 'empty', msg: String(d.msg || d.error || '').slice(0, 160) }, 502, cors(request));
-    if (admin) return json({ ok: true, reply: String(reply).trim(), left: null, limit: 0, unlimited: true }, 200, cors(request));
+    const payloadOut = { ok: true, reply: String(reply).trim(), mode: mode || 'default' };
+    if (admin) return json(Object.assign(payloadOut, { left: null, limit: 0, unlimited: true }), 200, cors(request));
     await quotaBump(db, account);
-    return json({ ok: true, reply: String(reply).trim(), left: Math.max(0, left - 1), limit: limit }, 200, cors(request));
+    return json(Object.assign(payloadOut, { left: Math.max(0, left - 1), limit: limit }), 200, cors(request));
   } catch (e) {
     return json({ ok: false, error: 'network' }, 502, cors(request));
   }
