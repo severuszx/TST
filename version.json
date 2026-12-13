@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:30:00+08:00",
+  "updated_at": "2026-12-13T12:32:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -13,10 +13,10 @@
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta79.apk",
     "versionCode": 155,
     "versionName": "2.2.0-beta79",
-    "note": "beta79：基岩版下载改回 mcapks 接口，版本列表从接口取，点版本列网盘来源并自动复制提取码，不再跳官网；下载页的失败与阶段文案改成专业表述。",
+    "note": "beta79：基岩版下载改回 mcapks 接口，版本列表从接口取，点版本列网盘来源并自动复制提取码，不再跳官网；下载页的失败与阶段文案改为专业表述。",
     "force": false,
     "size": 1983938,
-    "sha256": "0fa0181c8f9752cfdd2121f79c66eef1328900b8bfc4023bb8059476bc231b38"
+    "sha256": "61ddbd5985ccd7574558b4169a8dd9a53aa1ad79f32c7987307fc54a93f8063b"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
