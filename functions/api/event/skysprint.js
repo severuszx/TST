@@ -62,6 +62,22 @@ async function state(db, account) {
   return { ok: true, count, me, login: !!account, closed: Date.now() > DEADLINE, deadline: '2026-12-20 22:00' };
 }
 
+async function isAdmin(request) {
+  const auth = request.headers.get('authorization') || '';
+  if (!auth) return false;
+  try {
+    const r = await fetch('https://theslowtidefk.pages.dev/api/admin/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': auth },
+      body: JSON.stringify({ action: 'whoami' }),
+    });
+    const d = await r.json();
+    return !!(d && d.ok && Number(d.admin_level || 0) >= 1);
+  } catch (e) {
+    return false;
+  }
+}
+
 export async function onRequestOptions(context) {
   return new Response(null, { headers: cors(context.request) });
 }
@@ -72,6 +88,15 @@ export async function onRequestGet(context) {
   if (!db) return json({ ok: false, error: 'no_db' }, 200, request);
   try { await ensure(db); } catch (e) {  }
   const account = await accountOf(request);
+  if (new URL(request.url).searchParams.get('list') === '1') {
+    if (!(await isAdmin(request))) return json({ ok: false, error: 'forbidden' }, 403, request);
+    try {
+      const r = await db.prepare("SELECT uid,mc,contact,ts FROM event_signup WHERE event=? AND status='ok' ORDER BY ts ASC").bind(EV).all();
+      return json({ ok: true, rows: (r && r.results) || [] }, 200, request);
+    } catch (e) {
+      return json({ ok: false, error: 'db_error' }, 200, request);
+    }
+  }
   return json(await state(db, account), 200, request);
 }
 
