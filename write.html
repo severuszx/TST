@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发帖 - The Slow Tide</title>
+<style>
+:root{--bg:#F8FAF8;--card:#fff;--text:#182522;--sub:#69766F;--border:#E3EAE5;--accent:#2F6F5E;--danger:#A33B32;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 60px;}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.top b{font-size:16px;}
+.top a{color:var(--sub);text-decoration:none;font-size:13px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.card h1{font-size:18px;margin:0 0 4px;}
+.card p.tip{margin:0 0 16px;color:var(--sub);font-size:13px;}
+.row{margin-bottom:14px;}
+.row label{display:block;font-size:13px;margin-bottom:6px;}
+.row input[type=text],.row textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--text);}
+.row textarea{min-height:160px;resize:vertical;}
+.row input[type=file]{font-size:13px;}
+.hint{font-size:12px;color:var(--sub);}
+.preview{display:none;margin-top:10px;align-items:flex-start;gap:10px;}
+.preview img{max-width:160px;max-height:110px;border-radius:8px;border:1px solid var(--border);}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;}
+button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);padding:9px 18px;cursor:pointer;}
+button.primary{background:var(--text);color:#F8FAF8;border-color:var(--text);}
+button:disabled{opacity:.55;cursor:default;}
+.msg{font-size:13px;color:var(--sub);min-height:20px;}
+.msg.bad{color:var(--danger);}
+#tstBusy{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(24,37,34,.42);z-index:99;display:none;align-items:center;justify-content:center;padding:20px;}
+#tstBusy.on{display:flex;}
+#tstBusy .bx{background:var(--bg);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 34px rgba(0,0,0,.2);max-width:320px;}
+#tstBusy img{width:52px;height:auto;display:block;flex:none;}
+#tstBusy b{display:block;font-size:14px;}
+#tstBusy em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:3px;}
+#tstBusy .ring{width:18px;height:18px;border:2px solid #DDE5E0;border-top-color:var(--text);border-radius:50%;animation:tstSpin .8s linear infinite;flex:none;}
+@keyframes tstSpin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion: reduce){#tstBusy .ring{animation:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>The Slow Tide</b><a href="/index.html#feed">返回动态</a></div>
+  <div class="card">
+    <h1>发布帖子</h1>
+    <p class="tip" id="tip">登录后直接发布，每天首次发帖 +20 积分。写完点发布，页面不会跳走。</p>
+    <div class="row"><label for="nm">昵称（可选）</label><input id="nm" type="text" maxlength="24" placeholder="留空就用账号昵称"></div>
+    <div class="row"><label for="ct">内容</label><textarea id="ct" maxlength="500" placeholder="写点什么…"></textarea><div class="hint" style="text-align:right;"><span id="cnt">0</span> / 500</div></div>
+    <div class="row"><label for="tg">标签（可选）</label><input id="tg" type="text" maxlength="60" placeholder="如 建筑 / 红石 / 活动"></div>
+    <div class="row"><label for="im">图片（可选）</label><input id="im" type="file" accept="image/*"><div class="preview" id="pv"><img id="pvi" alt=""><button type="button" id="pvd">移除</button></div></div>
+    <div class="actions"><button class="primary" id="go">发布</button><span class="msg" id="msg"></span></div>
+  </div>
+</div>
+
+<div id="tstBusy"><div class="bx"><img src="https://aka.doubaocdn.com/s/ZGySxop070" alt=""><div class="ring"></div><div><b>正在发布…</b><em>别关页面，马上好</em></div></div></div>
+
+<script>
+(function(){
+  var API='https://theslowtidefk.pages.dev/api/posts';
+  var $=function(id){return document.getElementById(id);};
+  var imgData='';
+  function tok(){ try{ return localStorage.getItem('tst_token')||''; }catch(e){ return ''; } }
+  function say(t,bad){ var m=$('msg'); m.textContent=t||''; m.className='msg'+(bad?' bad':''); }
+  function busy(on){ $('tstBusy').classList.toggle('on',!!on); }
+
+  var draftKey='tst_post_draft';
+  try{
+    var dft=JSON.parse(localStorage.getItem(draftKey)||'null');
+    if(dft){ if(dft.ct) $('ct').value=dft.ct; if(dft.tg) $('tg').value=dft.tg; if(dft.nm) $('nm').value=dft.nm; $('cnt').textContent=$('ct').value.length; }
+  }catch(e){}
+  function keep(){
+    try{ localStorage.setItem(draftKey,JSON.stringify({ct:$('ct').value,tg:$('tg').value,nm:$('nm').value})); }catch(e){}
+  }
+  $('ct').addEventListener('input',function(){ $('cnt').textContent=this.value.length; keep(); });
+  $('tg').addEventListener('input',keep);
+  $('nm').addEventListener('input',keep);
+
+  $('im').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    if(f.size>6*1024*1024){ say('图片超过 6MB，换一张小点的',1); this.value=''; return; }
+    var rd=new FileReader();
+    rd.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var max=1280, w=im.width, h=im.height;
+        if(w>max||h>max){ var r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r); }
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        c.getContext('2d').drawImage(im,0,0,w,h);
+        imgData=c.toDataURL('image/jpeg',0.82);
+        $('pvi').src=imgData; $('pv').style.display='flex';
+        say('图片已压缩 '+Math.round(imgData.length/1024)+' KB，发布时一起上传');
+      };
+      im.src=rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+  $('pvd').onclick=function(){ imgData=''; $('pv').style.display='none'; $('pvi').src=''; $('im').value=''; };
+
+  $('go').onclick=async function(){
+    var tk=tok();
+    if(!tk){ say('没登录，先登录再发',1); setTimeout(function(){ location.href='/login?next=/write'; },900); return; }
+    var content=$('ct').value.trim();
+    if(!content){ say('写点内容再发',1); $('ct').focus(); return; }
+    var btn=this;
+    btn.disabled=true; busy(1); say('正在发布…');
+    try{
+      var r=await fetch(API+'/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:$('nm').value.trim(),content:content,tags:$('tg').value.trim(),image:imgData||''})});
+      var d=await r.json().catch(function(){return {};});
+      busy(0); btn.disabled=false;
+      if(d&&d.ok){
+        try{ localStorage.removeItem(draftKey); }catch(e){}
+        $('ct').value=''; $('tg').value=''; $('cnt').textContent='0';
+        say('发布成功，正在回到动态…');
+        setTimeout(function(){ location.href='/index.html#feed'; },700);
+        return;
+      }
+      if(d&&d.error==='unauthorized'){ say('登录已过期，重新登录后再发',1); return; }
+      if(d&&d.error==='rate'){ say('发得太快了，等一会儿再试',1); return; }
+      say('发布失败：'+((d&&(d.msg||d.error))||'未知错误'),1);
+    }catch(e){ busy(0); btn.disabled=false; say('网络异常，内容已留在草稿里，刷新后还在',1); }
+  };
+})();
+</script>
+</body>
+</html>
