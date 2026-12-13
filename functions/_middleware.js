@@ -98,7 +98,7 @@ function injectHero(html) {
   const anchor = '<div class="slide-item"><img src="ad3.jpg" alt="轮播图3" loading="lazy"></div>';
   if (html.indexOf(anchor) < 0) return html;
   const slide = '<div class="slide-item" data-slide="emblem-1229004"><img src="https://aka.doubaocdn.com/s/Dh9nVJHy5O" alt="玩家 UID 1229004 用金块在出生点搭出的党徽" loading="lazy"></div>';
-  return html.replace(anchor, anchor + '\n\n' + slide);
+  return html.replace(anchor, anchor + '\n' + slide);
 }
 
 
@@ -112,9 +112,9 @@ const POST_PAIRS = [
   ["    if(!name){ msg.textContent='请填写游戏昵称'; return; }", "    if(!tk){ msg.textContent='请先登录后再发帖'; return; }"],
   ["    if(!card){ msg.textContent='请填写卡密（内测阶段需要）'; return; }\n", ''],
   ["fetch(POST_API+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,content:content,tags:tags,card:card,dev:pDev(),image:poImgData||''})})",
-   "fetch(POST_API+'/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:name,content:content,tags:tags,dev:pDev(),image:poImgData||''})})"],
+   "fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({name:name,content:content,tags:tags,dev:pDev(),image:poImgData||''})})"],
   ["      else if(d&&d.error==='card_invalid'){ msg.textContent=d.msg||'卡密无效'; }",
-   "      else if(d&&d.error==='login_required'){ msg.textContent='这是登录后才有的权限，先登录再发'; }"],
+   "      else if(d&&d.error==='login_required'){ msg.textContent='这是登录后才有的权限，先登录再发'; }\n      else if(d&&d.error==='banned'){ msg.textContent=d.msg||'帖子里有违禁词，改一下再发'; }"],
   ["      else if(d&&d.error==='card_used'){ msg.textContent=d.msg||'卡密已被使用'; }\n", ''],
   ["document.getElementById('poCard').value=''; ", ''],
   ['<div class="card">\n\n<div class="form-row"><label>生成内测卡密</label><input type="number" id="pcGenCount" value="5" min="1" max="50" style="width:80px;"><button class="btn btn-primary" id="pcGenBtn">生成</button></div>\n\n<div class="hint" style="font-size:12px;color:var(--text-secondary);margin-top:6px;">每张卡密只能发布一条帖子，发布后自动核销；重置可恢复为未使用。</div>', ''],
@@ -124,7 +124,7 @@ const POST_FIX_PAIRS = [
   ["      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';",
    "      list.sort(function(a,b){var pa=a.pinned?1:0,pb=b.pinned?1:0;if(pa!==pb)return pb-pa;var ta=String(a.created_at||''),tb=String(b.created_at||'');if(ta!==tb)return tb.localeCompare(ta);var ia=Number(a.id)||0,ib=Number(b.id)||0;return ib-ia;});\n      const cnt=document.getElementById('poCount'); if(cnt) cnt.textContent='共 '+list.length+' 条帖子';"],
   ["            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+",
-   "            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+'<button class=\"btn\" data-act=\"del\" style=\"margin-left:auto;color:#A33B32;\">删除</button>'+"],
+   "            '<button class=\"btn\" data-act=\"cm\">评论 '+p.comments+'</button>'+'<button class=\"btn\" data-act=\"del\" style=\"margin-left:auto;color:#A33B32;\">删除</button>'+'<a class=\"btn\" href=\"/post?id='+(p.id||'')+'\">分享</a>'+"],
   ["      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });",
    "      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });\n      box.querySelectorAll('[data-act=\"del\"]').forEach(b=>{ b.onclick=function(){ delPost(b); }; });"],
   ["  async function toggleCm(btn){",
