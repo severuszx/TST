@@ -4,8 +4,6 @@ import { AXI_HTML } from './_axi_widget.js';
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
 const DEADLINE_TAG = '/vote-deadline.js?v=3';
-let CACHE = { key: '', html: '' };
-let LOGIN_CACHE = { key: '', html: '' };
 
 function patchLogin(html) {
   const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
@@ -37,10 +35,16 @@ function stripVote(html) {
     html = html.split(VOTE_STRIPS[i]).join('');
   }
   html = html.replace(/<section id="vote" class="page">[\s\S]*?<\/section>/, '');
-  html = html.replace(/<script[^>]*vote-widget\.js[^>]*><\/script>\s*/g, '');
-  html = html.replace(/<script[^>]*vote-deadline\.js[^>]*><\/script>\s*/g, '');
+  if (html.indexOf('/vote-widget.js') >= 0) {
+    html = html.replace(/<script[^>]*vote-widget\.js[^>]*><\/script>\s*/g, '');
+  }
+  if (html.indexOf('/vote-deadline.js') >= 0) {
+    html = html.replace(/<script[^>]*vote-deadline\.js[^>]*><\/script>\s*/g, '');
+  }
   return html;
 }
+
+
 
 const BUSY_HTML = `<style>
 #tstBusy{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(24,37,34,.42);z-index:99998;display:none;align-items:center;justify-content:center;padding:20px;}
@@ -124,7 +128,7 @@ const POST_FIX_PAIRS = [
   ["      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });",
    "      box.querySelectorAll('[data-act=\"cm\"]').forEach(b=>{ b.onclick=function(){ toggleCm(b); }; });\n      box.querySelectorAll('[data-act=\"del\"]').forEach(b=>{ b.onclick=function(){ delPost(b); }; });"],
   ["  async function toggleCm(btn){",
-   "  async function delPost(btn){\n    const card=btn.closest('.card'); const pid=card.getAttribute('data-pid');\n    if(!pid) return;\n    if(!confirm('删掉这条帖子？删了没法恢复。')) return;\n    btn.disabled=true; btn.textContent='删除中…';\n    try{\n      const r=await fetch(POST_API+'/delete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('tst_token')||'')},body:JSON.stringify({post_id:Number(pid)})});\n      const d=await r.json().catch(function(){return {};});\n      if(d&&d.ok){ card.remove(); showToast('已删除'); return; }\n      btn.disabled=false; btn.textContent='删除';\n      if(d&&d.error==='unauthorized') showToast('登录后才能删自己的帖子');\n      else showToast('删除失败：'+(d&&d.msg?d.msg:'接口没返回 ok'));\n    }catch(e){ btn.disabled=false; btn.textContent='删除'; showToast('网络异常，稍后重试'); }\n  }\n  async function toggleCm(btn){"],
+   "  async function delPost(btn){\n    const card=btn.closest('.card'); const pid=card.getAttribute('data-pid');\n    if(!pid) return;\n    if(!confirm('删掉这条帖子？删了没法恢复。')) return;\n    btn.disabled=true; btn.textContent='删除中…';\n    try{\n      const r=await fetch(POST_API+'/delete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('tst_token')||'')},body:JSON.stringify({post_id:Number(pid)})});\n      const d=await r.json().catch(function(){return {};});\n      if(d&&d.ok){ card.remove(); showToast('已删除'); return; }\n      btn.disabled=false; btn.textContent='删除';\n      if(d&&d.error==='unauthorized') showToast('登录后才能删自己的帖子');\n      else showToast('删除失败：'+((d&&d.msg)||(d&&d.error)||'接口没返回 ok'));\n    }catch(e){ btn.disabled=false; btn.textContent='删除'; showToast('网络异常，稍后重试'); }\n  }\n  async function toggleCm(btn){"],
   ["    document.getElementById('poOpenBtn').onclick=function(){\n      const p=document.getElementById('postPanel');\n      p.style.display=(p.style.display==='none')?'block':'none';\n      this.textContent=(p.style.display==='none')?'\u270d \u53d1\u5e16':'\u6536\u8d77';\n    };",
    "    document.getElementById('poOpenBtn').onclick=function(){ location.href='/write'; };"],
 ];
@@ -162,20 +166,12 @@ export async function onRequest(context) {
     const res = await next();
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('text/html')) return res;
-    const tag = res.headers.get('etag') || '';
-    if (tag && LOGIN_CACHE.key === tag && LOGIN_CACHE.html) {
-      const hc = new Headers(res.headers);
-      hc.delete('content-length');
-      hc.set('cache-control', 'no-store');
-      return new Response(LOGIN_CACHE.html, { status: res.status, statusText: res.statusText, headers: hc });
-    }
     try {
       const html = patchLogin(await res.text());
       const headers = new Headers(res.headers);
       headers.delete('content-length');
       headers.set('content-type', 'text/html; charset=utf-8');
       headers.set('cache-control', 'no-store');
-      if (tag) LOGIN_CACHE = { key: tag, html: html };
       return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
     } catch (e) {
       return res;
@@ -188,13 +184,6 @@ export async function onRequest(context) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('text/html')) return res;
 
-  const tag = res.headers.get('etag') || '';
-  if (tag && CACHE.key === tag && CACHE.html && CACHE.html.indexOf(HERO_TAG) >= 0 && CACHE.html.indexOf(EVENT_TAG) >= 0 && CACHE.html.indexOf('全服只此一支') >= 0 && CACHE.html.indexOf('id="vote"') < 0 && CACHE.html.indexOf('id="axiFab"') >= 0) {
-    const hc = new Headers(res.headers);
-    hc.delete('content-length');
-    hc.set('cache-control', 'no-store');
-    return new Response(CACHE.html, { status: res.status, statusText: res.statusText, headers: hc });
-  }
 
   try {
     let html = await res.text();
@@ -203,7 +192,6 @@ export async function onRequest(context) {
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
     headers.set('cache-control', 'no-store');
-    if (tag) CACHE = { key: tag, html: html };
     return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
   } catch (e) {
     return res;
