@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>帖子 · The Slow Tide</title>
+<meta name="theme-color" content="#F8FAF8">
+<meta name="description" content="The Slow Tide 服务器玩家动态单帖页，可复制链接分享。">
+<style>
+:root{--bg:#F8FAF8;--ink:#182522;--sub:#69766F;--line:#E3E9E5;--accent:#2E7D6B;--danger:#A33B32;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:env(safe-area-inset-bottom);}
+a{color:var(--accent);text-decoration:none;}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px;}
+header{position:sticky;top:0;z-index:5;background:rgba(248,250,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.bar{display:flex;align-items:center;gap:12px;height:52px;}
+.bar a.back{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;}
+.bar .sp{flex:1;}
+.bar .brand{font-size:13px;color:var(--sub);}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.avatar{width:34px;height:34px;border-radius:50%;background:#DCEDE8;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none;}
+.who b{font-size:15px;}
+.who span{display:block;font-size:12px;color:var(--sub);}
+.pin{margin-left:auto;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;}
+.body{white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.85;}
+.body img{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:12px;display:block;}
+.tags{margin-top:14px;font-size:12px;color:var(--sub);}
+.stats{display:flex;gap:18px;font-size:13px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+.share{margin-top:16px;}
+.share h3{font-size:13px;color:var(--sub);font-weight:500;margin:0 0 10px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+.btn:active{transform:scale(.98);}
+.btn.primary{background:var(--ink);color:#F8FAF8;border-color:var(--ink);}
+.linkbox{display:flex;gap:8px;margin-top:12px;}
+.linkbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--sub);background:#FBFCFB;}
+.tip{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.6;}
+.skel{height:15px;border-radius:6px;background:#EDF2EE;margin:10px 0;animation:pulse 1.2s ease-in-out infinite;}
+@keyframes pulse{50%{opacity:.55;}}
+.state{margin-top:16px;padding:26px 18px;text-align:center;color:var(--sub);font-size:14px;line-height:1.7;}
+.state b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px;}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:rgba(24,37,34,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.22s;z-index:50;}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+@media (prefers-reduced-motion:reduce){.skel{animation:none;}.toast{transition:none;}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="back" href="/#feed" id="backLink">‹ 动态</a>
+  <div class="sp"></div>
+  <span class="brand">The Slow Tide</span>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="card" id="loading">
+    <div class="skel" style="width:38%"></div>
+    <div class="skel" style="width:92%"></div>
+    <div class="skel" style="width:76%"></div>
+    <div class="skel" style="width:54%"></div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var API='/api/post';
+  var main=document.getElementById('main');
+  var toastEl=document.getElementById('toast');
+  var timer=null;
+
+  function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toastEl.classList.remove('on');},1800);}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function linkify(t){
+    return esc(t).replace(/(https?:\/\/[^\s<]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';});
+  }
+  function pt(s){
+    if(!s) return '';
+    var d=new Date(String(s).replace(' ','T'));
+    if(isNaN(d.getTime())) return String(s);
+    var n=new Date(), diff=(n-d)/1000;
+    if(diff<60) return '刚刚';
+    if(diff<3600) return Math.floor(diff/60)+' 分钟前';
+    if(diff<86400) return Math.floor(diff/3600)+' 小时前';
+    if(diff<86400*7) return Math.floor(diff/86400)+' 天前';
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function pageUrl(id){
+    return location.origin+'/post?id='+id;
+  }
+  function state(html){main.innerHTML='<div class="card"><div class="state">'+html+'</div></div>';}
+
+  function render(p){
+    var initial=esc((p.name||'?').slice(0,1));
+    var meta=[pt(p.created_at)];
+    if(p.official) meta.push('管理员');
+    var img=p.image?'<img src="'+esc(p.image)+'" alt="帖子配图">':'';
+    var bodyText=(p.content||'').trim();
+    main.innerHTML=''+
+      '<div class="card">'+
+        '<div class="head">'+
+          '<div class="avatar">'+initial+'</div>'+
+          '<div class="who"><b>'+esc(p.name||'匿名')+'</b><span>'+meta.join(' · ')+'</span></div>'+
+          (p.pinned?'<span class="pin">置顶</span>':'')+
+        '</div>'+
+        '<div class="body">'+linkify(bodyText)+img+'</div>'+
+        (p.tags?'<div class="tags"># '+esc(p.tags)+'</div>':'')+
+        '<div class="stats"><span>赞 '+(p.likes||0)+'</span><span>评论 '+(p.comments||0)+'</span></div>'+
+      '</div>'+
+      '<div class="card share">'+
+        '<h3>分享这条帖子</h3>'+
+        '<div class="row">'+
+          '<button class="btn primary" id="copyBtn">复制链接</button>'+
+          '<button class="btn" id="sysBtn" style="display:none">分享到…</button>'+
+          '<button class="btn" id="qqBtn">QQ</button>'+
+          '<button class="btn" id="wxBtn">微信</button>'+
+        '</div>'+
+        '<div class="linkbox"><input id="linkInput" readonly value="'+esc(pageUrl(p.id))+'"'+' ></div>'+
+        '<p class="tip" id="tipText">别人打开这个链接就能看到这条帖子，不用登录。</p>'+
+      '</div>'+
+      '<div class="card" style="text-align:center;"><a href="/#feed">看全部动态 ›</a></div>';
+
+    var link=pageUrl(p.id);
+    document.getElementById('linkInput').value=link;
+    document.title=(p.content||'帖子').slice(0,24)+' · The Slow Tide';
+    var desc=document.querySelector('meta[name="description"]');
+    if(desc) desc.setAttribute('content',(p.content||'').slice(0,80));
+
+    function copy(){
+      var ok=function(){toast('链接已复制');};
+      if(navigator.clipboard&&location.protocol==='https:'){
+        navigator.clipboard.writeText(link).then(ok,fallback);
+      }else fallback();
+      function fallback(){
+        var inp=document.getElementById('linkInput');
+        inp.removeAttribute('readonly');inp.select();inp.setSelectionRange(0,99999);
+        try{document.execCommand('copy');ok();}catch(e){toast('长按上面的链接手动复制');}
+        inp.setAttribute('readonly','readonly');
+      }
+    }
+    document.getElementById('copyBtn').onclick=copy;
+
+    if(navigator.share){
+      var sb=document.getElementById('sysBtn');
+      sb.style.display='inline-flex';
+      sb.onclick=function(){
+        navigator.share({
+          title:(p.name||'玩家')+' 在 The Slow Tide 发的帖子',
+          text:(p.content||'').slice(0,80),
+          url:link
+        }).catch(function(){});
+      };
+    }
+
+    document.getElementById('qqBtn').onclick=function(){
+      var u='https://connect.qq.com/widget/shareqq/index.html?url='+encodeURIComponent(link)+'&title='+encodeURIComponent((p.content||'The Slow Tide 帖子').slice(0,40))+'&summary='+encodeURIComponent((p.content||'').slice(0,80));
+      window.open(u,'_blank','noopener');
+    };
+
+    document.getElementById('wxBtn').onclick=function(){
+      copy();
+      document.getElementById('tipText').textContent='链接已经复制好了，打开微信粘贴到聊天里发出去就行。';
+    };
+  }
+
+  var id=Number(new URLSearchParams(location.search).get('id')||0);
+  if(!id){ state('<b>链接里没有帖子编号</b>可能复制的时候漏了尾巴，回动态里点到帖子再分享一次。'); return; }
+
+  fetch(API+'?id='+id,{cache:'no-store'}).then(function(r){return r.json().catch(function(){return {};});}).then(function(d){
+    if(d&&d.ok&&d.post){
+      render(d.post);
+      return;
+    }
+    if(d&&d.error==='not_found'){ state('<b>这条帖子不在了</b>可能被作者删掉了，或者编号不对。'); return; }
+    state('<b>没读到帖子</b>网络抖了一下，<a href="javascript:location.reload()">重试</a>一次。');
+  }).catch(function(){
+    state('<b>没读到帖子</b>网络不通，检查一下连接再<a href="javascript:location.reload()">重试</a>。');
+  });
+})();
+</script>
+</body>
+</html>
