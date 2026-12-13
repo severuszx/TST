@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:45:00+08:00",
+  "updated_at": "2026-12-13T12:48:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -13,7 +13,7 @@
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta80.apk",
     "versionCode": 156,
     "versionName": "2.2.0-beta80",
-    "note": "beta80：修连接问题。电驴请求分片的报文少了结束偏移，真实节点一律丢弃请求，所以接上源却一直是 0 字节；压缩分包的字段偏移也错了；队列等待从 90 秒放宽到 4 分钟，断了会自动重连并重新取源。HTTP 分块下载改成多轮重试，不再一块失败就整单作废，服务器忽略 Range 时自动退回单流。",
+    "note": "beta80：修复电驴与 HTTP 下载接上源却拿不到数据、任务中断后不重试的问题。分片请求补全结束偏移，压缩分包按正确偏移解析，队列等待 4 分钟，掉源自动重连并重新取源；HTTP 分块改为多轮重试，服务器忽略 Range 时回落单流，单流支持断点续传。",
     "force": false,
     "size": 1983938,
     "sha256": "f210e278b1c6db248cb86247d7795b9d08dcb75bbc76c7aaa4ea6c8bb0967f20"
