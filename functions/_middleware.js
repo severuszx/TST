@@ -46,7 +46,8 @@ const POST_PAIRS = [
   ["      else if(d&&d.error==='card_invalid'){ msg.textContent=d.msg||'卡密无效'; }",
    "      else if(d&&d.error==='login_required'){ msg.textContent='这是登录后才有的权限，先登录再发'; }"],
   ["      else if(d&&d.error==='card_used'){ msg.textContent=d.msg||'卡密已被使用'; }\n", ''],
-  ["document.getElementById('poCard').value=''; ", '']
+  ["document.getElementById('poCard').value=''; ", ''],
+  ['<div class="card">\n\n<div class="form-row"><label>生成内测卡密</label><input type="number" id="pcGenCount" value="5" min="1" max="50" style="width:80px;"><button class="btn btn-primary" id="pcGenBtn">生成</button></div>\n\n<div class="hint" style="font-size:12px;color:var(--text-secondary);margin-top:6px;">每张卡密只能发布一条帖子，发布后自动核销；重置可恢复为未使用。</div>', ''],
 ];
 
 function patchPost(html) {
