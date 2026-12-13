@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:10:00+08:00",
+  "updated_at": "2026-12-13T12:20:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta77.apk",
-    "versionCode": 153,
-    "versionName": "2.2.0-beta77",
-    "note": "beta77：下载器多了电驴。粘贴 ed2k://|file|名字|大小|哈希|/ 这类链接就能下——自己登录电驴服务器拿源，连上 peer 走分片传输，每个 9.5MB 分片都用 MD4 对一遍，坏的分片丢掉重下，下完再核整文件 MD4，断网续传接着上一次的分片位图。BT 这边补了 DHT：磁力链接就算一个 tracker 都不回，也能靠 DHT 找到做种的人；tracker 回的 peer 不够 80 个时也会再去 DHT 补一批。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta78.apk",
+    "versionCode": 154,
+    "versionName": "2.2.0-beta78",
+    "note": "beta78：修了五处。BT 每个分片重复发请求，实际带宽浪费三倍多，改成按块记已发、窗口 8 真正流水线；电驴整文件哈希对不上时不清分片记录，重试永远撞同一堆坏数据，现在清空重下；电驴收到短包也当整段下完，缺的后半段直接留成零，现在长度不够就不算完；资源包解压先把旧目录删了，中途失败连能用的旧包一起没，改成解到临时目录再换；DHT 在 tracker 只拿到十几个 peer 时还死等 5 秒，现在满 40 个就不问，不满的只给 3 秒。",
     "force": false,
     "size": 1979842,
-    "sha256": "2b9c789498d8796ce0e73bba8c49d9ce538546a15d5dbee5cad297abbde14f5a"
+    "sha256": "099ef1aaea7ccf169e1e67ca663b202ed0fdaab89812735bf106717633b4a024"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
