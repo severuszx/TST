@@ -1,0 +1,29 @@
+import { AXI_ADMIN_HTML } from './_axi_admin.js';
+
+const NAV_ANCHOR = '<button class="nav-item" type="button" data-tab="version">版本发布</button>';
+const NAV_ADD = NAV_ANCHOR + '\n    <button class="nav-item" type="button" id="axiAdminNav">阿汐分享码</button>';
+
+export async function onRequest(context) {
+  try {
+    const url = new URL(context.request.url);
+    const asset = await context.env.ASSETS.fetch(new URL('/admin.html', url.origin).toString(), {
+      method: 'GET',
+      headers: { 'user-agent': 'tst-admin' },
+    });
+    if (!asset.ok) return context.next();
+    let html = await asset.text();
+    if (html.indexOf('id="axiAdminNav"') >= 0 || html.indexOf(NAV_ANCHOR) < 0) return context.next();
+    html = html.replace(NAV_ANCHOR, NAV_ADD);
+    const tail = html.lastIndexOf('</body>');
+    if (tail > 0) html = html.slice(0, tail) + AXI_ADMIN_HTML + html.slice(tail);
+    return new Response(html, {
+      status: 200,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'no-store',
+      },
+    });
+  } catch (e) {
+    return context.next();
+  }
+}
