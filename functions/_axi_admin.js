@@ -21,9 +21,9 @@ export const AXI_ADMIN_HTML = `<script>
   }
   function panel(){
     return '<div class="section-title">阿汐分享码</div>' +
-      '<div class="card"><div class="muted" style="margin-bottom:12px;line-height:1.9">持有激活码的访客可通过 <b>/chat</b> 与阿汐对话，无需登录，对话不写入数据库。默认不限次数，也可在列表中为单个码设置每日上限，填 0 表示不限。</div>' +
-      '<label class="field"><span>新建激活码</span><input type="text" id="axiNewCode" placeholder="至少 4 个字符，例如 tst-0812" maxlength="40"></label>' +
-      '<label class="field"><span>每日上限（0 为不限）</span><input type="number" id="axiNewLimit" min="0" value="0"></label>' +
+      '<div class="card"><div class="muted" style="margin-bottom:12px;font-size:12.5px">上限填 0 表示不限。</div>' +
+      '<label class="field"><span>新建激活码</span><input type="text" id="axiNewCode" placeholder="至少 4 个字符" maxlength="40"></label>' +
+      '<label class="field"><span>每日上限</span><input type="number" id="axiNewLimit" min="0" value="0"></label>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button class="btn btn-primary" type="button" id="axiAdd">保存</button>' +
       '<button class="btn" type="button" id="axiRnd">随机生成</button>' +
@@ -43,9 +43,7 @@ export const AXI_ADMIN_HTML = `<script>
       h += '<div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--border);flex-wrap:wrap">' +
         '<code style="flex:1;min-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">' + esc(k.code) + '</code>' +
         '<span class="pill ' + (on ? 'on' : 'off') + '" style="flex:none">' + (on ? '已启用' : '已停用') + '</span>' +
-        '<span class="muted" style="font-size:12.5px;flex:none">每日</span>' +
         '<input type="number" min="0" value="' + lim + '" data-axi-limit="' + esc(k.code) + '" style="width:68px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:13px">' +
-        '<span class="muted" style="font-size:12.5px;flex:none">次</span>' +
         '<button class="btn btn-sm" type="button" data-axi-savelimit="' + esc(k.code) + '">保存上限</button>' +
         '<button class="btn btn-sm" type="button" data-axi-copy="' + esc(k.code) + '">复制链接</button>' +
         '<button class="btn btn-sm" type="button" data-axi-toggle="' + esc(k.code) + '" data-axi-to="' + (on ? 'off' : 'on') + '">' + (on ? '停用' : '启用') + '</button>' +
@@ -56,7 +54,7 @@ export const AXI_ADMIN_HTML = `<script>
   function load(){
     var box = document.getElementById('axiList');
     if (!TOK) {
-      if (box) box.innerHTML = '<div class="muted">未检测到登录凭证，请先在官网登录后返回本页。</div>';
+      if (box) box.innerHTML = '<div class="muted">未检测到登录凭证，请先登录后返回本页。</div>';
       return;
     }
     api({ action: 'get' }).then(function(d){
@@ -85,7 +83,7 @@ export const AXI_ADMIN_HTML = `<script>
       rnd.disabled = true;
       api({ action: 'random', limit: Number(lm && lm.value) || 0 }).then(function(d){
         rnd.disabled = false;
-        if (d && d.ok) { say('已生成 ' + d.code + '，请在下方复制链接。'); load(); }
+        if (d && d.ok) { say('已生成 ' + d.code + '。'); load(); }
         else say('生成失败，请重试。', true);
       }).catch(function(){ rnd.disabled = false; say('网络异常，请稍后重试。', true); });
     });
@@ -119,7 +117,7 @@ export const AXI_ADMIN_HTML = `<script>
         t.disabled = true;
         api({ action: t.getAttribute('data-axi-to'), code: code }).then(function(d){
           t.disabled = false;
-          if (d && d.ok) { say(t.getAttribute('data-axi-to') === 'off' ? '已停用，该码将无法进入。' : '已启用。'); load(); }
+          if (d && d.ok) { say(t.getAttribute('data-axi-to') === 'off' ? '已停用。' : '已启用。'); load(); }
           else say('操作失败，请重试。', true);
         }).catch(function(){ t.disabled = false; say('网络异常，请稍后重试。', true); });
       }
