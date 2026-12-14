@@ -259,7 +259,7 @@ function cors(request) {
   const origin = request.headers.get('Origin') || '';
   return {
     'access-control-allow-origin': origin || '*',
-    'access-control-allow-headers': 'content-type, authorization',
+    'access-control-allow-headers': 'content-type, authorization, x-share-code',
     'access-control-allow-methods': 'POST, GET, DELETE, OPTIONS',
   };
 }
@@ -291,6 +291,17 @@ async function isAdmin(request) {
     });
     const d = await r.json();
     return !!(d && d.ok && Number(d.admin_level || 0) >= 1);
+  } catch (e) {
+    return false;
+  }
+}
+
+async function checkShare(db, code) {
+  if (!db || !code) return false;
+  try {
+    await db.prepare('CREATE TABLE IF NOT EXISTS axi_keys (code TEXT PRIMARY KEY, enabled INTEGER DEFAULT 1, created_at INTEGER)').run();
+    const row = await db.prepare('SELECT enabled FROM axi_keys WHERE code=?').bind(code).first();
+    return !!(row && Number(row.enabled) === 1);
   } catch (e) {
     return false;
   }
@@ -428,10 +439,18 @@ export async function onRequestDelete(context) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const account = await accountOf(request);
-  if (!account) return json({ ok: false, error: 'login_required', msg: '先登录官网账号，才能跟阿汐聊' }, 401, cors(request));
-
   const db = env && env.TST_DB;
+  let account = await accountOf(request);
+  let shared = false;
+  if (!account) {
+    const sc = String(request.headers.get('x-share-code') || '').trim();
+    if (!sc) return json({ ok: false, error: 'login_required', msg: '先登录官网账号，才能跟阿汐聊' }, 401, cors(request));
+    const yes = await checkShare(db, sc);
+    if (!yes) return json({ ok: false, error: 'bad_code', msg: '激活码不对，或者已经被关掉了' }, 401, cors(request));
+    account = 'share:' + sc.slice(0, 32);
+    shared = true;
+  }
+
   const admin = await isAdmin(request);
 
   if (!admin) {
@@ -445,12 +464,14 @@ export async function onRequestPost(context) {
   }
 
   const limit = Number(env.AXI_DAILY || DAILY_DEFAULT) || DAILY_DEFAULT;
-  let left = limit;
+  const shareLimit = Number(env.AXI_SHARE_DAILY || DAILY_DEFAULT) || DAILY_DEFAULT;
+  const cap = shared ? shareLimit : limit;
+  let left = cap;
   try {
-    const q = await quotaLeft(db, account, limit);
+    const q = await quotaLeft(db, account, cap);
     left = q.left;
   } catch (e) { }
-  if (!admin && left <= 0) return json({ ok: false, error: 'quota', limit: limit, left: 0, msg: '今天的额度用完了' }, 429, cors(request));
+  if (!admin && left <= 0) return json({ ok: false, error: 'quota', limit: cap, left: 0, msg: '今天的额度用完了' }, 429, cors(request));
 
   let body = {};
   try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_body' }, 400, cors(request)); }
@@ -465,18 +486,18 @@ export async function onRequestPost(context) {
   let mode = scanMode(msgs);
   if (mode === 'staff' && !admin) mode = '';
   if (mode === 'free' && !admin) {
-    return json({ ok: true, reply: '#free 是管理员专用的，普通账号用不了。有话直接问也一样。', mode: 'default', left: left, limit: limit }, 200, cors(request));
+    return json({ ok: true, reply: '#free 是管理员专用的，普通账号用不了。有话直接问也一样。', mode: 'default', left: left, limit: cap }, 200, cors(request));
   }
   if (mode === 'clear') {
-    await clearHistory(db, account);
-    return json({ ok: true, reply: '行，之前的记录清掉了。', mode: 'default', clear: true, left: admin ? null : left, limit: admin ? 0 : limit, unlimited: admin || undefined }, 200, cors(request));
+    if (!shared) await clearHistory(db, account);
+    return json({ ok: true, reply: '行，之前的记录清掉了。', mode: 'default', clear: true, left: admin ? null : left, limit: admin ? 0 : cap, unlimited: admin || undefined }, 200, cors(request));
   }
   if (mode === 'save') {
-    if (!admin) return json({ ok: true, reply: '#save 只有管理员能用。', mode: 'default', left: left, limit: limit }, 200, cors(request));
+    if (!admin) return json({ ok: true, reply: '#save 只有管理员能用。', mode: 'default', left: left, limit: cap }, 200, cors(request));
     return json({ ok: true, reply: '整段对话已经存好了，打开 theslowtide.pages.dev/chatlog 就能看——按微信那样一条条排好，右上角能一键存成图片。', mode: 'default', log: true, left: null, limit: 0, unlimited: true }, 200, cors(request));
   }
   if (mode === 'debug') {
-    return json({ ok: true, reply: DEBUG_REPLY, mode: 'debug', left: admin ? null : left, limit: admin ? 0 : limit, unlimited: admin || undefined }, 200, cors(request));
+    return json({ ok: true, reply: DEBUG_REPLY, mode: 'debug', left: admin ? null : left, limit: admin ? 0 : cap, unlimited: admin || undefined }, 200, cors(request));
   }
 
   let clean = msgs.map(function (m) {
@@ -552,12 +573,12 @@ export async function onRequestPost(context) {
     }
 
     const userText = clean[clean.length - 1] ? clean[clean.length - 1].content : '';
-    await saveTurn(db, account, userText, out.reply);
+    if (!shared) await saveTurn(db, account, userText, out.reply);
 
     const payloadOut = { ok: true, reply: out.reply, mode: mode || 'default' };
     if (admin) return json(Object.assign(payloadOut, { left: null, limit: 0, unlimited: true }), 200, cors(request));
     await quotaBump(db, account);
-    return json(Object.assign(payloadOut, { left: Math.max(0, left - 1), limit: limit }), 200, cors(request));
+    return json(Object.assign(payloadOut, { left: Math.max(0, left - 1), limit: cap, shared: shared || undefined }), 200, cors(request));
   } catch (e) {
     return json({ ok: false, error: 'network' }, 502, cors(request));
   }
@@ -566,20 +587,30 @@ export async function onRequestPost(context) {
 export async function onRequestGet(context) {
   const { request, env } = context;
   const limit = Number((env && env.AXI_DAILY) || DAILY_DEFAULT) || DAILY_DEFAULT;
-  const account = await accountOf(request);
+  const shareLimit = Number((env && env.AXI_SHARE_DAILY) || DAILY_DEFAULT) || DAILY_DEFAULT;
   const db = env && env.TST_DB;
-  if (account && await isAdmin(request)) {
+  let account = await accountOf(request);
+  let shared = false;
+  if (!account) {
+    const sc = String(request.headers.get('x-share-code') || '').trim();
+    if (sc && await checkShare(db, sc)) {
+      account = 'share:' + sc.slice(0, 32);
+      shared = true;
+    }
+  }
+  if (!shared && account && await isAdmin(request)) {
     const history = await loadHistory(db, account, 24);
     return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: true, left: null, limit: 0, unlimited: true, admin: true, history: history }, 200, cors(request));
   }
-  let left = limit;
+  const cap = shared ? shareLimit : limit;
+  let left = cap;
   let history = [];
   if (account) {
     try {
-      const q = await quotaLeft(db, account, limit);
+      const q = await quotaLeft(db, account, cap);
       left = q.left;
     } catch (e) { }
-    history = await loadHistory(db, account, 24);
+    if (!shared) history = await loadHistory(db, account, 24);
   }
-  return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: !!account, left: left, limit: limit, history: history }, 200, cors(request));
+  return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: !!account && !shared, shared: shared || undefined, left: left, limit: cap, history: history }, 200, cors(request));
 }
