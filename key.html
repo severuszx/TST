@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐分享码 · 后台</title>
+<style>
+:root{--bg:#F8FAF8;--ink:#182522;--sub:#69766F;--line:#E3E9E4;--deep:#1F302B;--warn:#A8442F;--ok:#2F6B57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:19px;margin:0 0 6px;font-weight:600}
+.lead{margin:0 0 24px;color:var(--sub);font-size:13.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:600;color:var(--sub)}
+input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;color:var(--ink);outline:none;background:#fff}
+input:focus{border-color:#B9CCC1}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{height:42px;padding:0 16px;border-radius:12px;background:var(--deep);color:#F3F7F4;font-size:14px;flex:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;letter-spacing:.06em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{flex:none;font-size:12px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);color:var(--sub)}
+.tag.on{color:var(--ok);border-color:#CBDDD2;background:#F2F8F4}
+.tag.off{color:var(--warn);border-color:#EFD9D3;background:#FBF1EE}
+.mini{flex:none;font-size:12.5px;color:var(--sub);padding:4px 8px;border-radius:8px}
+.mini:hover{background:#F1F5F2;color:var(--ink)}
+.empty{color:var(--sub);font-size:13.5px;padding:6px 0}
+#msg{min-height:22px;font-size:13px;color:var(--sub);margin-top:10px}
+#msg.bad{color:var(--warn)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.9}
+.note b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>阿汐分享码</h1>
+  <p class="lead">在这里发码。拿到码的人打开 /chat 就能聊，不用登录，对话不落库。</p>
+
+  <div class="card">
+    <h2>管理员凭证</h2>
+    <input id="tk" placeholder="贴官网登录后的 token（自动记在本机）">
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>开一个码</h2>
+    <input id="newCode" placeholder="自己起一个，比如 tst-0812" maxlength="40" autocomplete="off">
+    <div class="row">
+      <button class="btn" id="add">保存</button>
+      <button class="btn ghost" id="rnd">随机生成</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>现在的码</h2>
+    <ul class="list" id="list"><li class="empty">还没拉到。</li></ul>
+    <div class="row"><button class="btn ghost" id="reload">刷新</button></div>
+  </div>
+
+  <p class="note">
+    <b>发给别人的样子：</b>把 <code>theslowtide.pages.dev/chat?k=码</code> 发过去，对方点开就能进。<br>
+    <b>关掉一个码：</b>点右边的“停”，那边立刻就进不来了，已经打开的也会在下一句话时被踢回输入页。<br>
+    <b>份额：</b>每个码每天默认 15 条，想调就在 Cloudflare 里设 AXI_SHARE_DAILY。
+  </p>
+</div>
+
+<script>
+(function(){
+  var API = '/api/axi-key';
+  var KEY = 'tst_token';
+  var tk = document.getElementById('tk');
+  var msg = document.getElementById('msg');
+  var list = document.getElementById('list');
+  var newCode = document.getElementById('newCode');
+  var add = document.getElementById('add');
+  var rnd = document.getElementById('rnd');
+  var reload = document.getElementById('reload');
+
+  function say(t, bad){
+    msg.textContent = t || '';
+    msg.className = bad ? 'bad' : '';
+  }
+
+  function token(){ return (tk.value || localStorage.getItem(KEY) || '').trim(); }
+
+  tk.value = localStorage.getItem(KEY) || '';
+  tk.addEventListener('input', function(){ localStorage.setItem(KEY, tk.value.trim()); });
+
+  function call(body){
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token() },
+      body: JSON.stringify(body)
+    }).then(function(r){ return r.json(); });
+  }
+
+  function draw(keys){
+    if (!keys || !keys.length) { list.innerHTML = '<li class="empty">还没有码。上面开一个。</li>'; return; }
+    list.innerHTML = '';
+    keys.forEach(function(k){
+      var li = document.createElement('li');
+      li.className = 'item';
+      var c = document.createElement('span');
+      c.className = 'code';
+      c.textContent = k.code;
+      var tag = document.createElement('span');
+      tag.className = 'tag ' + (Number(k.enabled) === 1 ? 'on' : 'off');
+      tag.textContent = Number(k.enabled) === 1 ? '在用' : '已停';
+      var cp = document.createElement('button');
+      cp.className = 'mini';
+      cp.textContent = '复制';
+      cp.addEventListener('click', function(){
+        var url = location.origin + '/chat?k=' + encodeURIComponent(k.code);
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ say('链接复制好了。'); }).catch(function(){ say(url); });
+        else say(url);
+      });
+      var tg = document.createElement('button');
+      tg.className = 'mini';
+      tg.textContent = Number(k.enabled) === 1 ? '停' : '开';
+      tg.addEventListener('click', function(){
+        call({ action: Number(k.enabled) === 1 ? 'off' : 'on', code: k.code }).then(function(d){
+          if (d && d.ok) { say(Number(k.enabled) === 1 ? '停了。' : '开了。'); refresh(); }
+          else say('没成，先看看上面的凭证对不对。', true);
+        }).catch(function(){ say('网不太行。', true); });
+      });
+      li.appendChild(c);
+      li.appendChild(tag);
+      li.appendChild(cp);
+      li.appendChild(tg);
+      list.appendChild(li);
+    });
+  }
+
+  function refresh(){
+    if (!token()) { say('先贴 token，不然看不到。', true); return; }
+    say('拉取中…');
+    call({ action: 'get' }).then(function(d){
+      if (d && d.ok) { say(''); draw(d.keys); }
+      else if (d && d.error === 'forbidden') say('这个 token 不是管理员，或者已经过期了。', true);
+      else say(d && d.msg ? d.msg : '拉不到，过会儿再试。', true);
+    }).catch(function(){ say('网不太行。', true); });
+  }
+
+  add.addEventListener('click', function(){
+    var c = newCode.value.trim();
+    if (c.length < 4) { say('码短了点，至少 4 个字符。', true); return; }
+    call({ action: 'set', code: c }).then(function(d){
+      if (d && d.ok) { newCode.value = ''; say('好了。'); refresh(); }
+      else say(d && d.msg ? d.msg : '没成。', true);
+    }).catch(function(){ say('网不太行。', true); });
+  });
+
+  rnd.addEventListener('click', function(){
+    call({ action: 'random' }).then(function(d){
+      if (d && d.ok) { say('生成了：' + d.code); refresh(); }
+      else say('没成。', true);
+    }).catch(function(){ say('网不太行。', true); });
+  });
+
+  reload.addEventListener('click', refresh);
+  if (token()) refresh();
+})();
+</script>
+</body>
+</html>
