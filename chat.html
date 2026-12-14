@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
-<title>阿汐 · The Slow Tide 官网</title>
+<title>阿汐 · The Slow Tide</title>
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -130,16 +130,16 @@ textarea#msg::placeholder{color:var(--text-secondary)}
 
   <section id="gate" class="gate-card">
     <div class="gate-mark"><img src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt=""></div>
-    <h1>找阿汐聊两句</h1>
-    <p class="sub">这页不用登录，填一下别人给你的激活码就能开始。</p>
+    <h1>阿汐</h1>
+    <p class="sub">本页无需登录，输入激活码即可开始对话。</p>
     <div class="field">
-      <input id="code" class="code" placeholder="激活码" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
-      <button class="btn btn-primary" id="enter" type="button">进去</button>
+      <input id="code" class="code" placeholder="请输入激活码" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+      <button class="btn btn-primary" id="enter" type="button">进入</button>
     </div>
     <div class="gate-msg" id="gateMsg"></div>
     <div class="gate-note">
-      <b>这张页面不留记录。</b>你发的东西不会存在站点里，刷新或关掉就没了，别人也看不到。<br>
-      阿汐不会给你讲具体怎么做，问急了也只说一句自己的意思，剩下的你得自己想。
+      <b>对话不保存在服务器。</b>刷新或关闭页面后内容即清空，其他人无法查看。<br>
+      阿汐不提供具体步骤，仅以第一人称回应。
     </div>
   </section>
 
@@ -148,30 +148,30 @@ textarea#msg::placeholder{color:var(--text-secondary)}
       <img class="ava" src="https://aka.doubaocdn.com/s/DvzS7BLilW" alt="阿汐">
       <div class="who">
         <b>阿汐</b>
-        <span id="sub">TST 官网 · 分享模式</span>
+        <span id="sub">The Slow Tide · 对话</span>
       </div>
-      <button class="btn" id="shareBtn" type="button">发链接</button>
+      <button class="btn" id="shareBtn" type="button">分享</button>
     </div>
 
     <div id="log"></div>
 
     <div class="start" id="start">
-      <p>想说啥就说。聊站里的事、聊你自己、纯粹扯淡都行。</p>
+      <p>可以聊站内内容、个人近况，或随意交谈。</p>
       <div class="chips">
-        <button class="chip" type="button" data-q="这服现在有什么活动">站里有什么活动</button>
+        <button class="chip" type="button" data-q="站内最近有什么活动">站内最近有什么活动</button>
         <button class="chip" type="button" data-q="塔主怎么打">塔主怎么打</button>
-        <button class="chip" type="button" data-q="今天有点烦">今天有点烦</button>
-        <button class="chip" type="button" data-q="你在干嘛">你在干嘛</button>
+        <button class="chip" type="button" data-q="今天有点累">今天有点累</button>
+        <button class="chip" type="button" data-q="你在做什么">你在做什么</button>
       </div>
     </div>
 
     <div class="composer">
       <div class="bar">
-        <textarea id="msg" rows="1" placeholder="说点什么" maxlength="800"></textarea>
+        <textarea id="msg" rows="1" placeholder="输入消息" maxlength="800"></textarea>
         <button id="send" type="button" disabled>发送</button>
       </div>
       <div class="meta">
-        <span>不保存对话 · 刷新就清</span>
+        <span>对话不保存 · 刷新即清空</span>
         <span id="left"></span>
       </div>
     </div>
@@ -230,14 +230,14 @@ textarea#msg::placeholder{color:var(--text-secondary)}
   }
 
   function renderLeft(){
-    leftEl.textContent = (left === null || left === undefined) ? '' : ('今日还能发 ' + left + ' 条');
+    leftEl.textContent = (left === null || left === undefined) ? '' : ('今日剩余 ' + left + ' 次');
   }
 
   function avatar(role){
     if (role === 'me') {
       var d = document.createElement('div');
       d.className = 'av me';
-      d.textContent = '你';
+      d.textContent = '我';
       return d;
     }
     var im = document.createElement('img');
@@ -305,11 +305,11 @@ textarea#msg::placeholder{color:var(--text-secondary)}
         }
         localStorage.removeItem(KEY);
         code = '';
-        showGate('激活码不对，或者已经被停用了。');
+        showGate('激活码无效或已停用。');
         return false;
       })
       .catch(function(){
-        showGate('连不上服务器，刷新一下再试。');
+        showGate('网络异常，请稍后重试。');
         return false;
       });
   }
@@ -317,7 +317,7 @@ textarea#msg::placeholder{color:var(--text-secondary)}
   function send1(text){
     var t = (text || msg.value).trim();
     if (!t || busy) return;
-    if (left !== null && left <= 0) { toast('今天的额度用完了'); return; }
+    if (left !== null && left <= 0) { toast('今日额度已用完'); return; }
     busy = true;
     msg.value = '';
     autoGrow();
@@ -346,20 +346,20 @@ textarea#msg::placeholder{color:var(--text-secondary)}
         history = [];
         log.innerHTML = '';
         start.classList.remove('hide');
-        showGate(d.msg || '激活码失效了，重新要一个。');
+        showGate('激活码已失效，请向管理员重新获取。');
       } else if (d.error === 'quota') {
         left = 0;
         renderLeft();
-        row('ai', '今天的量到这儿了。明天再来，或者找管事的要个新的。', 'err');
+        row('ai', '今日额度已用尽，请明日再试。', 'err');
       } else if (d.error === 'rate') {
-        row('ai', '慢点，一口气说太多句了。', 'err');
+        row('ai', '请求过于频繁，请稍后再试。', 'err');
       } else {
-        row('ai', d.msg || '这次没接上，再发一遍试试。', 'err');
+        row('ai', '未取得回复，请重试。', 'err');
       }
     })
     .catch(function(){
       dropTyping();
-      row('ai', '网断了，这句没发出去。', 'err');
+      row('ai', '网络异常，该条消息未发送。', 'err');
     })
     .then(function(){
       busy = false;
@@ -371,13 +371,13 @@ textarea#msg::placeholder{color:var(--text-secondary)}
 
   enter.addEventListener('click', function(){
     var c = codeIn.value.trim();
-    if (!c) { gateMsg.textContent = '先填激活码。'; return; }
+    if (!c) { gateMsg.textContent = '请输入激活码。'; return; }
     enter.disabled = true;
-    gateMsg.textContent = '看着呢…';
+    gateMsg.textContent = '校验中…';
     checkCode(c).then(function(ok){
       enter.disabled = false;
-      if (ok === null) { gateMsg.textContent = '检查不到，网络或者服务器没应。'; return; }
-      if (!ok) { gateMsg.textContent = '这个码用不了。'; return; }
+      if (ok === null) { gateMsg.textContent = '校验失败，请稍后重试。'; return; }
+      if (!ok) { gateMsg.textContent = '激活码无效。'; return; }
       gateMsg.textContent = '';
       localStorage.setItem(KEY, c);
       boot(c);
@@ -402,9 +402,9 @@ textarea#msg::placeholder{color:var(--text-secondary)}
 
   document.getElementById('shareBtn').addEventListener('click', function(){
     var url = location.origin + '/chat?k=' + encodeURIComponent(code);
-    if (navigator.share) { navigator.share({ title: '找阿汐聊两句', url: url }).catch(function(){}); return; }
+    if (navigator.share) { navigator.share({ title: '阿汐', url: url }).catch(function(){}); return; }
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(url).then(function(){ toast('链接复制好了，发给别人就行'); }).catch(function(){ toast(url); });
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); }).catch(function(){ toast(url); });
     } else { toast(url); }
   });
 
