@@ -1,8 +1,8 @@
 {
-  "version": "1.0.8.0",
-  "url": "https://aka.doubaocdn.com/s/Cd1ma4ZUyZ",
-  "size": 360960,
-  "sha256": "6cd2f428275be5c5efcfe3298ea6e257ac5df976f62aed9793ecf8a5c6f8045d",
-  "notes": "首页重画：服务器卡显示在线人数、延迟、版本与玩家头像，最近实例行内直接启动，公告按行列出；下载页每个文件有独立速度曲线、剩余时间与重试；启动新增开场动画；版本清单镜像优先并本地缓存；服务器状态改查 mcsrvstat/mcstatus，公告与更新清单改从 GitHub 读取。",
+  "version": "1.0.9.0",
+  "url": "https://aka.doubaocdn.com/s/Sd9FlC4whU",
+  "size": 361984,
+  "sha256": "216d82cb88abeb767bc7d3c92b0cb945ff5463aa24d0d904c01e67b24381b303",
+  "notes": "发现新版本时直接弹窗提示下载安装，不再只亮右上角按钮；版本清单单源超时从 6 秒降到 4 秒，镜像增加 bangbang93 与 piston-meta，任一源先回先赢；清单失败卡片可直接重新读取。",
   "force": 0
 }
