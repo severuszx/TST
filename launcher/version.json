@@ -1,8 +1,8 @@
 {
   "version": "1.0.8.0",
-  "url": "https://aka.doubaocdn.com/s/rAGQqmS41h",
-  "size": 359936,
-  "sha256": "76f3fb4686203b156347916523d4f066d8ae7c54cf82a41cc7035369f500dedb",
-  "notes": "首页与下载页重画：服务器卡显示在线人数/延迟/玩家头像，最近实例行内直接启动，公告按行列出；下载页每个文件有独立速度曲线与剩余时间；启动时新增开场动画；版本清单走镜像并缓存；服务器状态改查 mcstatus，公告改从 GitHub 读取，不再依赖打不通的接口。",
+  "url": "https://aka.doubaocdn.com/s/Cd1ma4ZUyZ",
+  "size": 360960,
+  "sha256": "6cd2f428275be5c5efcfe3298ea6e257ac5df976f62aed9793ecf8a5c6f8045d",
+  "notes": "首页重画：服务器卡显示在线人数、延迟、版本与玩家头像，最近实例行内直接启动，公告按行列出；下载页每个文件有独立速度曲线、剩余时间与重试；启动新增开场动画；版本清单镜像优先并本地缓存；服务器状态改查 mcsrvstat/mcstatus，公告与更新清单改从 GitHub 读取。",
   "force": 0
 }
