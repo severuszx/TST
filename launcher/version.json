@@ -1,8 +1,8 @@
 {
   "version": "1.0.6.0",
-  "url": "https://aka.doubaocdn.com/s/6o6umSlSiW",
-  "size": 367104,
-  "sha256": "7a00e7046f31a67b899d9ceb3fcdaeb2fac92e28db9f8bfe69a78289db4a3622",
-  "notes": "崩溃隔离：单个页面载入失败只影响该页面；界面异常写入 data/logs/crash-日期.log；启动自动检查更新，右上角一键下载并重启安装。",
+  "url": "https://aka.doubaocdn.com/s/oGKU27f5GV",
+  "size": 368640,
+  "sha256": "f70dce92ea8a9d966da715dd4756ad6168ea45289499fe41a70788ecc2212cc7",
+  "notes": "崩溃隔离：单个页面载入失败只影响该页并写明控件与原因；界面异常写入 data/logs/crash-日期.log；新增 --selftest 逐页体检；启动自动检查更新，右上角一键下载并重启安装。",
   "force": 0
 }
