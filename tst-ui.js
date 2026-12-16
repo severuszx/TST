@@ -150,19 +150,19 @@
   function connectGuide() {
     var sec = document.getElementById('wk-connect');
     if (!sec) return;
-    sec.setAttribute('data-kw', '连接 加入 地址 登录 服务器 进入 版本 java 多人游戏 添加服务器 视频 教程');
-    sec.innerHTML = '<h2>怎么进服 <span class="ver-tag ver-both">通用</span></h2>'
-      + '<p>Java 版直接加服务器地址；网易版用 Realms 邀请链接。地址都在首页服务器状态卡里，点旁边的「复制」最稳。</p>'
+    sec.setAttribute('data-kw', '连接 加入 地址 登录 服务器 进入 版本 网易 基岩 realms 邀请链接 教程');
+    sec.innerHTML = '<h2>怎么进服 <span class="ver-tag ver-be">网易</span></h2>'
+      + '<p>服务器以网易《我的世界》基岩版开放，用 Realms 邀请链接进入。</p>'
       + '<ol class="wk-steps">'
-      + '<li>装 Java 版 1.21.1 客户端，用正版账号登录。版本不对会提示「不兼容的客户端」。</li>'
-      + '<li>回到首页，在「Java 版 · the slow tide」那张卡里点「复制」，拿到地址。</li>'
-      + '<li>进游戏 →「多人游戏」→「添加服务器」→ 服务器名称随便填，地址栏粘贴刚复制的地址 →「完成」。</li>'
-      + '<li>列表里出现服务器后双击进服。第一次进服先去主城领新手礼包，再出去跑。</li>'
+      + '<li>手机或电脑装网易《我的世界》，版本 1.21.50。</li>'
+      + '<li>回到首页，在服务器卡里点「复制链接」，取走 Realms 邀请链接。</li>'
+      + '<li>打开游戏，用复制的链接进入对应 Realms 房间。</li>'
+      + '<li>第一次进服会弹公告，读完关掉；功能在「服务器设定」界面，不用输指令。</li>'
       + '</ol>'
-      + '<p class="wk-note">进不去先看地址有没有粘全，冒号和端口不能少；还不行就看首页状态卡是不是「离线」。</p>'
+      + '<p class="wk-note">进不去先确认版本号是 1.21.50，版本不一致会直接连不上。</p>'
       + '<div class="wk-video-wrap"><video class="wk-video" controls preload="metadata" playsinline src="https://aka.doubaocdn.com/s/TxfALlitFf"></video>'
       + '<p class="wk-video-cap">21 秒实机演示：从官网复制地址到游戏里添加服务器</p></div>';
-  }
+    }
   function connectStyle() {
     if (document.getElementById('wkVideoStyle')) return;
     var s = document.createElement('style');
@@ -175,9 +175,8 @@
 })();
 
 (function () {
-  var JAVA_ADDR = 'mcp17.rhymc.com:1073';
   var NET_ADDR = 'mc.163.com/open/mc_realms/?realms=270239C36AD';
-  var state = { panel: null, tab: null, hidden: [], timer: 0, busy: false, ver: null, and: null };
+  var state = { panel: null, tab: null, hidden: [], timer: 0, busy: false, ver: null };
 
   function fmtSize(n) {
     if (!n || n <= 0) return '';
@@ -250,28 +249,6 @@
     var wrap = document.createElement('div');
     wrap.id = 'tlWrap';
 
-    var ca = row(wrap, 'tl-card');
-    row(ca, 'tl-head', '<b>TST 启动器 · 安卓版</b><span class="tl-badge" id="tlAndVer">读取中</span>');
-    var andMeta = row(ca, 'tl-line', '正在读取版本清单…');
-    andMeta.id = 'tlAndMeta';
-    var andNotes = row(ca, 'tl-note');
-    andNotes.id = 'tlAndNotes';
-    var andActs = row(ca, 'tl-acts');
-    var andDl = document.createElement('a');
-    andDl.className = 'btn btn-primary';
-    andDl.id = 'tlAndDl';
-    andDl.textContent = '下载安卓版 APK';
-    andDl.style.display = 'none';
-    andActs.appendChild(andDl);
-    var andSha = document.createElement('button');
-    andSha.type = 'button';
-    andSha.className = 'btn';
-    andSha.id = 'tlAndSha';
-    andSha.textContent = '复制校验值';
-    andSha.style.display = 'none';
-    andSha.onclick = function () { if (state.and && state.and.sha256) copy(state.and.sha256, '校验值已复制'); };
-    andActs.appendChild(andSha);
-
     var c1 = row(wrap, 'tl-card');
     row(c1, 'tl-head', '<b>TSTLauncher</b><span class="tl-badge" id="tlVer">读取中</span>');
     var meta = row(c1, 'tl-line', '正在读取版本清单…');
@@ -288,7 +265,6 @@
     var bSha = document.createElement('button');
     bSha.type = 'button';
     bSha.className = 'btn';
-    bSha.id = 'tlSha';
     bSha.textContent = '复制校验值';
     bSha.style.display = 'none';
     bSha.onclick = function () { if (state.ver && state.ver.sha256) copy(state.ver.sha256, '校验值已复制'); };
@@ -301,19 +277,9 @@
     a1.appendChild(bRe);
 
     var c2 = row(wrap, 'tl-card');
-    row(c2, 'tl-head', '<b>服务器</b><span class="tl-badge" id="tlState">读取中</span>');
-    var st = row(c2, 'tl-line', '正在读取在线状态…');
-    st.id = 'tlStat';
-    var ja = row(c2, 'tl-addr');
-    ja.innerHTML = '<code>' + JAVA_ADDR + '</code>';
-    var jb = document.createElement('button');
-    jb.type = 'button';
-    jb.className = 'btn';
-    jb.textContent = '复制 Java 版地址';
-    jb.onclick = function () { copy(JAVA_ADDR, 'Java 版地址已复制'); };
-    ja.appendChild(jb);
+    row(c2, 'tl-head', '<b>网易版 Realms 邀请链接</b>');
     var na = row(c2, 'tl-addr');
-    na.innerHTML = '<code>网易版 Realms 邀请链接</code>';
+    na.innerHTML = '<code>Realms 邀请链接</code>';
     var nb = document.createElement('button');
     nb.type = 'button';
     nb.className = 'btn';
@@ -321,21 +287,15 @@
     nb.onclick = function () { copy('https://' + NET_ADDR, 'Realms 链接已复制'); };
     na.appendChild(nb);
 
-    row(wrap, 'tl-note', '安卓版在手机上直接运行 Java 版客户端，首次启动需下载运行时与游戏库，约 500MB。Windows 版为桌面启动器。');
+    row(wrap, 'tl-note', '手机浏览器不提供启动器运行环境，本页用于查询启动器版本与获取安装包。');
     return wrap;
   }
 
   function loadLauncher(manual) {
-    var andVer = document.getElementById('tlAndVer');
-    var andMeta = document.getElementById('tlAndMeta');
-    var andNotes = document.getElementById('tlAndNotes');
-    var andDl = document.getElementById('tlAndDl');
-    var andSha = document.getElementById('tlAndSha');
     var verBox = document.getElementById('tlVer');
     var meta = document.getElementById('tlMeta');
     var notes = document.getElementById('tlNotes');
     var dl = document.getElementById('tlDl');
-    var sha = document.getElementById('tlSha');
     if (!verBox) return;
     if (manual) { meta.textContent = '正在重新读取清单…'; notes.textContent = ''; }
     var xhr = new XMLHttpRequest();
@@ -348,29 +308,9 @@
         verBox.className = 'tl-badge off';
         verBox.textContent = '读取失败';
         meta.innerHTML = '清单没有返回可用内容（HTTP ' + xhr.status + '）。点「重新读取」，或在下载页取安装包。';
-        if (andVer) { andVer.className = 'tl-badge off'; andVer.textContent = '读取失败'; }
-        if (andMeta) andMeta.innerHTML = '清单没有返回可用内容（HTTP ' + xhr.status + '）。点「重新读取」再试。';
         return;
       }
       state.ver = d;
-      if (d.android && andVer) {
-        state.and = d.android;
-        andVer.className = 'tl-badge on';
-        andVer.textContent = d.android.version || '已发布';
-        var abits = [];
-        if (d.android.size) abits.push(fmtSize(d.android.size));
-        if (d.android.sha256) abits.push('SHA256 ' + String(d.android.sha256).slice(0, 12));
-        if (d.android.minAndroid) abits.push('Android ' + d.android.minAndroid + ' 及以上');
-        if (d.android.arch && d.android.arch.length) abits.push(d.android.arch.join(' / '));
-        andMeta.innerHTML = abits.length ? abits.join(' · ') : '已发布';
-        andNotes.textContent = d.android.notes || '';
-        if (d.android.url) { andDl.href = d.android.url; andDl.style.display = ''; }
-        if (andSha && d.android.sha256) andSha.style.display = '';
-      } else if (andVer) {
-        andVer.className = 'tl-badge off';
-        andVer.textContent = '未发布';
-        andMeta.textContent = '清单里没有安卓版条目';
-      }
       verBox.className = 'tl-badge on';
       verBox.textContent = 'v' + d.version;
       var bits = [];
@@ -383,14 +323,11 @@
         dl.href = d.url;
         dl.style.display = '';
       }
-      if (sha && d.sha256) sha.style.display = '';
     };
     xhr.onerror = xhr.ontimeout = function () {
       verBox.className = 'tl-badge off';
       verBox.textContent = '读取失败';
       meta.innerHTML = '网络没有响应。点「重新读取」再试，或在下载页取安装包。';
-      if (andVer) { andVer.className = 'tl-badge off'; andVer.textContent = '读取失败'; }
-      if (andMeta) andMeta.innerHTML = '网络没有响应。点「重新读取」再试。';
     };
     xhr.send();
   }
@@ -496,12 +433,92 @@
         state.hidden = [];
       }
     }, true);
-
-    window.addEventListener('hashchange', function () {
-      if (location.hash && location.hash !== '#tools') hide();
-    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+/* 残留区块运行时清理：页面缓存中的旧内容在此移除，与静态文件改动互为兜底 */
+(function () {
+  function drop(sel) {
+    var n = document.querySelectorAll(sel);
+    for (var i = 0; i < n.length; i++) if (n[i].parentNode) n[i].parentNode.removeChild(n[i]);
+  }
+  function fixKnown() {
+    var all = document.querySelectorAll('p,li,div.hint,div.faq-a,td');
+    for (var i = 0; i < all.length; i++) {
+      var t = all[i].textContent || '';
+      if (t.indexOf('Java 版成交后钱自动进余额') >= 0) { all[i].textContent = '网易版全球市场扣 10% 出售手续费，成交后货款进入余额。'; continue; }
+      if (t.indexOf('Java 版：适用于') >= 0) { all[i].textContent = '网易版：适用于 title / tellraw 命令的 § 文本。'; continue; }
+    }
+    drop('button[data-ver="java"]');
+    var hint = document.getElementById('verHint');
+    if (hint) hint.textContent = '网易版：适用于 title / tellraw 命令的 § 文本。';
+  }
+  function sweepRoot() {
+    var sel = 'p,li,td,th,dd,dt,h1,h2,h3,h4,h5,button,label,.chip,.ver-tag,.hint,.note,.faq-q,.faq-a';
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.getAttribute('data-uid')) continue;
+      var t = el.textContent || '';
+      if (t.indexOf('Java') < 0) continue;
+      if (t.length > 300) continue;
+      if (el.querySelector(sel)) continue;
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
+  }
+  function run() {
+    drop('.java-bar');
+    drop('#plugins');
+    drop('.nav-link[data-nav="plugins"]');
+    drop('.wk2-art[data-uid="wk-java"],.wk2-art[data-uid="wk-cmds"],.wk2-art[data-uid="wk-ver"]');
+    drop('a[data-wk="wk-java"],a[data-wk="wk-cmds"],a[data-wk="wk-ver"]');
+    drop('button[data-f="java"]');
+    drop('#wk2Filter button[data-f="java"]');
+    drop('#wk2Nav h4[data-g="java"],#wk2Nav div[data-gb="java"]');
+    drop('a[data-uid="wk-java"],a[data-uid="wk-cmds"],a[data-uid="wk-ver"]');
+    drop('#ch4');
+    drop('#ruleToc a[href="#ch4"]');
+    var ruleScope = document.querySelectorAll('#ruleContent p');
+    for (var k = 0; k < ruleScope.length; k++) {
+      var rt = ruleScope[k].textContent || '';
+      if (rt.indexOf('适用范围：网易基岩版 TST 山头、Java') >= 0) {
+        ruleScope[k].textContent = '生效日期：2026年10月13日　|　适用范围：网易基岩版 TST 山头、官方网站及 App';
+        break;
+      }
+    }
+    var banner = document.querySelectorAll('#homeCards p');
+    for (var i = 0; i < banner.length; i++) {
+      if (banner[i].textContent.indexOf('Paper 1.21.1') >= 0) {
+        banner[i].innerHTML = '<span class="ver-tag ver-be">网易</span> 基岩 1.21.50';
+        break;
+      }
+    }
+    var titles = document.querySelectorAll('.section-title');
+    for (var j = 0; j < titles.length; j++) {
+      if (titles[j].textContent.trim() === '服务器历史') {
+        var card = titles[j].nextElementSibling;
+        if (card) card.parentNode.removeChild(card);
+        titles[j].parentNode.removeChild(titles[j]);
+        break;
+      }
+    }
+    var metas = document.querySelectorAll('.wk2-meta,.wk2-sub,.section-sub,.page-sub');
+    for (var q = 0; q < metas.length; q++) {
+      var mt = metas[q].textContent || '';
+      if (mt.indexOf('Java') >= 0) metas[q].textContent = mt.replace(/Java[^·|]*·\s*/g, '').replace(/Java[^·|]*/g, '').trim();
+    }
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var hitT = [];
+    while (tw.nextNode()) { if (tw.currentNode.nodeValue.indexOf('Java 1.21.1') >= 0) hitT.push(tw.currentNode); }
+    for (var w = 0; w < hitT.length; w++) hitT[w].nodeValue = hitT[w].nodeValue.replace(/Java 1\.21\.1\s*·\s*/g, '').replace(/Java 1\.21\.1/g, '');
+    fixKnown();
+    sweepRoot();
+  }
+  function boot() { run(); setTimeout(run, 600); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.addEventListener('load', run);
 })();
