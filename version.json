@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:48:00+08:00",
+  "updated_at": "2026-12-16T21:45:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta80.apk",
-    "versionCode": 156,
-    "versionName": "2.2.0-beta80",
-    "note": "beta80：修复电驴与 HTTP 下载接上源却拿不到数据、任务中断后不重试的问题。分片请求补全结束偏移，压缩分包按正确偏移解析，队列等待 4 分钟，掉源自动重连并重新取源；HTTP 分块改为多轮重试，服务器忽略 Range 时回落单流，单流支持断点续传。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta81.apk",
+    "versionCode": 157,
+    "versionName": "2.2.0-beta81",
+    "note": "beta81：ID 查询列表改为进入详情页，不再整行点击即复制；新增独立复制按钮，素材包缺失时给出提示条与占位图标。已下载文件改为逐项勾选后删除，删除前确认并显示文件数与体积。客户端界面文案统一为书面陈述。",
     "force": false,
-    "size": 1983938,
-    "sha256": "f210e278b1c6db248cb86247d7795b9d08dcb75bbc76c7aaa4ea6c8bb0967f20"
+    "size": 1988034,
+    "sha256": "8bf47675651c11270dfec932f587be40256393e8f5c5b4610562478c52dcfd10"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "versionCode": 77,
