@@ -1,8 +1,7 @@
 {
-  "updated_at": "2026-12-16T22:12:00+08:00",
+  "updated_at": "2026-12-16T22:24:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
-    "cdn": "https://aka.doubaocdn.com/s/qdF2oxGkJy",
     "versionCode": 77,
     "versionName": "2.1.1",
     "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
@@ -11,20 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta82.apk",
-    "cdn": "https://aka.doubaocdn.com/s/Jnos65bdHf",
-    "versionCode": 158,
-    "versionName": "2.2.0-beta82",
-    "note": "beta82：更新公告补齐 beta11 至 beta81 全部条目，测试通道显示 beta 与正式版公告并标注测试版，正式通道只显示正式版。版本清单与公告读取改为四通道依次回退（站点域、gh-proxy、raw.githubusercontent、jsDelivr），失败时给出每条通道的具体结果；下载页与终端读取清单同此逻辑。版本下载优先使用 cdn 直链，不再依赖站点 302 路由。全部页面文案改为书面陈述。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta83.apk",
+    "cdn": "https://aka.doubaocdn.com/s/FyPm37kErF",
+    "versionCode": 159,
+    "versionName": "2.2.0-beta83",
+    "note": "beta83：首页公告改读版本记录，覆盖至当前版本；ID 查询与命令助手参数页统一为扁平行列表；素材包更新点击后即时反馈进度，失败给出具体原因；界面文案统一为书面表述。",
     "force": false,
     "size": 1988034,
-    "sha256": "1b87656bb382650af7d7886c1b3159ad58d043a288fa3f2835426b4cfd8aa5a1"
-  },
-  "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
-  "cdn": "https://aka.doubaocdn.com/s/qdF2oxGkJy",
-  "versionCode": 77,
-  "versionName": "2.1.1",
-  "force": false,
-  "size": 1013133,
-  "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
+    "sha256": "58a4721f514a0ad9050b73c1de371df97f2d12018daf7558df0b504933f306f6"
+  }
 }
