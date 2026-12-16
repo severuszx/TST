@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-16T22:44:00+08:00",
+  "updated_at": "2026-12-16T22:46:00+08:00",
   "stable": {
     "version": "1.0.0",
     "versionCode": 1,
     "url": "https://theslowtide.pages.dev/dl/TSTLauncher-android.apk",
-    "cdn": "https://aka.doubaocdn.com/s/UWxt8QR7IT",
+    "cdn": "https://aka.doubaocdn.com/s/8cf1c9kRkP",
     "size": 74551,
-    "sha256": "5de3e4064f8d9bd421c1f1c812ec6975b261b02183a0c5f1d52782150be7d99e",
+    "sha256": "fb36dcc5b9d572972f0f1cf1ff4beacb00be0871eed3c08c9dd825ae6d6ce9f0",
     "notes": "首个版本：Realms 邀请链接复制与启动游戏，版本清单读取与自动更新，公告列表，更新通道与缓存设置。"
   },
   "beta": {
     "version": "1.0.0",
     "versionCode": 1,
     "url": "https://theslowtide.pages.dev/dl/TSTLauncher-android.apk",
-    "cdn": "https://aka.doubaocdn.com/s/UWxt8QR7IT",
+    "cdn": "https://aka.doubaocdn.com/s/8cf1c9kRkP",
     "size": 74551,
-    "sha256": "5de3e4064f8d9bd421c1f1c812ec6975b261b02183a0c5f1d52782150be7d99e",
+    "sha256": "fb36dcc5b9d572972f0f1cf1ff4beacb00be0871eed3c08c9dd825ae6d6ce9f0",
     "notes": "首个版本：Realms 邀请链接复制与启动游戏，版本清单读取与自动更新，公告列表，更新通道与缓存设置。"
   }
 }
