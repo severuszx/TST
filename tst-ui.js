@@ -266,6 +266,7 @@
     var bSha = document.createElement('button');
     bSha.type = 'button';
     bSha.className = 'btn';
+    bSha.id = 'tlSha';
     bSha.textContent = '复制校验值';
     bSha.style.display = 'none';
     bSha.onclick = function () { if (state.ver && state.ver.sha256) copy(state.ver.sha256, '校验值已复制'); };
@@ -307,6 +308,7 @@
     var meta = document.getElementById('tlMeta');
     var notes = document.getElementById('tlNotes');
     var dl = document.getElementById('tlDl');
+    var sha = document.getElementById('tlSha');
     if (!verBox) return;
     if (manual) { meta.textContent = '正在重新读取清单…'; notes.textContent = ''; }
     var xhr = new XMLHttpRequest();
@@ -334,6 +336,7 @@
         dl.href = d.url;
         dl.style.display = '';
       }
+      if (sha && d.sha256) sha.style.display = '';
     };
     xhr.onerror = xhr.ontimeout = function () {
       verBox.className = 'tl-badge off';
@@ -444,6 +447,10 @@
         state.hidden = [];
       }
     }, true);
+
+    window.addEventListener('hashchange', function () {
+      if (location.hash && location.hash !== '#tools') hide();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
