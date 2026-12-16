@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'mobile/**'
+      - '.github/workflows/android-launcher.yml'
 
 permissions:
   contents: write
