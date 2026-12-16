@@ -177,7 +177,7 @@
 (function () {
   var JAVA_ADDR = 'mcp17.rhymc.com:1073';
   var NET_ADDR = 'mc.163.com/open/mc_realms/?realms=270239C36AD';
-  var state = { panel: null, tab: null, hidden: [], timer: 0, busy: false, ver: null };
+  var state = { panel: null, tab: null, hidden: [], timer: 0, busy: false, ver: null, and: null };
 
   function fmtSize(n) {
     if (!n || n <= 0) return '';
@@ -250,6 +250,28 @@
     var wrap = document.createElement('div');
     wrap.id = 'tlWrap';
 
+    var ca = row(wrap, 'tl-card');
+    row(ca, 'tl-head', '<b>TST 启动器 · 安卓版</b><span class="tl-badge" id="tlAndVer">读取中</span>');
+    var andMeta = row(ca, 'tl-line', '正在读取版本清单…');
+    andMeta.id = 'tlAndMeta';
+    var andNotes = row(ca, 'tl-note');
+    andNotes.id = 'tlAndNotes';
+    var andActs = row(ca, 'tl-acts');
+    var andDl = document.createElement('a');
+    andDl.className = 'btn btn-primary';
+    andDl.id = 'tlAndDl';
+    andDl.textContent = '下载安卓版 APK';
+    andDl.style.display = 'none';
+    andActs.appendChild(andDl);
+    var andSha = document.createElement('button');
+    andSha.type = 'button';
+    andSha.className = 'btn';
+    andSha.id = 'tlAndSha';
+    andSha.textContent = '复制校验值';
+    andSha.style.display = 'none';
+    andSha.onclick = function () { if (state.and && state.and.sha256) copy(state.and.sha256, '校验值已复制'); };
+    andActs.appendChild(andSha);
+
     var c1 = row(wrap, 'tl-card');
     row(c1, 'tl-head', '<b>TSTLauncher</b><span class="tl-badge" id="tlVer">读取中</span>');
     var meta = row(c1, 'tl-line', '正在读取版本清单…');
@@ -299,11 +321,16 @@
     nb.onclick = function () { copy('https://' + NET_ADDR, 'Realms 链接已复制'); };
     na.appendChild(nb);
 
-    row(wrap, 'tl-note', '手机浏览器不能运行 Java 版客户端，这一页用来查启动器版本、取安装包和看服务器状态。');
+    row(wrap, 'tl-note', '安卓版在手机上直接运行 Java 版客户端，首次启动需下载运行时与游戏库，约 500MB。Windows 版为桌面启动器。');
     return wrap;
   }
 
   function loadLauncher(manual) {
+    var andVer = document.getElementById('tlAndVer');
+    var andMeta = document.getElementById('tlAndMeta');
+    var andNotes = document.getElementById('tlAndNotes');
+    var andDl = document.getElementById('tlAndDl');
+    var andSha = document.getElementById('tlAndSha');
     var verBox = document.getElementById('tlVer');
     var meta = document.getElementById('tlMeta');
     var notes = document.getElementById('tlNotes');
@@ -321,9 +348,29 @@
         verBox.className = 'tl-badge off';
         verBox.textContent = '读取失败';
         meta.innerHTML = '清单没有返回可用内容（HTTP ' + xhr.status + '）。点「重新读取」，或在下载页取安装包。';
+        if (andVer) { andVer.className = 'tl-badge off'; andVer.textContent = '读取失败'; }
+        if (andMeta) andMeta.innerHTML = '清单没有返回可用内容（HTTP ' + xhr.status + '）。点「重新读取」再试。';
         return;
       }
       state.ver = d;
+      if (d.android && andVer) {
+        state.and = d.android;
+        andVer.className = 'tl-badge on';
+        andVer.textContent = d.android.version || '已发布';
+        var abits = [];
+        if (d.android.size) abits.push(fmtSize(d.android.size));
+        if (d.android.sha256) abits.push('SHA256 ' + String(d.android.sha256).slice(0, 12));
+        if (d.android.minAndroid) abits.push('Android ' + d.android.minAndroid + ' 及以上');
+        if (d.android.arch && d.android.arch.length) abits.push(d.android.arch.join(' / '));
+        andMeta.innerHTML = abits.length ? abits.join(' · ') : '已发布';
+        andNotes.textContent = d.android.notes || '';
+        if (d.android.url) { andDl.href = d.android.url; andDl.style.display = ''; }
+        if (andSha && d.android.sha256) andSha.style.display = '';
+      } else if (andVer) {
+        andVer.className = 'tl-badge off';
+        andVer.textContent = '未发布';
+        andMeta.textContent = '清单里没有安卓版条目';
+      }
       verBox.className = 'tl-badge on';
       verBox.textContent = 'v' + d.version;
       var bits = [];
@@ -342,6 +389,8 @@
       verBox.className = 'tl-badge off';
       verBox.textContent = '读取失败';
       meta.innerHTML = '网络没有响应。点「重新读取」再试，或在下载页取安装包。';
+      if (andVer) { andVer.className = 'tl-badge off'; andVer.textContent = '读取失败'; }
+      if (andMeta) andMeta.innerHTML = '网络没有响应。点「重新读取」再试。';
     };
     xhr.send();
   }
