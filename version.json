@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T22:05:00+08:00",
+  "updated_at": "2026-12-16T22:12:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "cdn": "https://aka.doubaocdn.com/s/qdF2oxGkJy",
@@ -12,13 +12,13 @@
   },
   "beta": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta82.apk",
-    "cdn": "https://aka.doubaocdn.com/s/QUkyqDiRUQ",
+    "cdn": "https://aka.doubaocdn.com/s/Jnos65bdHf",
     "versionCode": 158,
     "versionName": "2.2.0-beta82",
-    "note": "beta82：更新公告补齐 beta11 至 beta81 全部条目，测试通道显示 beta 与正式版公告并标注测试版，正式通道只显示正式版。清单与公告读取改为四通道依次回退（站点域、gh-proxy、raw.githubusercontent、jsDelivr），失败时给出每条通道的具体结果。版本下载优先使用 cdn 直链，不再依赖站点 302 路由。全部页面文案改为书面陈述。",
+    "note": "beta82：更新公告补齐 beta11 至 beta81 全部条目，测试通道显示 beta 与正式版公告并标注测试版，正式通道只显示正式版。版本清单与公告读取改为四通道依次回退（站点域、gh-proxy、raw.githubusercontent、jsDelivr），失败时给出每条通道的具体结果；下载页与终端读取清单同此逻辑。版本下载优先使用 cdn 直链，不再依赖站点 302 路由。全部页面文案改为书面陈述。",
     "force": false,
     "size": 1988034,
-    "sha256": "9b2b92aa66bfa79a83b9d55a2df2846a60be9c76a75910a9da74fb6a806fcbfc"
+    "sha256": "1b87656bb382650af7d7886c1b3159ad58d043a288fa3f2835426b4cfd8aa5a1"
   },
   "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
   "cdn": "https://aka.doubaocdn.com/s/qdF2oxGkJy",
