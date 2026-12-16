@@ -4,5 +4,17 @@
   "size": 361984,
   "sha256": "216d82cb88abeb767bc7d3c92b0cb945ff5463aa24d0d904c01e67b24381b303",
   "notes": "发现新版本时直接弹窗提示下载安装，不再只亮右上角按钮；版本清单单源超时从 6 秒降到 4 秒，镜像增加 bangbang93 与 piston-meta，任一源先回先赢；清单失败卡片可直接重新读取。",
-  "force": 0
+  "force": 0,
+  "updated_at": "2026-12-16T21:40:00+08:00",
+  "android": {
+    "version": "2.2.0-beta80",
+    "versionCode": 156,
+    "url": "https://theslowtide.pages.dev/dl/tst-launcher-beta.apk",
+    "cdn": "https://aka.doubaocdn.com/s/exKf4t3sxM",
+    "size": 154594046,
+    "sha256": "937deb018857ea576b4d5a630594f6f0e4ff1ca9e1d52813b1ae5d916570ffb3",
+    "minAndroid": "5.0",
+    "arch": ["arm64-v8a", "armeabi-v7a", "x86_64"],
+    "notes": "在手机上运行 Java 版客户端：版本隔离、模组与资源包安装、自定义分辨率与按键映射、离线与微软账号登录。安装包 147MB，首次启动会下载 Java 运行时与游戏库约 500MB。"
+  }
 }
