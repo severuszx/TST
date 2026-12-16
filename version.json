@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T22:24:00+08:00",
+  "updated_at": "2026-12-16T22:31:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -11,12 +11,12 @@
   },
   "beta": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta83.apk",
-    "cdn": "https://aka.doubaocdn.com/s/FyPm37kErF",
+    "cdn": "https://aka.doubaocdn.com/s/4AohRFHNDF",
     "versionCode": 159,
     "versionName": "2.2.0-beta83",
-    "note": "beta83：首页公告改读版本记录，覆盖至当前版本；ID 查询与命令助手参数页统一为扁平行列表；素材包更新点击后即时反馈进度，失败给出具体原因；界面文案统一为书面表述。",
+    "note": "beta83：首页公告改读版本记录，覆盖至当前版本；ID 查询与命令助手参数页统一为扁平行列表；素材包更新点击后即时反馈进度，失败给出具体原因；界面与内置文档文案统一为书面表述。",
     "force": false,
     "size": 1988034,
-    "sha256": "58a4721f514a0ad9050b73c1de371df97f2d12018daf7558df0b504933f306f6"
+    "sha256": "503f2175951e0426ff2d0a5079afc9467d4fa4c7c9df8995dfc1d9628dce0e5f"
   }
 }
