@@ -1,0 +1,122 @@
+name: android-launcher
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mobile/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: checkout-upstream
+        uses: actions/checkout@v4
+        with:
+          repository: PojavLauncherTeam/PojavLauncher
+          ref: v3_openjdk
+          submodules: recursive
+          path: src
+
+      - name: apply-tst-patch
+        run: |
+          cd src
+          python3 - <<'PY'
+import io, os
+p = 'app_pojavlauncher/src/main/res/values/strings.xml'
+if os.path.exists(p):
+    s = io.open(p, encoding='utf-8').read()
+    s = s.replace('<string name="app_name">PojavLauncher</string>', '<string name="app_name">TST 启动器</string>')
+    s = s.replace('<string name="app_short_name">PojavLauncher</string>', '<string name="app_short_name">TST</string>')
+    io.open(p, 'w', encoding='utf-8').write(s)
+g = 'app_pojavlauncher/build.gradle'
+if os.path.exists(g):
+    s = io.open(g, encoding='utf-8').read()
+    s = s.replace('applicationId "net.kdt.pojavlaunch"', 'applicationId "com.theslowtide.launcher"')
+    io.open(g, 'w', encoding='utf-8').write(s)
+PY
+
+      - name: setup-jdk-21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: fetch-ltw
+        run: |
+          cd src/app_pojavlauncher/libs
+          wget -q https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
+
+      - name: fetch-jre8
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: src/app_pojavlauncher/src/main/assets/components/jre
+          workflow_conclusion: success
+          repo: PojavLauncherTeam/android-openjdk-build-multiarch
+          branch: buildjre8
+          name: jre8-pojav
+
+      - name: fetch-jre17
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: src/app_pojavlauncher/src/main/assets/components/jre-new
+          workflow_conclusion: success
+          repo: PojavLauncherTeam/android-openjdk-build-multiarch
+          branch: buildjre17-21
+          name: jre17-pojav
+
+      - name: fetch-jre21
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: src/app_pojavlauncher/src/main/assets/components/jre-21
+          workflow_conclusion: success
+          repo: PojavLauncherTeam/android-openjdk-build-multiarch
+          branch: buildjre17-21
+          name: jre21-pojav
+
+      - name: setup-gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11'
+
+      - name: build-jre-modules
+        run: |
+          cd src
+          ./scripts/languagelist_updater.sh
+          gradle :jre_lwjgl3glfw:build --no-daemon
+
+      - name: setup-jdk-17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: build-apk
+        run: |
+          cd src
+          gradle :app_pojavlauncher:assembleDebug --no-daemon
+          mkdir -p ../out
+          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk ../out/tst-launcher-android.apk
+
+      - name: checksum
+        run: |
+          cd out
+          sha256sum tst-launcher-android.apk > tst-launcher-android.apk.sha256
+          ls -l
+
+      - name: release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-${{ github.run_number }}
+          name: TST 启动器 安卓包 ${{ github.run_number }}
+          body: 由 GitHub Actions 从 PojavLauncher 源码构建，含 JRE 8/17/21 运行时。
+          files: |
+            out/tst-launcher-android.apk
+            out/tst-launcher-android.apk.sha256
+          draft: false
