@@ -1,4 +1,4 @@
-const SRC = 'https://aka.doubaocdn.com/s/LyL4ASguUh';
+const SRC = 'https://aka.doubaocdn.com/s/QUkyqDiRUQ';
 
 export async function onRequestHead() {
   return new Response(null, { status: 302, headers: { location: SRC, 'cache-control': 'no-store' } });
