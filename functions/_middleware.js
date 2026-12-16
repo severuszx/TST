@@ -87,14 +87,17 @@ function injectEvent(html) {
 }
 
 const HERO_TAG = 'data-slide="emblem-1229004"';
+const HERO_IMG = 'https://aka.doubaocdn.com/s/ZMJOpDfGFN';
 
 function injectHero(html) {
-  html = html.replace('https://aka.doubaocdn.com/s/Dh9nVJHy5O', 'https://aka.doubaocdn.com/s/WBPKXTzvIb');
-  html = html.replace('用金块在出生点搭出的党徽', '在自己基地里用金块搭出的党徽');
+  html = html.split('https://aka.doubaocdn.com/s/Dh9nVJHy5O').join(HERO_IMG);
+  html = html.split('https://aka.doubaocdn.com/s/WBPKXTzvIb').join(HERO_IMG);
+  html = html.split('玩家 UID 1229004 在自己基地里用金块搭出的党徽').join('玩家在基地里用金块搭出的党徽');
+  html = html.split('玩家 UID 1229004 用金块在出生点搭出的党徽').join('玩家在基地里用金块搭出的党徽');
   if (html.indexOf(HERO_TAG) >= 0) return html;
   const anchor = '<div class="slide-item"><img src="ad3.jpg" alt="轮播图3" loading="lazy"></div>';
   if (html.indexOf(anchor) < 0) return html;
-  const slide = '<div class="slide-item" data-slide="emblem-1229004"><img src="https://aka.doubaocdn.com/s/WBPKXTzvIb" alt="玩家 UID 1229004 在自己基地里用金块搭出的党徽" loading="lazy"></div>';
+  const slide = '<div class="slide-item" data-slide="emblem-1229004"><img src="' + HERO_IMG + '" alt="玩家在基地里用金块搭出的党徽" loading="lazy"></div>';
   return html.replace(anchor, anchor + '\n' + slide);
 }
 
