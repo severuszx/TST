@@ -98,8 +98,7 @@ async function candidates() {
     const d = await r.json();
     (d.announcements || []).slice(0, 30).forEach(function (a) {
       if (!a || !a.title) return;
-      if (String(a.id || '').indexOf('hist:') === 0) return;
-      if (String(a.title).indexOf('hist:') === 0) return;
+      if ((String(a.id || '') + ' ' + String(a.title)).indexOf('hist:') >= 0) return;
       if (/java/i.test(a.title + ' ' + String(a.content || '').slice(0, 200))) return;
       list.push({
         url: '/announcement?a=' + encodeURIComponent(a.id),
