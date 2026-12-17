@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 21:30:00",
+  "updated_at": "2026-12-17 21:33:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/NEMdNEXc06",
-    "cdn": "https://aka.doubaocdn.com/s/NEMdNEXc06",
-    "apk_cdn": "https://aka.doubaocdn.com/s/NEMdNEXc06",
-    "versionCode": 166,
-    "versionName": "2.2.0-beta90",
-    "note": "beta90：Java 启动器接入原生库解包、资源对象批量下载与启动参数生成，版本页可直接启动进程并查看输出；下载页提示文案统一为陈述句与具体动作。",
+    "url": "https://aka.doubaocdn.com/s/sKHsTQzFVb",
+    "cdn": "https://aka.doubaocdn.com/s/sKHsTQzFVb",
+    "apk_cdn": "https://aka.doubaocdn.com/s/sKHsTQzFVb",
+    "versionCode": 167,
+    "versionName": "2.2.0-beta91",
+    "note": "beta91：客户端全程优先 IPv4，规避双栈网络下 IPv6 不通导致的连接卡死；下载器跳转上限与超时放宽到移动网络可用区间；网络自检输出解析到的全部地址与记录条数。",
     "force": false,
     "size": 2065940,
-    "sha256": "1be0fe6cf7dbf315ef803c81fbf6cb150ccbbba9cbf0cabed864e8b4b8893ea3"
+    "sha256": "e6172b62742ed3ca44a38dab1cad210f788fc7cafac0556a5b65bc8d1b64415b"
   }
 }
