@@ -1,7 +1,7 @@
 // 站内搜索：先检索站内条目，再让模型用命中条目作答
 const AXI = 'https://theslowtidefk.pages.dev/api/axi';
 const GATE = 'tst-axi-9f2c';
-const DATA = 'https://tst-server-site.pages.dev/api/data?sdv=20261217';
+const DATA = 'https://theslowtide.pages.dev/api/data?sdv=20261217';
 
 const SECTIONS = [
   ['/', '首页', '服务器状态 在线人数 TPS 延迟 公告 进入服务器 IP 端口 版本'],
@@ -79,6 +79,7 @@ async function candidates() {
     const d = await r.json();
     (d.announcements || []).slice(0, 30).forEach(function (a) {
       if (!a || !a.title || String(a.id || '').indexOf('hist:') === 0) return;
+      if (/java/i.test(a.title + ' ' + String(a.content || '').slice(0, 200))) return;
       list.push({
         url: '/announcement?a=' + encodeURIComponent(a.id),
         title: '公告 · ' + a.title,
@@ -125,7 +126,7 @@ export async function onRequest(context) {
   let answer = '';
   if (found.length) {
     const sys = '你是 The Slow Tide（TST，我的世界基岩版服务器）官网的站内搜索助手。'
-      + '只依据下面给出的站内条目回答，不编造未写明的内容，不承诺时间与补偿。'
+      + '只依据下面给出的站内条目回答，不编造未写明的内容，不承诺时间与补偿，不提及已下架内容。'
       + '回答控制在 3 句以内，直接给结论与下一步操作，不用口语化语气词。\n\n站内条目：\n'
       + found.map(function (f) { return '- ' + f.title + '（' + f.url + '）：' + f.text.slice(0, 160); }).join('\n');
     try { answer = (await ask(sys, q)).trim(); } catch (e) { answer = ''; }
