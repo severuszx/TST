@@ -1,4 +1,4 @@
-const SRC = 'https://aka.doubaocdn.com/s/2kATUW5Cja';
+const SRC = 'https://aka.doubaocdn.com/s/HQvUZRJJQ8';
 
 export async function onRequestHead() {
   return new Response(null, { status: 302, headers: { location: SRC, 'cache-control': 'no-store' } });
@@ -11,7 +11,7 @@ export async function onRequestGet() {
       location: SRC,
       'cache-control': 'no-store',
       'access-control-allow-origin': '*',
-      'content-disposition': 'attachment; filename="TheSlowTide-2.2.0-beta83.apk"',
+      'content-disposition': 'attachment; filename="TheSlowTide-2.2.0-beta84.apk"',
     },
   });
 }
