@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 22:14:00",
+  "updated_at": "2026-12-17 22:40:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/hfpfKriPwC",
-    "cdn": "https://aka.doubaocdn.com/s/hfpfKriPwC",
-    "apk_cdn": "https://aka.doubaocdn.com/s/hfpfKriPwC",
-    "versionCode": 175,
-    "versionName": "2.2.0-beta99",
-    "size": 2078438,
-    "sha256": "5e02e72a9bc1bc95b06d0f06609c84b0fd84dde6e095e292befd688c560bf772",
-    "note": "beta99：修 126。Android 10 起应用私有目录禁止 exec，bin/java 放到 APK 的 lib/arm64-v8a 里执行，运行时文件仍在 files/jre。JRE 8 的 jli 路径一并补齐。",
+    "url": "https://aka.doubaocdn.com/s/CjQ5RPzf9Q",
+    "cdn": "https://aka.doubaocdn.com/s/CjQ5RPzf9Q",
+    "apk_cdn": "https://aka.doubaocdn.com/s/CjQ5RPzf9Q",
+    "versionCode": 176,
+    "versionName": "2.2.0-beta100",
+    "size": 2082534,
+    "sha256": "22edab3b8598f70d430a2d0d57b6e1ec13a9e19bedf846943e5669f95f8fd103",
+    "note": "beta100：启动器改为按 JAVA_HOME 定位运行时，修 could not find libjava.so；26.4 这类年份版本不再落到 JRE 8；启动日志带上 java.home 便于定位。",
     "force": false
   }
 }
