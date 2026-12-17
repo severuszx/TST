@@ -61,13 +61,32 @@ function expand(q) {
   return out;
 }
 
-function score(text, terms) {
-  let s = 0;
-  terms.forEach(function (t) {
-    if (!t) return;
-    if (text.indexOf(t) >= 0) s += t.length > 1 ? 3 : 1;
+const STOP = ['怎么','什么','么办','么样','如何','在哪','哪里','可以','是否','有什','最近','一下','我们','你们','他们','请问','咋办','为啥','为什','怎样','这个','那个','哪些','了吗','么回','回事'];
+
+function grams(q) {
+  const s = q.toLowerCase().replace(/[\s，。？！,.?!：:、；;“”'\"()（）]/g, '');
+  const out = [];
+  for (let i = 0; i < s.length - 1; i++) {
+    const g = s.slice(i, i + 2);
+    if (STOP.indexOf(g) < 0) out.push(g);
+  }
+  if (!out.length) out.push(s.slice(0, 2));
+  return out;
+}
+
+function evaluate(item, gs, syns) {
+  const t = item.title.toLowerCase();
+  const b = (item.text || '').toLowerCase();
+  let n = 0, bonus = 0;
+  gs.forEach(function (g) {
+    if (t.indexOf(g) >= 0) { n += 1; bonus += 3; }
+    else if (b.indexOf(g) >= 0) { n += 1; }
   });
-  return s;
+  syns.forEach(function (s) {
+    if (t.indexOf(s) >= 0) { n += 0.5; bonus += 1; }
+    else if (b.indexOf(s) >= 0) { n += 0.5; }
+  });
+  return { n: n, score: n * 10 + bonus };
 }
 
 async function candidates() {
@@ -78,7 +97,9 @@ async function candidates() {
     const r = await fetch(DATA, { headers: { 'user-agent': 'TST-Search' } });
     const d = await r.json();
     (d.announcements || []).slice(0, 30).forEach(function (a) {
-      if (!a || !a.title || String(a.id || '').indexOf('hist:') === 0) return;
+      if (!a || !a.title) return;
+      if (String(a.id || '').indexOf('hist:') === 0) return;
+      if (String(a.title).indexOf('hist:') === 0) return;
       if (/java/i.test(a.title + ' ' + String(a.content || '').slice(0, 200))) return;
       list.push({
         url: '/announcement?a=' + encodeURIComponent(a.id),
@@ -114,12 +135,14 @@ export async function onRequest(context) {
   if (q.length < 2) return json({ ok: false, error: '关键词至少 2 个字', hot: HOT }, 400);
   if (limited(ip)) return json({ ok: false, error: '请求过于频繁，请 1 分钟后重试', hot: HOT }, 429);
 
-  const terms = expand(q.toLowerCase());
+  const gs = grams(q);
+  const syns = expand(q.toLowerCase()).filter(function (t) { return t.length > 1 && gs.indexOf(t) < 0; });
+  const need = 0.5;
   const all = await candidates();
   const found = all.map(function (it) {
-    const s = score((it.title + ' ' + it.text).toLowerCase(), terms);
-    return { url: it.url, title: it.title, text: it.text, s: s };
-  }).filter(function (it) { return it.s > 0; })
+    const e = evaluate(it, gs, syns);
+    return { url: it.url, title: it.title, text: it.text, n: e.n, s: e.score };
+  }).filter(function (it) { return it.n >= need; })
     .sort(function (a, b) { return b.s - a.s; })
     .slice(0, 5);
 
