@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 21:56:46",
+  "updated_at": "2026-12-17 22:04:15",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/HVTVZTVFeN",
-    "cdn": "https://aka.doubaocdn.com/s/HVTVZTVFeN",
-    "apk_cdn": "https://aka.doubaocdn.com/s/HVTVZTVFeN",
-    "versionCode": 172,
-    "versionName": "2.2.0-beta96",
+    "url": "https://aka.doubaocdn.com/s/7jWTMpHV73",
+    "cdn": "https://aka.doubaocdn.com/s/7jWTMpHV73",
+    "apk_cdn": "https://aka.doubaocdn.com/s/7jWTMpHV73",
+    "versionCode": 173,
+    "versionName": "2.2.0-beta97",
     "size": 2074201,
-    "sha256": "068726a2e38c03f78ae8975d464514ffb9d1aa73757edcaaeb5e653503464cc9",
-    "note": "beta96：JRE 8 与 JRE 17 均换成可用的 Android aarch64 构建（13.9 MB / 26.8 MB），安装后实跑 java -version 校验；新增图形库安装（LWJGL、OpenAL、GL4ES、GLFW 绑定类，4.4 MB），落地 files/natives 并接入 java.library.path 与 classpath。",
+    "sha256": "ecd7c8d14402449cc74edfdceee0536a81f0d084c4b9c108b8cbd67a19d3aef7",
+    "note": "beta97：修运行环境执行位。解包后的 bin/java 与 .so 补 0755；已装过的环境在读取时自动就地修复，不必重下。图形库下载改为显示已传字节与总量。",
     "force": false
   }
 }
