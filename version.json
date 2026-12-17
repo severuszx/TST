@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:05:00+08:00",
+  "updated_at": "2026-12-17 21:11:47",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/2zpAMjTqpq",
-    "cdn": "https://aka.doubaocdn.com/s/2zpAMjTqpq",
-    "apk_cdn": "https://aka.doubaocdn.com/s/2zpAMjTqpq",
-    "versionCode": 163,
-    "versionName": "2.2.0-beta87",
-    "note": "beta87：下载器改为逐源探测，域名不通时自动改走可用源，单源超时压到 5 秒内；连接与读取超时缩短；失败时逐源给出状态。",
+    "url": "https://aka.doubaocdn.com/s/u9eU8epIro",
+    "cdn": "https://aka.doubaocdn.com/s/u9eU8epIro",
+    "apk_cdn": "https://aka.doubaocdn.com/s/u9eU8epIro",
+    "versionCode": 164,
+    "versionName": "2.2.0-beta88",
+    "note": "beta88：Java 启动器自研运行环境上线，可安装 OpenJDK 17/21、读取官方版本清单与版本索引；启动器入口替换原第三方外壳。",
     "force": false,
-    "size": 1992130,
-    "sha256": "c9defd556b61772835642d45523507837eac8ff78c9ab979afb50241c300934b"
+    "size": 2053652,
+    "sha256": "8acd6273662ff5ac803f63faa2c847b149e13be9e4157b21bf8ffb63ba7d10ad"
   }
 }
