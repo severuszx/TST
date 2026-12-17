@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 22:48:00",
+  "updated_at": "2026-12-17 22:56:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/doeZkqayjq",
-    "cdn": "https://aka.doubaocdn.com/s/doeZkqayjq",
-    "apk_cdn": "https://aka.doubaocdn.com/s/doeZkqayjq",
-    "versionCode": 177,
-    "versionName": "2.2.0-beta101",
-    "size": 2082534,
-    "sha256": "5c37bbb49a417e88f7248c5477cd5b49cf4e0e46396565df3104de2daa819454",
-    "note": "beta101：JRE 卡片新增「校验」，已落地文件不必重下；版本清单的 JRE 标注对 26.x 年份版本改判 JRE 17；链路说明改为实际包体 14 MB / 27 MB。",
+    "url": "https://aka.doubaocdn.com/s/MHqeaKi3lZ",
+    "cdn": "https://aka.doubaocdn.com/s/MHqeaKi3lZ",
+    "apk_cdn": "https://aka.doubaocdn.com/s/MHqeaKi3lZ",
+    "versionCode": 178,
+    "versionName": "2.2.0-beta102",
+    "size": 2082605,
+    "sha256": "0c4eacb94255309c39eb9a87e35be3b5fed2c7e6cd24161fab6a1c4371e4e38a",
+    "note": "beta102：新增 JRE 25（JetBrains Runtime 的 Android 移植），26.x 与 1.20.5+ 版本按索引里的 javaVersion 选运行环境。26.4 需要 Java 25，之前用 JRE 17 会报 class file version 69。",
     "force": false
   }
 }
