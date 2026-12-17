@@ -2,6 +2,13 @@ export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}
 [data-annshare]{margin-top:10px;padding:6px 12px;font-size:13px;color:#2E7D6B;border-color:#CFE0DA;background:#fff;}
 [data-annshare]:hover{background:#F1F7F4;}
 </style>
+<style>
+#tstSearchEntry{position:fixed;left:14px;bottom:16px;z-index:99989;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;background:#fff;border:1px solid #E3EAE5;color:#182522;font-size:12.5px;line-height:1;font-weight:500;box-shadow:0 6px 18px rgba(24,37,34,.14);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+#tstSearchEntry:active{transform:scale(.97);}
+#tstSearchEntry svg{width:13px;height:13px;display:block;flex:none;}
+@media (max-width:900px){#tstSearchEntry{bottom:calc(16px + env(safe-area-inset-bottom));}}
+</style>
+<a id="tstSearchEntry" href="/search.html" aria-label="站内搜索"><svg viewBox="0 0 16 16" fill="none" stroke="#182522" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4 14 14" stroke-linecap="round"/></svg><span>搜索</span></a>
 <script>
 (function(){
   if(window.__tstShare) return; window.__tstShare=1;
