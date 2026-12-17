@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T12:31:00+08:00",
+  "updated_at": "2026-12-17T20:48:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta85.apk",
-    "cdn": "https://aka.doubaocdn.com/s/sVfniVhnCc",
-    "versionCode": 161,
-    "versionName": "2.2.0-beta85",
-    "note": "beta85：检查更新改为六条通道并发并带时间戳参数，镜像不再返回旧清单；无更新时显示服务端版本号与版本码，失败弹窗逐条列出各通道结果。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta86.apk",
+    "cdn": "https://aka.doubaocdn.com/s/oNxQU1QgSw",
+    "versionCode": 162,
+    "versionName": "2.2.0-beta86",
+    "note": "beta86：下载器探针改用整段 Range 读取文件大小，修正存储域只回 1 字节导致的大小不符；Java 版运行环境改直连存储域名，不再绕主域。",
     "force": false,
     "size": 1992130,
-    "sha256": "e1295c6d542f57effa4996db030e5d3eecce20247262fe2faf74c1ea3639932a"
+    "sha256": "7fa85609541d8710d48d55c67718349eb1d76978767a07a22ce917bbe3f4454e"
   }
 }
