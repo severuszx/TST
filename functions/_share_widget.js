@@ -11,6 +11,12 @@ export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}
 #aiSearchCard .lnk a{font-size:12.5px;color:#2E7D6B;border:1px solid #CFE0DA;background:#fff;border-radius:999px;padding:5px 10px;text-decoration:none;}
 #aiSearchCard .more{font-size:12.5px;color:#69766F;margin-top:8px;text-decoration:none;display:inline-block;}
 #aiSearchCard .more:hover{color:#182522;}
+.search-row{position:relative;}
+#aiSuggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #E3EAE5;border-radius:12px;box-shadow:0 12px 30px rgba(24,37,34,.12);overflow:hidden;z-index:60;display:none;}
+#aiSuggest.on{display:block;}
+#aiSuggest button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid #F2F6F4;background:#fff;font-size:14px;color:#182522;cursor:pointer;font-family:inherit;}
+#aiSuggest button:last-child{border-bottom:0;}
+#aiSuggest button[data-on="1"]{background:#EEF5F1;}
 </style>
 <script>
 (function(){
@@ -152,14 +158,76 @@ export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}
     b.onclick=function(e){ e.preventDefault(); last=''; busy=false; run(q); };
   }
 
+  var sgQ='', sgItems=[], sgIdx=-1, sgTimer=null;
+  function sugBox(){
+    var row=document.querySelector('.search-row'); if(!row) return null;
+    var b=document.getElementById('aiSuggest');
+    if(b) return b;
+    b=document.createElement('div'); b.id='aiSuggest';
+    row.appendChild(b);
+    return b;
+  }
+  function hideSug(){
+    var b=document.getElementById('aiSuggest');
+    if(b){ b.classList.remove('on'); b.innerHTML=''; }
+    sgIdx=-1;
+  }
+  function renderSug(list){
+    var b=sugBox(); if(!b) return;
+    sgItems=list||[]; sgIdx=-1;
+    if(!sgItems.length){ hideSug(); return; }
+    var h='';
+    for(var i=0;i<sgItems.length;i++) h+='<button type="button" data-i="'+i+'">'+esc(sgItems[i])+'</button>';
+    b.innerHTML=h; b.classList.add('on');
+    var bs=b.querySelectorAll('button');
+    for(var j=0;j<bs.length;j++){
+      bs[j].onmousedown=function(e){ e.preventDefault(); pick(sgItems[+this.getAttribute('data-i')]); };
+    }
+  }
+  function pick(w){
+    var i=document.getElementById('globalSearchInput');
+    if(i){ i.value=w; i.blur(); }
+    hideSug(); run(w);
+  }
+  function suggest(q){
+    q=(q||'').trim();
+    if(!q){ hideSug(); return; }
+    var b=sugBox(); if(!b) return;
+    sgQ=q;
+    fetch('/api/suggest?q='+encodeURIComponent(q),{headers:{'accept':'application/json'}})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(sgQ!==q) return; renderSug((d&&d.items)||[]); })
+      .catch(function(){ hideSug(); });
+  }
+  function moveSug(d){
+    var b=document.getElementById('aiSuggest');
+    if(!b || !sgItems.length) return;
+    sgIdx = (sgIdx + d + sgItems.length) % sgItems.length;
+    var bs=b.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++) bs[i].setAttribute('data-on', i===sgIdx?'1':'0');
+  }
+
   function hook(){
     var i=document.getElementById('globalSearchInput');
     var btn=document.getElementById('globalSearchBtn');
     if(!i) return;
     if(i.getAttribute('data-ai')) return;
     i.setAttribute('data-ai','1');
+    i.addEventListener('input',function(){
+      if(sgTimer) clearTimeout(sgTimer);
+      var v=i.value;
+      sgTimer=setTimeout(function(){ suggest(v); },180);
+    });
+    i.addEventListener('blur',function(){ setTimeout(hideSug,120); });
     i.addEventListener('keydown',function(e){
-      if(e.key==='Enter'){ setTimeout(function(){ run(i.value); },0); }
+      if(e.key==='ArrowDown'){ e.preventDefault(); moveSug(1); return; }
+      if(e.key==='ArrowUp'){ e.preventDefault(); moveSug(-1); return; }
+      if(e.key==='Escape'){ hideSug(); return; }
+      if(e.key==='Enter'){
+        if(sgIdx>=0 && sgItems[sgIdx]){ e.preventDefault(); pick(sgItems[sgIdx]); return; }
+        hideSug();
+        setTimeout(function(){ run(i.value); },0);
+      }
     });
     if(btn) btn.addEventListener('click',function(){ setTimeout(function(){ run(i.value); },0); });
     var v=new URLSearchParams(location.search).get('q');
