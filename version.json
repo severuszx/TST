@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T12:22:00+08:00",
+  "updated_at": "2026-12-17T12:31:00+08:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,13 +10,13 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta84.apk",
-    "cdn": "https://aka.doubaocdn.com/s/HQvUZRJJQ8",
-    "versionCode": 160,
-    "versionName": "2.2.0-beta84",
-    "note": "beta84：百宝箱新增「Java 版」页，可下载安装运行环境并启动 Java Edition；运行环境进度、失败原因与安装引导均在本页完成。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta85.apk",
+    "cdn": "https://aka.doubaocdn.com/s/sVfniVhnCc",
+    "versionCode": 161,
+    "versionName": "2.2.0-beta85",
+    "note": "beta85：检查更新改为六条通道并发并带时间戳参数，镜像不再返回旧清单；无更新时显示服务端版本号与版本码，失败弹窗逐条列出各通道结果。",
     "force": false,
     "size": 1992130,
-    "sha256": "45f6279fd56a393dfb9bdc3b25e227975ade4b939c1bcab00885f475ce42b632"
+    "sha256": "e1295c6d542f57effa4996db030e5d3eecce20247262fe2faf74c1ea3639932a"
   }
 }
