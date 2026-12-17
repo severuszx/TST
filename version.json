@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 22:04:15",
+  "updated_at": "2026-12-17 22:14:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/7jWTMpHV73",
-    "cdn": "https://aka.doubaocdn.com/s/7jWTMpHV73",
-    "apk_cdn": "https://aka.doubaocdn.com/s/7jWTMpHV73",
-    "versionCode": 173,
-    "versionName": "2.2.0-beta97",
+    "url": "https://aka.doubaocdn.com/s/QBKuFb8T2a",
+    "cdn": "https://aka.doubaocdn.com/s/QBKuFb8T2a",
+    "apk_cdn": "https://aka.doubaocdn.com/s/QBKuFb8T2a",
+    "versionCode": 174,
+    "versionName": "2.2.0-beta98",
     "size": 2074201,
-    "sha256": "ecd7c8d14402449cc74edfdceee0536a81f0d084c4b9c108b8cbd67a19d3aef7",
-    "note": "beta97：修运行环境执行位。解包后的 bin/java 与 .so 补 0755；已装过的环境在读取时自动就地修复，不必重下。图形库下载改为显示已传字节与总量。",
+    "sha256": "1beaa36f7963d17f562612650af881ad589ea46a2886f36e1718e4083abdf484",
+    "note": "beta98：游戏文件与资源下载的进度改为按字节计算，显示已传/总量与当前文件名；连上后先显示「已连接」，不再出现长时间停在 0%。",
     "force": false
   }
 }
