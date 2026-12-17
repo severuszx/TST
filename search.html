@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>站内搜索 · The Slow Tide</title>
+<meta name="description" content="The Slow Tide 站内搜索，输入问题直接给出站内条目与回答。">
+<style>
+:root{--bg:#F8FAF8;--ink:#182522;--sub:#69766F;--line:#E3EAE5;--mint:#2E7D6B;--soft:#EEF5F1;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+body{font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 72px;}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.top b{font-size:16px;letter-spacing:.2px;}
+.top .rt{margin-left:auto;font-size:13px;color:var(--sub);}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;}
+.bar{display:flex;gap:8px;}
+.bar input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;color:var(--ink);outline:none;}
+.bar input:focus{border-color:#B9D2C7;box-shadow:0 0 0 3px rgba(46,125,107,.09);}
+.bar button{height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:#F4F8F6;font-size:14px;font-weight:600;cursor:pointer;}
+.bar button:disabled{opacity:.5;cursor:default;}
+.hint{margin-top:9px;font-size:12.5px;color:var(--sub);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
+.chips button{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:#3B4A44;cursor:pointer;}
+.chips button:hover{background:var(--soft);border-color:#CFE0DA;}
+.sec{margin-top:18px;}
+.sec h2{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.6px;color:var(--sub);text-transform:uppercase;}
+.ans{background:var(--soft);border:1px solid #DCE9E2;border-radius:14px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;}
+.ans .who{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12.5px;color:var(--mint);font-weight:600;}
+.item{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
+.item:hover{border-color:#CFE0DA;}
+.item b{display:block;font-size:14.5px;margin-bottom:3px;}
+.item p{margin:0;font-size:13px;color:var(--sub);word-break:break-word;}
+.item .u{margin-top:6px;font-size:12px;color:#8C9A93;word-break:break-all;}
+.sk{height:64px;border-radius:14px;background:linear-gradient(90deg,#EFF4F1 25%,#F7FAF8 37%,#EFF4F1 63%);background-size:400% 100%;animation:sk 1.2s ease-in-out infinite;margin-bottom:10px;}
+@keyframes sk{0%{background-position:100% 50%;}100%{background-position:0 50%;}}
+.state{border:1px dashed #D7E2DC;border-radius:14px;padding:22px 16px;text-align:center;color:var(--sub);font-size:13.5px;}
+.state b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px;}
+.state button{margin-top:12px;height:38px;padding:0 18px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13.5px;cursor:pointer;color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <b>站内搜索</b>
+    <a class="rt" href="/">返回首页</a>
+  </div>
+
+  <div class="box">
+    <div class="bar">
+      <input id="q" type="search" placeholder="输入问题或关键词，如：怎么进服" autocomplete="off" maxlength="80" aria-label="搜索关键词">
+      <button id="go" type="button">搜索</button>
+    </div>
+    <div class="hint">覆盖首页、进服、客户端、公告、Wiki、公约与常见问题。回答只依据站内已发布内容。</div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  var qEl=document.getElementById('q'), goEl=document.getElementById('go'),
+      outEl=document.getElementById('out'), chipsEl=document.getElementById('chips');
+  var busy=false;
+
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+
+  function renderChips(list){
+    chipsEl.textContent='';
+    (list||[]).forEach(function(t){
+      var b=el('button',null,t); b.type='button';
+      b.onclick=function(){qEl.value=t;search(t);};
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function state(title,desc,retry){
+    outEl.textContent='';
+    var d=el('div','state');
+    d.appendChild(el('b',null,title));
+    d.appendChild(el('span',null,desc));
+    if(retry){var b=el('button',null,'重新搜索');b.type='button';b.onclick=retry;d.appendChild(b);}
+    outEl.appendChild(d);
+  }
+
+  function skeleton(){
+    outEl.textContent='';
+    var s=el('div','sec');
+    for(var i=0;i<3;i++) s.appendChild(el('div','sk'));
+    outEl.appendChild(s);
+  }
+
+  function show(q,data){
+    outEl.textContent='';
+    if(data.answer){
+      var a=el('div','sec');
+      a.appendChild(el('h2',null,'回答'));
+      var box=el('div','ans');
+      var who=el('div','who',null); who.textContent='阿汐';
+      box.appendChild(who);
+      box.appendChild(document.createTextNode(data.answer));
+      a.appendChild(box);
+      outEl.appendChild(a);
+    }
+    var hits=data.hits||[];
+    if(!hits.length){
+      state('没有命中「'+q+'」','换个说法再试，例如只输「进服」「公约」「领地」。',function(){search(q);});
+      if(!data.answer){
+        var tip=el('div','hint'); tip.style.marginTop='10px';
+        tip.textContent='也可以到 /support 提交反馈，由管理员补充条目。';
+        outEl.appendChild(tip);
+      }
+      return;
+    }
+    var s=el('div','sec');
+    s.appendChild(el('h2',null,'站内条目 '+hits.length));
+    hits.forEach(function(h){
+      var a=el('a','item'); a.href=h.url;
+      a.appendChild(el('b',null,h.title));
+      if(h.text) a.appendChild(el('p',null,h.text));
+      a.appendChild(el('div','u',h.url));
+      s.appendChild(a);
+    });
+    outEl.appendChild(s);
+  }
+
+  function search(q){
+    q=(q||'').trim();
+    if(q.length<2){state('关键词至少 2 个字','输入更具体的内容，例如「怎么进服」「领地怎么圈」。');qEl.focus();return;}
+    if(busy) return;
+    busy=true; goEl.disabled=true; skeleton();
+    var ctl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
+    fetch('/api/search?q='+encodeURIComponent(q),{signal:ctl?ctl.signal:undefined,headers:{'accept':'application/json'}})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(res){
+        clearTimeout(timer);
+        if(!res.ok){
+          var msg=(res.d&&res.d.error)||('服务返回 '+res.status);
+          state('搜索未完成',msg,function(){search(q);});
+          if(res.d&&res.d.hot) renderChips(res.d.hot);
+          return;
+        }
+        show(q,res.d);
+      })
+      .catch(function(e){
+        clearTimeout(timer);
+        state('请求超时或网络中断','检查网络后重试；连续失败可到 /support 反馈。',function(){search(q);});
+      })
+      .then(function(){busy=false;goEl.disabled=false;});
+  }
+
+  goEl.onclick=function(){search(qEl.value);};
+  qEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();search(qEl.value);}});
+
+  var init=new URLSearchParams(location.search).get('q');
+  if(init){qEl.value=init;search(init);}
+  else{
+    renderChips(['怎么进服','客户端在哪下载','公约怎么规定的','领地怎么圈','最近有什么活动','掉线怎么办']);
+    state('输入关键词开始','结果包含站内条目与一段直接回答，点击条目跳转对应页面。');
+  }
+})();
+</script>
+</body>
+</html>
