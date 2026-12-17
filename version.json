@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 21:35:00",
+  "updated_at": "2026-12-17 21:40:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/r4Kaf88k4e",
-    "cdn": "https://aka.doubaocdn.com/s/r4Kaf88k4e",
-    "apk_cdn": "https://aka.doubaocdn.com/s/r4Kaf88k4e",
-    "versionCode": 168,
-    "versionName": "2.2.0-beta92",
-    "note": "beta92：设置页新增「网络自检」入口（此前版本该入口只加在旧版设置面板，未出现在原生设置页）；其余与 beta91 一致：优先 IPv4、跳转与超时放宽、自检输出全部解析地址。",
+    "url": "https://aka.doubaocdn.com/s/nWoqzUEiG8",
+    "cdn": "https://aka.doubaocdn.com/s/nWoqzUEiG8",
+    "apk_cdn": "https://aka.doubaocdn.com/s/nWoqzUEiG8",
+    "versionCode": 169,
+    "versionName": "2.2.0-beta93",
+    "note": "beta93：站点新增同源中转 /api/proxy，客户端下载安装包、Java 运行环境与游戏文件时，存储域直连失败自动改走站点中转；网络自检新增「站点中转安装包」一项。",
     "force": false,
     "size": 2065940,
-    "sha256": "1df74c174a4137998a3d7dd7936cf0e09b97ecb502f195bbf4c096b3402f5f28"
+    "sha256": "f71c0f7c082fc8ea5d66e141d2f8251bbee9d365945f3427cdc5f04f1f049b8a"
   }
 }
