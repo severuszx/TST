@@ -2,13 +2,16 @@ export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}
 [data-annshare]{margin-top:10px;padding:6px 12px;font-size:13px;color:#2E7D6B;border-color:#CFE0DA;background:#fff;}
 [data-annshare]:hover{background:#F1F7F4;}
 </style>
+
 <style>
-#tstSearchEntry{position:fixed;left:14px;bottom:16px;z-index:99989;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;background:#fff;border:1px solid #E3EAE5;color:#182522;font-size:12.5px;line-height:1;font-weight:500;box-shadow:0 6px 18px rgba(24,37,34,.14);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;}
-#tstSearchEntry:active{transform:scale(.97);}
-#tstSearchEntry svg{width:13px;height:13px;display:block;flex:none;}
-@media (max-width:900px){#tstSearchEntry{bottom:calc(16px + env(safe-area-inset-bottom));}}
+#aiSearchCard{margin:0 0 14px;border:1px solid #DCE9E2;background:#EEF5F1;border-radius:14px;padding:12px 14px;}
+#aiSearchCard .who{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#2E7D6B;margin-bottom:6px;}
+#aiSearchCard .ans{font-size:14px;line-height:1.7;color:#182522;white-space:pre-wrap;word-break:break-word;}
+#aiSearchCard .lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+#aiSearchCard .lnk a{font-size:12.5px;color:#2E7D6B;border:1px solid #CFE0DA;background:#fff;border-radius:999px;padding:5px 10px;text-decoration:none;}
+#aiSearchCard .more{font-size:12.5px;color:#69766F;margin-top:8px;text-decoration:none;display:inline-block;}
+#aiSearchCard .more:hover{color:#182522;}
 </style>
-<a id="tstSearchEntry" href="/search.html" aria-label="站内搜索"><svg viewBox="0 0 16 16" fill="none" stroke="#182522" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4 14 14" stroke-linecap="round"/></svg><span>搜索</span></a>
 <script>
 (function(){
   if(window.__tstShare) return; window.__tstShare=1;
@@ -75,4 +78,94 @@ export const SHARE_HTML = `<style>.post-pcard{cursor:pointer;}
   mo.observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=='loading') deco(); else document.addEventListener('DOMContentLoaded',deco);
 })();
-</script>`;
+</script>
+<script>
+(function(){
+  if(window.__tstAiSearch) return; window.__tstAiSearch=1;
+  var API=window.__TST_AI_API||'/api/search';
+  var last='', busy=false;
+
+  function box(){
+    var r=document.getElementById('globalResults');
+    return r?r.parentNode:null;
+  }
+  function card(){
+    var host=box(); if(!host) return null;
+    var c=document.getElementById('aiSearchCard');
+    if(c && host.contains(c)) return c;
+    c=document.createElement('div'); c.id='aiSearchCard';
+    var anchor=document.getElementById('globalResults');
+    host.insertBefore(c, anchor?anchor:null);
+    return c;
+  }
+  function state(html){
+    var c=card(); if(!c) return;
+    c.innerHTML=html;
+  }
+  function esc(t){ return String(t||'').replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];}); }
+
+  function run(q){
+    q=(q||'').trim();
+    if(q.length<2) return;
+    if(busy || q===last) return;
+    last=q; busy=true;
+    state('<div class="who">阿汐</div><div class="ans">检索中…</div>');
+    var timer=setTimeout(function(){ busy=false; }, 18000);
+    fetch(API+'?q='+encodeURIComponent(q),{headers:{'accept':'application/json'}})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(res){
+        clearTimeout(timer); busy=false;
+        if(!res.ok){
+          var msg=(res.d&&res.d.error)||'检索服务返回异常';
+          state('<div class="who">阿汐</div><div class="ans">'+esc(msg)+'</div><div class="lnk"><a href="#" data-retry="1">重试</a></div>');
+          bindRetry(q);
+          return;
+        }
+        var ans=res.d.answer||'';
+        var hits=res.d.hits||[];
+        if(!hits.length && !ans){
+          state('<div class="who">阿汐</div><div class="ans">站内没有与「'+esc(q)+'」对应的条目。换用更具体的关键词，或到「帮助与反馈」提交。</div>');
+          return;
+        }
+        var html='<div class="who">阿汐</div>';
+        if(ans) html+='<div class="ans">'+esc(ans)+'</div>';
+        if(hits.length){
+          html+='<div class="lnk">';
+          for(var i=0;i<Math.min(3,hits.length);i++){
+            html+='<a href="'+esc(hits[i].url)+'">'+esc(hits[i].title)+'</a>';
+          }
+          html+='</div>';
+        }
+        html+='<a class="more" href="/search.html?q='+encodeURIComponent(q)+'">在搜索页查看全部 '+hits.length+' 条</a>';
+        state(html);
+      })
+      .catch(function(){
+        clearTimeout(timer); busy=false;
+        state('<div class="who">阿汐</div><div class="ans">请求超时或网络中断。</div><div class="lnk"><a href="#" data-retry="1">重试</a></div>');
+        bindRetry(q);
+      });
+  }
+
+  function bindRetry(q){
+    var c=document.getElementById('aiSearchCard'); if(!c) return;
+    var b=c.querySelector('[data-retry]'); if(!b) return;
+    b.onclick=function(e){ e.preventDefault(); last=''; busy=false; run(q); };
+  }
+
+  function hook(){
+    var i=document.getElementById('globalSearchInput');
+    var btn=document.getElementById('globalSearchBtn');
+    if(!i) return;
+    if(i.getAttribute('data-ai')) return;
+    i.setAttribute('data-ai','1');
+    i.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ setTimeout(function(){ run(i.value); },0); }
+    });
+    if(btn) btn.addEventListener('click',function(){ setTimeout(function(){ run(i.value); },0); });
+    var v=new URLSearchParams(location.search).get('q');
+    if(v){ i.value=v; run(v); }
+  }
+  if(document.readyState!=='loading') hook(); else document.addEventListener('DOMContentLoaded',hook);
+})();
+</script>
+`;
