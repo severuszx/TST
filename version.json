@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 21:45:00",
+  "updated_at": "2026-12-17 21:51:08",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/LYUpM0twYS",
-    "cdn": "https://aka.doubaocdn.com/s/LYUpM0twYS",
-    "apk_cdn": "https://aka.doubaocdn.com/s/LYUpM0twYS",
-    "versionCode": 170,
-    "versionName": "2.2.0-beta94",
-    "note": "beta94：修复 IPv6 路由不通导致的连接卡死。应用内起本地 IPv4 代理，下载器、Java 运行环境与游戏文件下载全部经它把域名解析成 IPv4 再连；网络自检改为优先测 IPv4 地址。",
+    "url": "https://aka.doubaocdn.com/s/eu4Q5yD0ZB",
+    "cdn": "https://aka.doubaocdn.com/s/eu4Q5yD0ZB",
+    "apk_cdn": "https://aka.doubaocdn.com/s/eu4Q5yD0ZB",
+    "versionCode": 171,
+    "versionName": "2.2.0-beta95",
+    "note": "beta95：Java 运行环境换源。改用 Android 版 OpenJDK 17 构建（38 MB，bin/java 只依赖 libz、libjli、libc，不含 Termux 前缀），安装后自动跑 java -version 校验，通过才标为可用。1.16.5 及更早版本需要 JRE 8，其 Android 构建目前只有 CI 产物，界面如实标注暂不可启动。设置页「网络自检」补图标并并入客户端卡片。",
     "force": false,
-    "size": 2070036,
-    "sha256": "49fb0f463d95e0bb36549ef4cf745eac914d428620835154c4d566c85dfd8041"
+    "size": 2074201,
+    "sha256": "8fe19141f8d3819893d1c2a39b942af882b54ea5aca22b3b3ebf690b0aefef17"
   }
 }
