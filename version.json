@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 22:22:00",
+  "updated_at": "2026-12-17 22:14:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/fmxuUSXy7C",
-    "cdn": "https://aka.doubaocdn.com/s/fmxuUSXy7C",
-    "apk_cdn": "https://aka.doubaocdn.com/s/fmxuUSXy7C",
+    "url": "https://aka.doubaocdn.com/s/hfpfKriPwC",
+    "cdn": "https://aka.doubaocdn.com/s/hfpfKriPwC",
+    "apk_cdn": "https://aka.doubaocdn.com/s/hfpfKriPwC",
     "versionCode": 175,
     "versionName": "2.2.0-beta99",
-    "size": 2074201,
-    "sha256": "18b8cfcf7831f58c1a44c2a24c82e9836487d56b7e3347c89076f7d18f095e2e",
-    "note": "beta99：targetSdk 由 33 降到 28，解除 Android 10 起对应用私有目录的执行与动态库载入限制，修复运行环境启动时的 126 Permission denied。",
+    "size": 2078438,
+    "sha256": "5e02e72a9bc1bc95b06d0f06609c84b0fd84dde6e095e292befd688c560bf772",
+    "note": "beta99：修 126。Android 10 起应用私有目录禁止 exec，bin/java 放到 APK 的 lib/arm64-v8a 里执行，运行时文件仍在 files/jre。JRE 8 的 jli 路径一并补齐。",
     "force": false
   }
 }
