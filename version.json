@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 22:56:00",
+  "updated_at": "2026-12-18 19:58:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/MHqeaKi3lZ",
-    "cdn": "https://aka.doubaocdn.com/s/MHqeaKi3lZ",
-    "apk_cdn": "https://aka.doubaocdn.com/s/MHqeaKi3lZ",
-    "versionCode": 178,
-    "versionName": "2.2.0-beta102",
-    "size": 2082605,
-    "sha256": "0c4eacb94255309c39eb9a87e35be3b5fed2c7e6cd24161fab6a1c4371e4e38a",
-    "note": "beta102：新增 JRE 25（JetBrains Runtime 的 Android 移植），26.x 与 1.20.5+ 版本按索引里的 javaVersion 选运行环境。26.4 需要 Java 25，之前用 JRE 17 会报 class file version 69。",
+    "url": "https://aka.doubaocdn.com/s/toy6Z1IhVe",
+    "cdn": "https://aka.doubaocdn.com/s/toy6Z1IhVe",
+    "apk_cdn": "https://aka.doubaocdn.com/s/toy6Z1IhVe",
+    "versionCode": 179,
+    "versionName": "2.2.0-beta103",
+    "size": 2086701,
+    "sha256": "2f9f7bdcf373fa49f1755578b07a82a24fd1ad6fce8c1c5d5be000ac15b53454",
+    "note": "beta103：启动前先体检游戏文件，client.jar 不存在或库文件不足时直接说明缺什么，不再把 ClassNotFoundException 抛给 JVM；启动日志补 client.jar 体积；「运行 java -version」按当前版本选运行时。",
     "force": false
   }
 }
