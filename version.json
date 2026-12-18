@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 19:58:00",
+  "updated_at": "2026-12-18 20:20:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/toy6Z1IhVe",
-    "cdn": "https://aka.doubaocdn.com/s/toy6Z1IhVe",
-    "apk_cdn": "https://aka.doubaocdn.com/s/toy6Z1IhVe",
-    "versionCode": 179,
-    "versionName": "2.2.0-beta103",
-    "size": 2086701,
-    "sha256": "2f9f7bdcf373fa49f1755578b07a82a24fd1ad6fce8c1c5d5be000ac15b53454",
-    "note": "beta103：启动前先体检游戏文件，client.jar 不存在或库文件不足时直接说明缺什么，不再把 ClassNotFoundException 抛给 JVM；启动日志补 client.jar 体积；「运行 java -version」按当前版本选运行时。",
+    "url": "https://aka.doubaocdn.com/s/SlHlVYti2J",
+    "cdn": "https://aka.doubaocdn.com/s/SlHlVYti2J",
+    "apk_cdn": "https://aka.doubaocdn.com/s/SlHlVYti2J",
+    "versionCode": 180,
+    "versionName": "2.2.0-beta104",
+    "size": 2090797,
+    "sha256": "d53190af6d84fbc1893df78dd8a2f5fec23051c3f2b129f090f6bfd1692524df",
+    "note": "beta104：1.17–1.21.x 改为在应用进程内起 JVM（独立进程拿不到 Surface，无法出画面）；接入 Android 版 LWJGL 3.3 运行时组件（下载约 6.5 MB）；官方 LWJGL 的 GFLW 绑定由 Android 版替代；游戏页左上角状态条可展开运行日志。26.x 仍需 LWJGL 3.4.3 与 SDL3 的 Android 构建，暂不能启动。",
     "force": false
   }
 }
