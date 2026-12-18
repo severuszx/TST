@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 20:36:00",
+  "updated_at": "2026-12-18 20:40:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/pO1vrkoeNT",
-    "cdn": "https://aka.doubaocdn.com/s/pO1vrkoeNT",
-    "apk_cdn": "https://aka.doubaocdn.com/s/pO1vrkoeNT",
-    "versionCode": 183,
-    "versionName": "2.2.0-beta107",
-    "size": 2094893,
-    "sha256": "28ea9ffa3e5f1c03b7f856b1164ee9bdf61d721983a8b253b0575b85887c0314",
-    "note": "beta107：接管 JVM 的 exit()，初始化失败时进程不会再直接消失；崩溃后重开客户端自动上报启动日志与系统崩溃栈；版本页可看上次中断、可抓系统日志。",
+    "url": "https://aka.doubaocdn.com/s/MAsUHXYvws",
+    "cdn": "https://aka.doubaocdn.com/s/MAsUHXYvws",
+    "apk_cdn": "https://aka.doubaocdn.com/s/MAsUHXYvws",
+    "versionCode": 184,
+    "versionName": "2.2.0-beta108",
+    "size": 2098989,
+    "sha256": "c78efab2673fcf03d18a34a3e57e28109625230413eca7741e1cc004d8bd7f14",
+    "note": "beta108：接管 JVM 的 exit()，初始化失败时进程不再直接消失；启动过程逐阶段落盘，崩溃后重开客户端自动上报启动日志与系统崩溃栈；版本页可查看上次中断、可抓系统日志；修复设置页昵称为空时的崩溃。",
     "force": false
   }
 }
