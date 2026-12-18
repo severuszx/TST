@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 20:26:00",
+  "updated_at": "2026-12-18 20:31:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/o1Fr5PN9FN",
-    "cdn": "https://aka.doubaocdn.com/s/o1Fr5PN9FN",
-    "apk_cdn": "https://aka.doubaocdn.com/s/o1Fr5PN9FN",
-    "versionCode": 181,
-    "versionName": "2.2.0-beta105",
+    "url": "https://aka.doubaocdn.com/s/ZW8EKvrAXl",
+    "cdn": "https://aka.doubaocdn.com/s/ZW8EKvrAXl",
+    "apk_cdn": "https://aka.doubaocdn.com/s/ZW8EKvrAXl",
+    "versionCode": 182,
+    "versionName": "2.2.0-beta106",
     "size": 2094893,
-    "sha256": "cc1f475b7ae1c1209a14ff40aa0e3afd235f76d281489a2f8fd89d4cbd1552a3",
-    "note": "beta105：进程内启动分为逐阶段记录，每步先写 files/game.log 再执行，原生崩溃也能留下最后一步；版本页新增「上次运行中断」回显、「进程内 JVM 自检」、「抓系统日志」；去掉 beta104 里多余的 libjli 预加载。",
+    "sha256": "83ba5dd417d63d51918228fb0d647baebb082b2fdd8080b073b51b35ae234a49",
+    "note": "beta106：启动过程逐阶段落盘，原生崩溃也会留下最后一步；崩溃后重新打开客户端会把启动日志与系统崩溃栈自动上报；版本页可查看上次中断、可手动抓系统日志。",
     "force": false
   }
 }
