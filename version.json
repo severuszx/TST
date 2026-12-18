@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 20:20:00",
+  "updated_at": "2026-12-18 20:26:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/SlHlVYti2J",
-    "cdn": "https://aka.doubaocdn.com/s/SlHlVYti2J",
-    "apk_cdn": "https://aka.doubaocdn.com/s/SlHlVYti2J",
-    "versionCode": 180,
-    "versionName": "2.2.0-beta104",
-    "size": 2090797,
-    "sha256": "d53190af6d84fbc1893df78dd8a2f5fec23051c3f2b129f090f6bfd1692524df",
-    "note": "beta104：1.17–1.21.x 改为在应用进程内起 JVM（独立进程拿不到 Surface，无法出画面）；接入 Android 版 LWJGL 3.3 运行时组件（下载约 6.5 MB）；官方 LWJGL 的 GFLW 绑定由 Android 版替代；游戏页左上角状态条可展开运行日志。26.x 仍需 LWJGL 3.4.3 与 SDL3 的 Android 构建，暂不能启动。",
+    "url": "https://aka.doubaocdn.com/s/o1Fr5PN9FN",
+    "cdn": "https://aka.doubaocdn.com/s/o1Fr5PN9FN",
+    "apk_cdn": "https://aka.doubaocdn.com/s/o1Fr5PN9FN",
+    "versionCode": 181,
+    "versionName": "2.2.0-beta105",
+    "size": 2094893,
+    "sha256": "cc1f475b7ae1c1209a14ff40aa0e3afd235f76d281489a2f8fd89d4cbd1552a3",
+    "note": "beta105：进程内启动分为逐阶段记录，每步先写 files/game.log 再执行，原生崩溃也能留下最后一步；版本页新增「上次运行中断」回显、「进程内 JVM 自检」、「抓系统日志」；去掉 beta104 里多余的 libjli 预加载。",
     "force": false
   }
 }
