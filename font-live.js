@@ -17,7 +17,7 @@
     + '#settings .st-font:hover{border-color:var(--accent,#3b82f6);}'
     + '#settings .st-font.on{border-color:var(--accent,#3b82f6);box-shadow:inset 0 0 0 1px var(--accent,#3b82f6);}'
     + '#settings .st-font .n{display:block;font-size:12px;color:var(--text-secondary,#6b7280);margin-bottom:7px;letter-spacing:.3px;}'
-    + '#settings .st-font .s{display:block;font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
+    + '#settings .st-font .s{display:block;font-size:18px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
     + '#settings .st-font.dead{opacity:.55;}'
     + '#settings .st-font.dead .n::after{content:" · 没加载出来";color:#b45309;}'
     + '#settings .st-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}'
@@ -63,7 +63,7 @@
     l1.textContent = name;
     var l2 = document.createElement('span');
     l2.className = 's';
-    l2.textContent = '潮汐 The Slow Tide 0123';
+    l2.textContent = '潮汐 Aa 0123 浪';
     if (fam) l2.style.fontFamily = fam + ',' + fb;
     b.appendChild(l1);
     b.appendChild(l2);
@@ -141,7 +141,7 @@
     };
     var timer = setTimeout(function () { finish(false); }, 9000);
     try {
-      Promise.resolve(document.fonts.load('16px "' + fam + '"', '潮汐 The Slow Tide 0123')).then(function (faces) {
+      Promise.resolve(document.fonts.load('16px "' + fam + '"', '潮汐 Aa 0123 浪')).then(function (faces) {
         clearTimeout(timer);
         finish(!!(faces && faces.length));
       }, function () {
