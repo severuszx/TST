@@ -75,6 +75,8 @@
       '#vote .lv-msg.bad{color:#d1524a}',
       '#vote .lv-skel{height:64px;border-radius:12px;background:rgba(128,128,128,.1)}',
       '.suggest-box .suggest-item{padding:9px 14px}',
+      '.suggest-box .sg-txt{flex:1}',
+      '.suggest-box .sg-kind{margin-left:8px;font-size:11px;line-height:1.5;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:0 4px;flex:none}',
       '.suggest-empty{padding:10px 12px;font-size:13px;opacity:.6}'
     ].join('');
     document.head.appendChild(s);

@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const LIVE_TAG = '/vote-live.js?v=20261219d';
+const LIVE_TAG = '/vote-live.js?v=20261219e';
 
 function injectLive(html) {
   if (html.indexOf('/vote-live.js') >= 0) return html;
