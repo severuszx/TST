@@ -18,6 +18,7 @@
     { name: '发奖与公示', from: 16, to: 18 }
   ];
   var st = { tab: 'intro', me: '', admin: false };
+  var origSwitch = window.switchPage;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -133,29 +134,29 @@
   }
 
   function go(pid) {
-    var prev = (typeof window.switchPage === 'function') ? window.switchPage : null;
-    if (prev) prev(pid);
-    else {
+    if (typeof origSwitch === 'function') {
+      try { origSwitch(pid); } catch (e) {}
+    } else {
       Array.prototype.forEach.call(document.querySelectorAll('.page'), function (p) { p.classList.remove('active'); });
       root.classList.add('active');
     }
     Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (b) { b.classList.toggle('active', b.getAttribute('data-nav') === pid); });
     if (pid === 'expo') {
+      root.classList.add('active');
       document.title = '机械博览会 - The Slow Tide';
       var mm = document.getElementById('navMore');
       if (mm) mm.classList.remove('open');
-      if (location.hash !== '#expo') {
+      if (location.hash.indexOf('#expo') !== 0) {
         try { history.replaceState(null, '', '#expo'); } catch (e) { location.hash = 'expo'; }
       }
       paintStage();
       show(st.tab);
     } else {
       root.classList.remove('active');
-      if (location.hash === '#expo') { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+      if (location.hash.indexOf('#expo') === 0) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
     }
   }
 
-  var origSwitch = window.switchPage;
   if (typeof origSwitch === 'function') {
     window.switchPage = function (pid) {
       root.classList.remove('active');
@@ -492,13 +493,13 @@
     nav();
     paintStage();
     identity();
-    if (location.hash === '#expo') go('expo');
+    if (location.hash.indexOf('#expo') === 0) go('expo');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   setTimeout(boot, 900);
   window.addEventListener('hashchange', function () {
-    if (location.hash === '#expo') go('expo');
+    if (location.hash.indexOf('#expo') === 0) go('expo');
   });
 })();
