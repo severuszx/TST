@@ -19,7 +19,7 @@
     + '#expoPromo{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,18,.52);backdrop-filter:blur(3px)}'
     + '#expoPromo[hidden]{display:none}'
     + '#expoPromo .ep-card{position:relative;width:100%;max-width:392px;max-height:92vh;overflow:auto;background:#F8FAF8;color:#182522;border:1px solid rgba(24,37,34,.14);border-radius:14px;box-shadow:0 24px 64px rgba(8,18,16,.34)}'
-    + '#expoPromo .ep-poster{display:block;width:100%;height:auto;background:#0f1f1c}'
+    + '#expoPromo .ep-poster{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0f1f1c}'
     + '#expoPromo .ep-body{padding:18px 20px 20px}'
     + '#expoPromo .ep-kicker{font-size:11px;letter-spacing:.14em;color:#69766F;margin:0 0 8px}'
     + '#expoPromo h3{margin:0 0 10px;font-size:20px;line-height:1.3}'
@@ -63,13 +63,13 @@
     wrap.innerHTML = ''
       + '<div class="ep-card">'
       + '<button class="ep-x" type="button" aria-label="关闭">&times;</button>'
-      + '<img class="ep-poster" alt="机械博览会海报" src="https://aka.doubaocdn.com/s/3qNriFHR5M">'
+      + '<img class="ep-poster" alt="机械博览会" width="1200" height="675" src="/expo-poster.svg">'
       + '<div class="ep-body">'
       + '<p class="ep-kicker">TST 山头 · 网易基岩版</p>'
       + '<h3>机械博览会</h3>'
       + '<div class="ep-facts"><span>仅限机械动力作品</span><span>投稿 12-21 至 12-25</span><span>投票 12-28 起</span></div>'
-      + '<p class="ep-desc">自动化产线、传动结构、列车轨道、载具飞行器与实用机器均可投稿。投稿、审核、展示与投票在官网完成。</p>'
-      + '<div class="ep-acts"><a class="ep-go" href="/?p=expo">进入活动页</a><button class="ep-later" type="button">稍后</button></div>'
+      + '<p class="ep-desc">自动化产线、传动结构、列车轨道、载具飞行器与实用机器均可投稿。投稿、审核、展示与投票全部在官网完成。</p>'
+      + '<div class="ep-acts"><a class="ep-go" href="/?p=expo">进入活动页</a><button class="ep-later" type="button">关闭</button></div>'
       + '</div></div>';
     document.body.appendChild(wrap);
 
@@ -77,7 +77,7 @@
     img.addEventListener('error', function () { img.style.display = 'none'; });
     wrap.querySelector('.ep-x').addEventListener('click', close);
     wrap.querySelector('.ep-later').addEventListener('click', close);
-    wrap.querySelector('.ep-go').addEventListener('click', mark);
+    wrap.querySelector('.ep-go').addEventListener('click', function () { mark(); });
     wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
