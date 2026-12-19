@@ -34,7 +34,7 @@ export async function onRequest(context) {
     const html = injectFont(injectLive(fixCopy(await res.text())));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
-    headers.set('etag');
+    headers.delete('etag');
     headers.set('content-type', 'text/html; charset=utf-8');
     return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
   } catch (e) {
