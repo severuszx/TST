@@ -219,6 +219,7 @@
         var l = document.createElement('link');
         l.rel = 'stylesheet';
         l.href = href;
+        l.setAttribute('data-tstpreview', f.id);
         l.onload = function () { if (tiles[f.id]) tiles[f.id].classList.remove('dead'); setTimeout(step, 40); };
         l.onerror = function () { if (l.parentNode) l.parentNode.removeChild(l); next(); };
         document.head.appendChild(l);
