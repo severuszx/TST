@@ -1,8 +1,8 @@
 import { fixCopy } from './_copy_fix.js';
 
 const LIVE_TAG = '/vote-live.js?v=20261219e';
-const FONT_HEAD = '<script src="/font-state.js?v=20261219a"></script>';
-const FONT_BODY = '<script src="/font-live.js?v=20261219a"></script>\n';
+const FONT_HEAD = '<script src="/font-state.js?v=20261219b"></script>';
+const FONT_BODY = '<script src="/font-live.js?v=20261219b"></script>\n';
 
 function injectLive(html) {
   if (html.indexOf('/vote-live.js') >= 0) return html;

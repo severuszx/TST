@@ -12,6 +12,12 @@
       css: 'https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5.0.0/index.css' },
     { id: 'mashan', name: '马善政楷书', fam: '"Ma Shan Zheng"', fb: '"Kaiti SC",KaiTi,serif',
       css: 'https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.0.0/index.css' },
+    { id: 'qingke', name: '站酷庆科黄油体', fam: '"ZCOOL QingKe HuangYou"', fb: '"PingFang SC","Microsoft YaHei",sans-serif',
+      css: 'https://cdn.jsdelivr.net/npm/@fontsource/zcool-qingke-huangyou@5.0.0/index.css' },
+    { id: 'xiaowei', name: '站酷小薇', fam: '"ZCOOL XiaoWei"', fb: '"Songti SC",SimSun,serif',
+      css: 'https://cdn.jsdelivr.net/npm/@fontsource/zcool-xiaowei@5.0.0/index.css' },
+    { id: 'longcang', name: '龙藏体', fam: '"Long Cang"', fb: '"Kaiti SC",KaiTi,serif',
+      css: 'https://cdn.jsdelivr.net/npm/@fontsource/long-cang@5.0.0/index.css' },
     { id: 'kai', name: '本机楷体', fam: 'KaiTi,STKaiti,"Kaiti SC"', fb: 'serif', css: '' }
   ];
 
