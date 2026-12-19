@@ -190,6 +190,10 @@
   idle();
 
   function show(on) {
+    if (on) {
+      var act = document.querySelectorAll('.page.active');
+      for (var i = 0; i < act.length; i++) if (act[i] !== sec) act[i].classList.remove('active');
+    }
     sec.classList.toggle('active', on);
     if (on) {
       document.title = '设置 - The Slow Tide';
@@ -206,10 +210,26 @@
 
   window.addEventListener('hashchange', sync);
 
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-nav]');
-    if (b && b.getAttribute('data-nav') !== 'settings') show(false);
-  }, true);
+  /* switchPage 的 pages 是启动时抓的静态列表，不含本页，所以包一层补上显隐与标题 */
+  if (typeof window.switchPage === 'function' && !window.__stHooked) {
+    var origSwitch = window.switchPage;
+    window.__stHooked = 1;
+    window.switchPage = function (pid) {
+      var r = origSwitch.apply(this, arguments);
+      show(pid === 'settings');
+      return r;
+    };
+  }
+
+  /* 兜底：任何一次切页后若设置页仍挂着 active，而别页已接管，就撤掉自己 */
+  var mo = new MutationObserver(function () {
+    if (!sec.classList.contains('active')) return;
+    var others = document.querySelectorAll('.page.active');
+    for (var i = 0; i < others.length; i++) {
+      if (others[i] !== sec) { show(false); return; }
+    }
+  });
+  mo.observe(main, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
   var mm = document.getElementById('moreMenu');
   if (mm && !mm.querySelector('[data-nav="settings"]')) {
@@ -221,22 +241,11 @@
     mm.appendChild(nb);
   }
 
-  var dr = document.querySelector('#tstDrawer .list');
-  if (dr && !dr.querySelector('[data-settings]')) {
-    var db = document.createElement('button');
-    db.type = 'button';
-    db.setAttribute('data-settings', '1');
-    db.textContent = '设置';
-    db.addEventListener('click', function () {
-      var drawer = document.getElementById('tstDrawer');
-      if (drawer) drawer.classList.remove('open');
-      show(true);
-    });
-    dr.appendChild(db);
-  }
+  /* 抽屉里的「设置」由站点在 DOMContentLoaded 时扫描 #moreMenu 自动生成 */
 
   sync();
 
+  /* 从「我的」页也能进设置 */
   var quick = document.querySelector('#profile .pf-actions');
   if (quick && !document.getElementById('stQuick')) {
     var q = document.createElement('button');
