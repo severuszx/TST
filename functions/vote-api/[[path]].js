@@ -18,106 +18,26 @@ const MULTI = { mod: 10 };
 
 const SEED = [
   {
-    id: 'srvopen',
-    title: '要不要开一个新服？',
-    days: 7,
-    sort: -3,
-    note: '现在的服照常开着，这题问的是另起一台网易基岩版新服。先答这题，下面两题是开的话选哪种。',
-    opts: [
-      { oid: 'yes', label: '要开', sub: '再起一台，人多就分流' },
-      { oid: 'no', label: '先别开', sub: '现在这台够用，先把内容做好' },
-    ],
-  },
-  {
-    id: 'srvtype',
-    title: '新服开山头还是租聘服？',
-    days: 7,
-    sort: -2,
-    note: '山头是自己搭、机器自己出，改配置没人拦你；租聘是买现成的、按月付、出问题找客服。后面数字是同时在线人数，直接连规模一起选。',
-    opts: [
-      { oid: 's4', label: '山头 · 4 人', sub: '自己搭，小而安静' },
-      { oid: 's12', label: '山头 · 12 人', sub: '自己搭，熟人小圈子' },
-      { oid: 's40', label: '山头 · 40 人', sub: '自己搭，撑得起活动' },
-      { oid: 'r10', label: '租聘 · 10 人', sub: '买现成，省心' },
-      { oid: 'r20', label: '租聘 · 20 人', sub: '买现成，够日常' },
-      { oid: 'r40', label: '租聘 · 40 人', sub: '买现成，撑得起活动' },
-    ],
-  },
-  {
-    id: 'srvmode',
-    title: '新服想玩什么？',
-    days: 7,
-    sort: -1,
-    note: '都是网易基岩版。下面没有你想要的，就自己投一个，写清玩法名和一句话规则，别只写「随便」。',
-    opts: [
-      { oid: 'g1', label: '纯生存', sub: '原版，慢慢玩' },
-      { oid: 'g2', label: '无规则', sub: 'PVP、抄家都放开' },
-      { oid: 'g3', label: '半规则模组服', sub: '装模组，禁恶意破坏' },
-      { oid: 'g4', label: '生电服', sub: '红石机器为主' },
-      { oid: 'g5', label: '建筑服', sub: '一起造，不打架' },
-    ],
-  },
-  {
-    id: 'mod',
-    title: '新服要加什么模组？',
-    days: 7,
-    sort: -4,
-    note: '多选，最多勾 10 个，勾错了再点一下就取消。表里没看到的，自己传一个上来，每人限一个，传完也能被人投。',
-    opts: MOD_SEED,
-  },
-  {
-    id: 'look',
-    title: '官网看板娘用哪个形象？',
+    id: 'act',
+    title: '你更希望服务器开展什么样的活动？',
     days: 14,
-    sort: 1,
-    note: '十个人设都画好了，点开可以看大图。选一个你最想让她站在官网右下角、点开就能聊天的。',
-    opts: [
-      { oid: 'i1', label: '寄居蟹少女', sub: '背着壳到处跑', img: 'https://aka.doubaocdn.com/s/TZ6VmMw1BO' },
-      { oid: 'i2', label: '鲸鱼睡袋', sub: '圆滚滚一只', img: 'https://aka.doubaocdn.com/s/UmLmmUhpqy' },
-      { oid: 'i3', label: '灯塔看守', sub: '提灯照夜海', img: 'https://aka.doubaocdn.com/s/IWUUVcJWdH' },
-      { oid: 'i4', label: '水母少女', sub: '半透明伞帽', img: 'https://aka.doubaocdn.com/s/b3NZ2un19I' },
-      { oid: 'i5', label: '珊瑚小妖', sub: '拎只小海星', img: 'https://aka.doubaocdn.com/s/p9P9vpaZVb' },
-      { oid: 'i6', label: '海豹耳娘', sub: '毛绒外套', img: 'https://aka.doubaocdn.com/s/5YyeJ2nUzl' },
-      { oid: 'i7', label: '潮汐巫女', sub: '和风纸垂', img: 'https://aka.doubaocdn.com/s/5ohU3HDJVj' },
-      { oid: 'i8', label: '深海灯笼', sub: '头顶小灯', img: 'https://aka.doubaocdn.com/s/Q6AN7o6CHL' },
-      { oid: 'i9', label: '灯塔猫娘', sub: '船锚尾巴', img: 'https://aka.doubaocdn.com/s/AxJ32GottR' },
-      { oid: 'i10', label: '方块精灵', sub: '草方块帽', img: 'https://aka.doubaocdn.com/s/4hSkc4VSzT' },
-    ],
-  },
-  {
-    id: 'name',
-    title: '她叫什么名字？',
-    days: 14,
-    sort: 2,
-    note: '选一个顺口的。都觉得不合适，下面能自己投一个。',
-    opts: [
-      { oid: 'n1', label: '汐汐', sub: '叠字，好叫' },
-      { oid: 'n2', label: '小潮', sub: '' },
-      { oid: 'n3', label: '阿汐', sub: '' },
-      { oid: 'n4', label: '潮音', sub: '' },
-      { oid: 'n5', label: '沫沫', sub: '' },
-      { oid: 'n6', label: '浪白', sub: '' },
-      { oid: 'n7', label: '海盐', sub: '' },
-      { oid: 'n8', label: '小慢', sub: 'The Slow Tide' },
-      { oid: 'n9', label: '潮生', sub: '' },
-      { oid: 'n10', label: '贝壳', sub: '' },
-    ],
-  },
-  {
-    id: 'anim',
-    title: '新版注册动画用哪套？',
-    days: 7,
     sort: 0,
-    note: '看完再投，票最高的先做进服务器。',
+    note: '单选，一人一票。票数最高的活动先排期，排期前在公告里给时间。选错了可以改投，改投后原记录被覆盖。',
     opts: [
-      { oid: 'bv1', label: '第一个', sub: '', link: 'BV1f3qUBfE8z' },
-      { oid: 'bv2', label: '第二个', sub: '', link: 'BV1pz4y1E7Up' },
-      { oid: 'bv3', label: '第三个', sub: '', link: 'BV1eBCKYWEbf' },
-      { oid: 'bv4', label: '第四个', sub: '', link: 'BV1mm3vz4E4P' },
-      { oid: 'bv5', label: '第五个', sub: '', link: 'BV1KD8568EzQ' },
+      { oid: 'build', label: '限时建筑赛', sub: '给主题和 72 小时，成品搬进主城展出' },
+      { oid: 'tech', label: '生电红石赛', sub: '比机器效率，成品留在公共区给全服跑' },
+      { oid: 'pvp', label: 'PVP 竞技场', sub: '分组淘汰，统一发装备，禁带自己东西' },
+      { oid: 'parkour', label: '跑酷计时赛', sub: '专用地图，按最快通关时间排名' },
+      { oid: 'survive', label: '极限生存挑战', sub: '空岛或困难开局，限时活到最后' },
+      { oid: 'dungeon', label: '组队副本', sub: '刷 Boss 掉装备，按队伍结算奖励' },
+      { oid: 'festival', label: '节日集市', sub: '摆摊交易、钓鱼比赛、小游戏串场' },
+      { oid: 'photo', label: '建筑巡礼摄影', sub: '打卡服内景点，评最佳截图' },
     ],
   },
 ];
+
+// 只放这一个投票：其余历史投票不再出现在接口里，票数留在库里不删
+const VISIBLE = ['act'];
 
 const ORD = ['第一个', '第二个', '第三个', '第四个', '第五个', '第六个'];
 const ANIM_NOTE = '看完再投，票最高的先做进服务器。';
@@ -235,7 +155,9 @@ async function loadPolls(db, nick) {
     pickOf[r.poll].push(r.oid);
   });
 
-  return ((polls && polls.results) || []).map(function (p) {
+  return ((polls && polls.results) || []).filter(function (p) {
+    return VISIBLE.indexOf(p.id) >= 0;
+  }).map(function (p) {
     const multi = MULTI[p.id] || 0;
     let total = 0;
     const items = ((opts && opts.results) || []).filter(function (o) { return o.poll === p.id; }).map(function (o) {
@@ -403,6 +325,9 @@ export async function onRequestPost(context) {
     if (!already) {
       await db.prepare('INSERT OR IGNORE INTO vote_ballot (poll,nick,oid,ts) VALUES (?,?,?,?)')
         .bind(poll, nick, oid, nowSec()).run();
+    } else if (body.change) {
+      await db.prepare('UPDATE vote_ballot SET oid=?, ts=? WHERE poll=? AND nick=?')
+        .bind(oid, nowSec(), poll, nick).run();
     }
     const polls = await loadPolls(db, nick);
     const cur = polls.filter(function (x) { return x.id === poll; })[0] || null;
