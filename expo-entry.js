@@ -1,8 +1,8 @@
-/* 导航入口与赛事页卡片：把机械博览会挂到「更多」菜单与赛事页，避免改动 index.html 本体 */
+/* 赛事页卡片：把机械博览会挂进「赛事活动」页，页面本体由 expo-page.js 注入 */
 (function () {
   'use strict';
 
-  var URL = '/expo';
+  var URL = '/#expo';
   var START = new Date('2026-12-20T00:00:00+08:00').getTime();
 
   function dayNo() {
@@ -17,27 +17,6 @@
     if (n === 15) return { text: '统计结算', tone: 'on' };
     if (n <= 18) return { text: '发奖与公示', tone: 'on' };
     return { text: '已结束', tone: 'off' };
-  }
-
-  function menu() {
-    var mm = document.getElementById('moreMenu');
-    if (mm && !mm.querySelector('[data-nav="expo"]')) {
-      var a = document.createElement('a');
-      a.className = 'nav-link';
-      a.setAttribute('data-nav', 'expo');
-      a.href = URL;
-      a.textContent = '机械博览会';
-      mm.appendChild(a);
-    }
-    var drawer = document.querySelector('#tstDrawer .list');
-    if (drawer && !drawer.querySelector('[data-nav="expo"]')) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('data-nav', 'expo');
-      b.textContent = '机械博览会';
-      b.onclick = function () { location.href = URL; };
-      drawer.appendChild(b);
-    }
   }
 
   function eventCard() {
@@ -73,7 +52,6 @@
   }
 
   function run() {
-    menu();
     eventCard();
   }
 
