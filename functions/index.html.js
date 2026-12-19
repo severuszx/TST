@@ -1,13 +1,15 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261219g';
+const V = '20261219h';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const FONT_HEAD = '<script src="/content-fallback.js?v=' + V + '"></script>\n'
   + '<script src="/font-state.js?v=' + V + '"></script>';
 const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/settings-search.js?v=' + V + '"></script>\n'
   + '<script src="/settings-privacy.js?v=' + V + '"></script>\n'
-  + '<script src="/expo-entry.js?v=' + V + '"></script>\n';
+  + '<script src="/expo-page.js?v=' + V + '"></script>\n'
+  + '<script src="/expo-entry.js?v=' + V + '"></script>\n'
+  + '<script src="/event-fix.js?v=' + V + '"></script>\n';
 
 function injectLive(html) {
   if (html.indexOf('/vote-live.js') >= 0) return html;
