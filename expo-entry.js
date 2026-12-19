@@ -9,7 +9,7 @@
     return Math.floor((Date.now() - START) / 86400000) + 1;
   }
   function phase(n) {
-    if (n < 1) return { text: '尚未开始', tone: 'off' };
+    if (n < 1) return { text: '预热公告', tone: 'on' };
     if (n === 1) return { text: '预热公告', tone: 'on' };
     if (n <= 6) return { text: '投稿进行中', tone: 'on' };
     if (n <= 8) return { text: '审核与实地核查', tone: 'on' };
@@ -48,7 +48,7 @@
     var n = dayNo();
     var ph = phase(n);
     var tail = n < 1
-      ? '活动自 2026 年 12 月 20 日起进入预热阶段，投稿入口同日开放。'
+      ? '活动第 1 天为 2026 年 12 月 20 日，阶段为「预热公告」，投稿入口同日开放。'
       : (n > 18 ? '活动已结束，作品与获奖名单保留在活动页。' : '当前进度：活动第 ' + n + ' 天，阶段为「' + ph.text + '」。');
     var card = document.createElement('div');
     card.className = 'card';
