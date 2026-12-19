@@ -19,6 +19,23 @@
     }).then(function (r) { return r.json(); });
   }
 
+  function goto(pid) {
+    if (typeof window.switchPage === 'function') { window.switchPage(pid); return; }
+    if (location.hash === '#' + pid) {
+      try { window.dispatchEvent(new Event('hashchange')); } catch (e) {}
+      return;
+    }
+    location.hash = '#' + pid;
+  }
+
+  function sync() {
+    var on = location.hash === '#vote';
+    var sec = document.getElementById('vote');
+    if (sec) sec.classList.toggle('active', on);
+    var b = document.querySelector('.nav-link[data-nav="vote"]');
+    if (b) b.classList.toggle('active', on);
+  }
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 
   /* ---------------- 投票页 ---------------- */
@@ -35,8 +52,7 @@
 
   function css() {
     if (document.getElementById('tstLiveCss')) return;
-    var s = el('style');
-    s.id = 'tstLiveCss';
+    var s = el('style'); s.id = 'tstLiveCss';
     s.textContent = [
       '#vote .lv-wrap{max-width:860px;margin:0 auto;padding:8px 0 40px}',
       '#vote .lv-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}',
@@ -47,20 +63,21 @@
       '#vote .lv-opt{position:relative;display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid rgba(128,128,128,.28);border-radius:12px;background:transparent;cursor:pointer;overflow:hidden;color:inherit;font:inherit;transition:border-color .15s,background .15s}',
       '#vote .lv-opt:hover{border-color:rgba(128,128,128,.5)}',
       '#vote .lv-opt.on{border-color:currentColor;background:rgba(128,128,128,.06)}',
+      '#vote .lv-opt[disabled]{cursor:default;opacity:.92}',
       '#vote .lv-bar{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(128,128,128,.14);transition:width .35s ease}',
       '#vote .lv-in{position:relative;display:flex;align-items:center;gap:10px}',
       '#vote .lv-lb{font-size:15px;line-height:1.4;flex:1}',
-      '#vote .lv-sub{display:block;font-size:12px;opacity:.6;margin-top:3px;line-height:1.5}',
+      '#vote .lv-sub{font-size:12px;opacity:.6;margin-top:3px;line-height:1.5}',
       '#vote .lv-n{font-size:13px;font-variant-numeric:tabular-nums;opacity:.75;white-space:nowrap}',
       '#vote .lv-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}',
-      '#vote .lv-btn{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;padding:8px 20px;border-radius:10px;cursor:pointer;text-decoration:none}',
-      '#vote .lv-btn.pri{background:rgba(128,128,128,.18)}',
+      '#vote .lv-btn{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;padding:8px 20px;border-radius:10px;cursor:pointer}',
+      '#vote .lv-btn.pri{background:currentColor;color:#fff;filter:none}',
       '#vote .lv-btn[disabled]{opacity:.45;cursor:not-allowed}',
       '#vote .lv-msg{font-size:13px;line-height:1.6;margin-top:12px}',
       '#vote .lv-msg.bad{color:#d1524a}',
       '#vote .lv-skel{height:64px;border-radius:12px;background:rgba(128,128,128,.1)}',
-      '.suggest-box .sg-kind{margin-left:8px;font-size:11px;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:0 4px;flex:none}',
-      '.suggest-box .suggest-empty{padding:10px 14px;font-size:13px;opacity:.6}'
+      '.suggest-box .suggest-item{padding:9px 14px}',
+      '.suggest-empty{padding:10px 12px;font-size:13px;opacity:.6}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -90,7 +107,7 @@
 
   function paint() {
     var sec = document.getElementById('vote');
-    if (!sec || !sec.querySelector('#lvList')) return;
+    if (!sec) return;
     var p = state.poll;
     var list = sec.querySelector('#lvList');
     var foot = sec.querySelector('#lvFoot');
@@ -101,7 +118,6 @@
     if (!p) {
       sec.querySelector('#lvTitle').textContent = '投票暂不可用';
       sec.querySelector('#lvMeta').textContent = '';
-      sec.querySelector('#lvNote').hidden = true;
       list.innerHTML = '';
       foot.innerHTML = '';
       msg.className = 'lv-msg bad';
@@ -113,7 +129,7 @@
     var note = sec.querySelector('#lvNote');
     if (p.note) { note.textContent = p.note; note.hidden = false; }
     var meta = p.status === 'open'
-      ? (p.left ? '剩余 ' + p.left + ' 天' : '进行中') + ' · 已有 ' + p.total + ' 人投票'
+      ? (p.end_at ? '剩余 ' + p.left + ' 天' : '进行中') + ' · 已有 ' + p.total + ' 人投票'
       : '已结束 · 共 ' + p.total + ' 人投票';
     sec.querySelector('#lvMeta').textContent = meta;
 
@@ -127,12 +143,11 @@
       b.type = 'button';
       b.setAttribute('data-oid', o.oid);
       var pct = p.total ? Math.round(o.count * 100 / p.total) : 0;
-      var wide = p.mine || p.status !== 'open' ? Math.round(o.count * 100 / max) : 0;
-      b.innerHTML = '<span class="lv-bar" style="width:' + wide + '%"></span>' +
+      b.innerHTML = '<span class="lv-bar" style="width:' + (p.status === 'open' && !p.mine ? 0 : Math.round(o.count * 100 / max)) + '%"></span>' +
         '<span class="lv-in"><span class="lv-lb">' + esc(o.label) +
         (o.sub ? '<span class="lv-sub">' + esc(o.sub) + '</span>' : '') +
         (o.by ? '<span class="lv-sub">由 ' + esc(o.by) + ' 提交</span>' : '') +
-        '</span><span class="lv-n">' + (p.mine || p.status !== 'open' ? o.count + ' 票 ' + pct + '%' : '') + '</span></span>';
+        '</span><span class="lv-n">' + (p.status === 'open' && !p.mine ? '' : o.count + ' 票 ' + pct + '%') + '</span></span>';
       b.onclick = function () {
         if (p.status !== 'open') return;
         state.pick = o.oid;
@@ -147,6 +162,7 @@
     } else if (!tok()) {
       var a = el('a', 'lv-btn', '登录后投票');
       a.href = '/login?next=' + encodeURIComponent('/index.html%23vote');
+      a.style.textDecoration = 'none';
       foot.appendChild(a);
       if (p.total) msg.textContent = '当前 ' + p.total + ' 票，票数在登录后才计入。';
     } else {
@@ -159,25 +175,12 @@
         var t = el('span', 'lv-msg', '已投：' + mineLb + '。选择其他项可改投，改投后原记录被覆盖。');
         t.style.marginTop = '0';
         foot.appendChild(t);
-      } else if (p.total === 0) {
-        var t2 = el('span', 'lv-msg', '还没有人投票。');
+      } else if (p.opts.every(function (o) { return o.count === 0; })) {
+        var t2 = el('span', 'lv-msg', '还没有人提交。');
         t2.style.marginTop = '0';
         foot.appendChild(t2);
       }
     }
-  }
-
-  function labelOf(p, oid) {
-    for (var i = 0; i < p.opts.length; i++) if (p.opts[i].oid === oid) return p.opts[i].label;
-    return '';
-  }
-
-  function say(txt, bad) {
-    var sec = document.getElementById('vote');
-    var msg = sec && sec.querySelector('#lvMsg');
-    if (!msg) return;
-    msg.className = 'lv-msg' + (bad ? ' bad' : '');
-    msg.textContent = txt;
   }
 
   function submit(oid) {
@@ -187,19 +190,29 @@
     api('', { poll: state.poll.id, oid: oid, change: true }).then(function (d) {
       state.busy = false;
       if (!d || !d.ok) {
+        var sec = document.getElementById('vote');
+        var msg = sec && sec.querySelector('#lvMsg');
+        if (msg) { msg.className = 'lv-msg bad'; msg.textContent = ERR[d && d.error] || '提交失败，稍后重试。'; }
         paint();
-        say(ERR[d && d.error] || '提交失败，稍后重试。', true);
         return;
       }
       state.poll = d.poll || (d.polls && d.polls[0]) || state.poll;
       state.pick = state.poll.mine || oid;
       paint();
-      say('已记录：' + (labelOf(state.poll, state.pick) || state.pick) + '。', false);
+      var m2 = document.querySelector('#vote #lvMsg');
+      if (m2) m2.textContent = '已记录：' + (labelOf(state.poll, state.pick) || state.pick) + '。';
     }).catch(function () {
       state.busy = false;
       paint();
-      say('网络中断，票未写入，重试即可。', true);
+      var sec = document.getElementById('vote');
+      var msg = sec && sec.querySelector('#lvMsg');
+      if (msg) { msg.className = 'lv-msg bad'; msg.textContent = '网络中断，票未写入，重试即可。'; }
     });
+  }
+
+  function labelOf(p, oid) {
+    for (var i = 0; i < p.opts.length; i++) if (p.opts[i].oid === oid) return p.opts[i].label;
+    return '';
   }
 
   function load() {
@@ -231,26 +244,12 @@
     b.textContent = '投票';
     b.onclick = function () {
       if (b.dataset.href) { location.href = b.dataset.href; return; }
-      if (typeof window.switchPage === 'function') window.switchPage('vote');
-      document.querySelectorAll('.nav-link').forEach(function (x) { x.classList.toggle('active', x === b); });
-      if (location.hash !== '#vote') {
-        try { history.replaceState(null, '', '#vote'); } catch (e) {}
-      }
+      goto('vote');
+      b.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(function (x) { if (x !== b) x.classList.remove('active'); });
     };
     ev.parentNode.insertBefore(b, ev.nextSibling);
     if (location.hash === '#vote') b.onclick();
-  }
-
-  function wrapSwitch() {
-    var orig = window.switchPage;
-    if (typeof orig !== 'function' || orig.__lv) return;
-    var w = function (pid) {
-      orig.call(this, pid);
-      var sec = document.getElementById('vote');
-      if (sec) sec.classList.toggle('active', pid === 'vote');
-    };
-    w.__lv = true;
-    window.switchPage = w;
   }
 
   /* ---------------- 顶部搜索实时联想 ---------------- */
@@ -266,27 +265,13 @@
     function close() { box.innerHTML = ''; box.classList.remove('show'); items = []; act = -1; }
     function open() { box.classList.add('show'); }
 
-    function pick(it) {
-      var w = String(it.w || '');
-      close();
-      if (it.page) {
-        if (typeof window.switchPage === 'function') window.switchPage(it.page);
-        inp.value = '';
-        if (location.hash !== '#' + it.page) { try { history.replaceState(null, '', '#' + it.page); } catch (e) {} }
-        return;
-      }
-      if (it.href) { location.href = it.href; return; }
-      if (it.kind === '问句') { location.href = '/search?q=' + encodeURIComponent(w); return; }
-      inp.value = w;
-      if (typeof window.doGlobalSearch === 'function') window.doGlobalSearch(w);
-    }
-
     function render(q, list) {
       box.innerHTML = '';
       items = list || [];
       act = -1;
       if (!items.length) {
-        box.appendChild(el('div', 'suggest-empty', '无匹配项。回车搜索全文，或去站内搜索提问。'));
+        var e = el('div', 'suggest-empty', '没有匹配项。回车检索全文，或到站内搜索页提问。');
+        box.appendChild(e);
         open();
         return;
       }
@@ -297,7 +282,8 @@
         var low = String(it.w).toLowerCase(), ql = String(q).toLowerCase(), j = low.indexOf(ql);
         if (ql && j >= 0) {
           s.appendChild(document.createTextNode(it.w.slice(0, j)));
-          s.appendChild(el('mark', null, it.w.slice(j, j + ql.length)));
+          var m = el('mark', null, it.w.slice(j, j + ql.length));
+          s.appendChild(m);
           s.appendChild(document.createTextNode(it.w.slice(j + ql.length)));
         } else s.textContent = it.w;
         d.appendChild(s);
@@ -309,10 +295,30 @@
       open();
     }
 
+    function submitSearch(w) {
+      if (typeof window.doGlobalSearch === 'function') { window.doGlobalSearch(w); return; }
+      var btn = document.getElementById('globalSearchBtn');
+      if (btn) btn.click();
+    }
+
+    function pick(it) {
+      var w = String(it.w || '');
+      close();
+      if (it.page) {
+        inp.value = '';
+        goto(it.page);
+        return;
+      }
+      if (it.href) { location.href = it.href; return; }
+      if (it.kind === '问句') { location.href = '/search?q=' + encodeURIComponent(w); return; }
+      inp.value = w;
+      submitSearch(w);
+    }
+
     function ask(q) {
       q = String(q || '').trim();
       var my = ++seq;
-      if (!q) { close(); return; }
+      if (q.length < 1) { close(); return; }
       fetch('/api/suggest?q=' + encodeURIComponent(q), { cache: 'no-store', credentials: 'omit' })
         .then(function (r) { return r.json(); })
         .then(function (d) {
@@ -341,7 +347,7 @@
       if (e.key === 'Enter') {
         if (act >= 0 && items[act]) { e.preventDefault(); pick(items[act]); return; }
         close();
-        if (typeof window.doGlobalSearch === 'function') window.doGlobalSearch(inp.value);
+        submitSearch(inp.value);
       }
     });
     document.addEventListener('click', function (e) {
@@ -351,19 +357,14 @@
 
   function boot() {
     css();
-    wrapSwitch();
     load();
     nav();
     search();
+    sync();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.addEventListener('hashchange', function () {
-    if (location.hash !== '#vote') return;
-    if (typeof window.switchPage === 'function') window.switchPage('vote');
-    var b = document.querySelector('.nav-link[data-nav="vote"]');
-    if (b) document.querySelectorAll('.nav-link').forEach(function (x) { x.classList.toggle('active', x === b); });
-  });
+  window.addEventListener('hashchange', function () { sync(); });
 })();
