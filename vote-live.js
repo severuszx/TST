@@ -32,8 +32,6 @@
     var on = location.hash === '#vote';
     var sec = document.getElementById('vote');
     if (sec) sec.classList.toggle('active', on);
-    var b = document.querySelector('.nav-link[data-nav="vote"]');
-    if (b) b.classList.toggle('active', on);
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -233,23 +231,46 @@
   }
 
   /* ---------------- 导航 ---------------- */
+  function mark() {
+    var n = document.querySelector('.nav-link[data-nav="vote"]');
+    if (!n) return;
+    document.querySelectorAll('.nav-link').forEach(function (x) { if (x !== n) x.classList.remove('active'); });
+    n.classList.add('active');
+  }
+
   function nav() {
     if (document.querySelector('.nav-link[data-nav="vote"]')) return;
-    var ev = document.querySelector('.nav-link[data-nav="event"]');
-    if (!ev || !ev.parentNode) return;
+    var main = document.querySelector('.main-nav');
+    if (!main) return;
     var b = document.createElement('button');
     b.className = 'nav-link';
     b.setAttribute('data-nav', 'vote');
     b.type = 'button';
     b.textContent = '投票';
     b.onclick = function () {
-      if (b.dataset.href) { location.href = b.dataset.href; return; }
       goto('vote');
-      b.classList.add('active');
-      document.querySelectorAll('.nav-link').forEach(function (x) { if (x !== b) x.classList.remove('active'); });
+      mark();
+      setTimeout(mark, 60);
+      setTimeout(mark, 220);
     };
-    ev.parentNode.insertBefore(b, ev.nextSibling);
-    if (location.hash === '#vote') b.onclick();
+    var more = document.getElementById('navMore');
+    if (more && more.parentNode === main) main.insertBefore(b, more);
+    else main.appendChild(b);
+
+    var list = document.querySelector('#tstDrawer .list');
+    if (list && !list.querySelector('[data-lv="vote"]')) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.textContent = '投票';
+      d.setAttribute('data-lv', 'vote');
+      d.onclick = function () {
+        var dr = document.getElementById('tstDrawer');
+        if (dr) dr.classList.remove('open');
+        b.click();
+      };
+      list.insertBefore(d, list.firstChild);
+    }
+    if (location.hash === '#vote') { goto('vote'); mark(); }
   }
 
   /* ---------------- 顶部搜索实时联想 ---------------- */
