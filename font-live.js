@@ -54,7 +54,7 @@
     + '    <h3>外观</h3>'
     + '    <p class="st-note">主题、缩放与开关均保存在本机，下次打开直接生效。</p>'
     + '    <div class="st-row"><span class="k">主题</span>'
-    + '      <span class="st-seg" id="stTheme"><button type="button" data-v="light">浅色</button><button type="button" data-v="dark">深色</button><button type="button" data-v="glass">液态玻璃</button></span>'
+    + '      <span class="st-seg" id="stTheme"><button type="button" data-v="light">浅色</button><button type="button" data-v="dark">深色</button><button type="button" data-v="auto">跟随系统</button></span>'
     + '    </div>'
     + '    <div class="st-row"><span class="k">界面缩放</span>'
     + '      <span class="st-seg" id="stZoom"><button type="button" data-v="100">100%</button><button type="button" data-v="110">110%</button><button type="button" data-v="125">125%</button></span>'
