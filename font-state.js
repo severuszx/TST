@@ -64,11 +64,22 @@
     zs.textContent = (n === 100) ? '' : 'body{zoom:' + (n / 100) + ';}';
   }
 
+  function systemDark() {
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+  }
+
+  /* 取值：light / dark / auto。液态玻璃在站内呈现异常，统一回落浅色 */
+  function resolveTheme(v) {
+    if (v === 'auto') return systemDark() ? 'dark' : 'light';
+    if (v === 'dark') return 'dark';
+    return 'light';
+  }
+
   function applyTheme(mode) {
-    if (mode !== 'dark' && mode !== 'glass') mode = 'light';
-    document.documentElement.setAttribute('data-theme', mode);
+    var real = resolveTheme(mode);
+    document.documentElement.setAttribute('data-theme', real);
     try {
-      var c = mode === 'dark' ? '#0f172a' : '#f3f5f8';
+      var c = real === 'dark' ? '#0f172a' : '#f3f5f8';
       var metas = document.querySelectorAll('meta[name="theme-color"]');
       for (var i = 0; i < metas.length; i++) { metas[i].setAttribute('content', c); metas[i].removeAttribute('media'); }
     } catch (e) {}
@@ -119,8 +130,15 @@
 
   window.TST_pref = {
     get: ls,
-    theme: function () { return document.documentElement.getAttribute('data-theme') || 'light'; },
-    setTheme: function (mode) { put(K_THEME, mode); applyTheme(mode); },
+    theme: function () {
+      var v = ls(K_THEME, 'light');
+      return (v === 'dark' || v === 'auto') ? v : 'light';
+    },
+    setTheme: function (mode) {
+      if (mode !== 'dark' && mode !== 'auto') mode = 'light';
+      put(K_THEME, mode);
+      applyTheme(mode);
+    },
     zoom: function () { return ls(K_ZOOM, '100'); },
     setZoom: function (v) { put(K_ZOOM, String(v)); applyZoom(v); },
     motion: function () { return document.documentElement.getAttribute('data-motion') || 'full'; },
@@ -143,8 +161,9 @@
     }
   };
 
-  var theme = ls(K_THEME, 'light');
-  applyTheme(theme === 'glass' || theme === 'dark' ? theme : 'light');
+  var stored = ls(K_THEME, 'light');
+  if (stored === 'glass') { stored = 'light'; put(K_THEME, 'light'); }
+  applyTheme(stored);
   document.documentElement.setAttribute('data-motion', ls(K_MOTION, 'full') === 'reduce' ? 'reduce' : 'full');
   document.documentElement.setAttribute('data-bar', ls(K_BAR, 'on') === 'off' ? 'off' : 'on');
   applyZoom(ls(K_ZOOM, '100'));
@@ -155,10 +174,13 @@
     attachCss(savedFont, function () {});
   }
 
-  /* 站点自带的主题初始化只认浅色与深色，此处补回液态玻璃 */
-  if (theme === 'glass') {
-    setTimeout(function () {
-      if (ls(K_THEME, 'light') === 'glass') applyTheme('glass');
-    }, 0);
+  /* 站点自带的主题初始化只认浅色与深色，跟随系统需要在它之后重放一次 */
+  if (stored === 'auto') {
+    setTimeout(function () { applyTheme('auto'); }, 0);
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        if (ls(K_THEME, 'light') === 'auto') applyTheme('auto');
+      });
+    } catch (e) {}
   }
 })();
