@@ -28,15 +28,34 @@
 
   var items = [], act = -1, seq = 0, timer = null;
 
+  function pref(k, d) {
+    try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
+  }
+  function maxN() {
+    var n = parseInt(pref('tst-suggest-n', '8'), 10);
+    return (n >= 1 && n <= 20) ? n : 8;
+  }
+  function recent() {
+    try { return JSON.parse(localStorage.getItem('tst_search_recent') || '[]') || []; } catch (e) { return []; }
+  }
+
   function close() { box.innerHTML = ''; box.classList.remove('show'); items = []; act = -1; }
 
   function save(w) {
+    if (pref('tst-recent', 'on') === 'off') return;
     try {
       var k = 'tst_search_recent';
       var list = JSON.parse(localStorage.getItem(k) || '[]');
-      list = [w].concat(list.filter(function (x) { return x !== w; })).slice(0, 8);
+      list = [w].concat(list.filter(function (x) { return x !== w; })).slice(0, maxN());
       localStorage.setItem(k, JSON.stringify(list));
     } catch (e) {}
+  }
+
+  function renderRecent() {
+    if (pref('tst-recent', 'on') === 'off') { close(); return; }
+    var r = recent();
+    if (!r.length) { close(); return; }
+    render('', r.slice(0, maxN()).map(function (w) { return { w: w, kind: '最近' }; }));
   }
 
   function go(w) {
@@ -106,16 +125,23 @@
         if (list.length && typeof list[0] === 'string') {
           list = list.map(function (w) { return { w: w, kind: '' }; });
         }
-        render(v, list);
+        render(v, list.slice(0, maxN()));
       })
       .catch(function () { if (my === seq) close(); });
   }
 
+  function update() {
+    var v = String(q.value || '').trim();
+    if (!v) { renderRecent(); return; }
+    if (pref('tst-suggest', 'on') === 'off') { close(); return; }
+    ask(v);
+  }
+
   q.addEventListener('input', function () {
     clearTimeout(timer);
-    timer = setTimeout(function () { ask(q.value); }, 130);
+    timer = setTimeout(update, 130);
   });
-  q.addEventListener('focus', function () { if (q.value.trim()) ask(q.value); });
+  q.addEventListener('focus', function () { update(); });
 
   q.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { close(); return; }
