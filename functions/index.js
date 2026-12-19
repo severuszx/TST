@@ -1,6 +1,8 @@
 import { fixCopy } from './_copy_fix.js';
 
 const LIVE_TAG = '/vote-live.js?v=20261219e';
+const FONT_HEAD = '<script src="/font-state.js?v=20261219a"></script>';
+const FONT_BODY = '<script src="/font-live.js?v=20261219a"></script>\n';
 
 function injectLive(html) {
   if (html.indexOf('/vote-live.js') >= 0) return html;
@@ -9,12 +11,25 @@ function injectLive(html) {
   return html.slice(0, i) + '<script src="' + LIVE_TAG + '"></script>\n' + html.slice(i);
 }
 
+function injectFont(html) {
+  if (html.indexOf('/font-state.js') >= 0) return html;
+  let out = html;
+  const m = /<head[^>]*>/i.exec(out);
+  if (m) {
+    const at = m.index + m[0].length;
+    out = out.slice(0, at) + FONT_HEAD + out.slice(at);
+  }
+  const b = out.lastIndexOf('</body>');
+  if (b >= 0) out = out.slice(0, b) + FONT_BODY + out.slice(b);
+  return out;
+}
+
 export async function onRequest(context) {
   const res = await context.next();
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('text/html')) return res;
   try {
-    const html = injectLive(fixCopy(await res.text()));
+    const html = injectFont(injectLive(fixCopy(await res.text())));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.delete('etag');
