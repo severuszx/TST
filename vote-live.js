@@ -65,7 +65,7 @@
       '#vote .lv-bar{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(128,128,128,.14);transition:width .35s ease}',
       '#vote .lv-in{position:relative;display:flex;align-items:center;gap:10px}',
       '#vote .lv-lb{font-size:15px;line-height:1.4;flex:1}',
-      '#vote .lv-sub{font-size:12px;opacity:.6;margin-top:3px;line-height:1.5}',
+      '#vote .lv-sub{display:block;font-size:12px;opacity:.6;margin-top:4px;line-height:1.5}',
       '#vote .lv-n{font-size:13px;font-variant-numeric:tabular-nums;opacity:.75;white-space:nowrap}',
       '#vote .lv-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}',
       '#vote .lv-btn{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;padding:8px 20px;border-radius:10px;cursor:pointer}',
