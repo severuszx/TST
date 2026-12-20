@@ -1,4 +1,4 @@
-/* 其他服务器栏目：站内渲染，导航项运行时插入「服务器」分组 */
+/* 其他服务器栏目：插入到页面容器内（紧接赛事活动页），不追加到 body 末尾 */
 (function () {
   'use strict';
   var TITLE = '其他服务器 - The Slow Tide';
@@ -43,7 +43,9 @@
       + '<button class="btn btn-primary" type="button" id="copyRealmCode">复制服号</button>'
       + '<a class="btn" href="' + REALMS + '" target="_blank" rel="noopener">打开 Realms 入口</a></div></div>'
       + '</div></div>';
-    document.body.appendChild(sec);
+    var anchor = document.getElementById('event') || document.querySelector('.page');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    else document.body.appendChild(sec);
     var cp = sec.querySelector('#copyRealmCode');
     if (cp) cp.addEventListener('click', function () {
       try {
@@ -84,10 +86,17 @@
     window.switchPage = function (pid) {
       var r = orig.apply(this, arguments);
       var sec = document.getElementById('servers');
-      if (sec && pid !== 'servers') sec.classList.remove('active');
+      if (sec) {
+        if (pid === 'servers') {
+          sec.classList.add('active');
+          document.title = TITLE;
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else {
+          sec.classList.remove('active');
+        }
+      }
       var nb = document.getElementById('navServers');
       if (nb) nb.classList.toggle('active', pid === 'servers');
-      if (pid === 'servers') document.title = TITLE;
       return r;
     };
   }
