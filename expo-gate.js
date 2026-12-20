@@ -13,6 +13,7 @@
   var API = '/api/expo/';
   var KEY_STORE = 'tst_expo_key';
   var TOKEN = (function () { try { return localStorage.getItem('tst_token') || ''; } catch (e) { return ''; } })();
+  var painting = false;
 
   function startMs() { return new Date(START + 'T00:00:00+08:00').getTime(); }
   function dayNo() { return Math.floor((Date.now() - startMs()) / 86400000) + 1; }
@@ -37,7 +38,6 @@
     if (next) out += ' · 距' + next.name + ' ' + (next.from - p.day) + ' 天（' + dateOf(next.from) + ' 起）';
     return out;
   }
-
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
@@ -55,16 +55,21 @@
   }
 
   function paintLive() {
+    if (painting) return;
     var strip = document.getElementById('expoStage');
     if (!strip) return;
-    var box = document.getElementById('expoLive');
-    if (!box) {
-      box = document.createElement('p');
-      box.id = 'expoLive';
-      box.style.cssText = 'font-size:12.5px;color:var(--text-secondary);margin:8px 0 0;';
-      strip.parentNode.insertBefore(box, strip.nextSibling);
-    }
-    box.textContent = phaseText() + '（按北京时间计算，跳零点自动进入下一阶段）';
+    painting = true;
+    try {
+      var box = document.getElementById('expoLive');
+      if (!box) {
+        box = document.createElement('p');
+        box.id = 'expoLive';
+        box.style.cssText = 'font-size:12.5px;color:var(--text-secondary);margin:8px 0 0;';
+        strip.parentNode.insertBefore(box, strip.nextSibling);
+      }
+      var txt = phaseText() + '（按北京时间计算，跳零点自动进入下一阶段）';
+      if (box.textContent !== txt) box.textContent = txt;
+    } finally { painting = false; }
   }
 
   function ensureTab() {
@@ -121,7 +126,7 @@
           return;
         }
         var list = d.list || [];
-        msg.textContent = '共 ' + list.length + ' 项。';
+        msg.textContent = '共 ' + list.length + ' 项。' + (d.who && d.who !== 'key' ? '审核人 ' + d.who : '');
         if (!list.length) { box.innerHTML = '<div class="card ecard"><p>该状态下没有作品。</p></div>'; return; }
         box.innerHTML = list.map(function (w) {
           var imgs = '';
@@ -183,31 +188,38 @@
   }
 
   function boot() {
-    if (document.getElementById('expoAdminTab')) { ensureTab(); paintLive(); }
-    var tabs = document.getElementById('expoTabs');
-    if (tabs && !tabs.getAttribute('data-gt')) {
-      tabs.setAttribute('data-gt', '1');
-      tabs.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-tab]');
-        if (!b || b.getAttribute('data-tab') !== 'admin') return;
-        e.stopPropagation();
-        e.preventDefault();
-        Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function (x) { x.classList.remove('active'); });
-        b.classList.add('active');
-        renderAdmin();
-      }, true);
-    }
-    var body = document.getElementById('expoBody');
-    if (body && !body.getAttribute('data-gt')) {
-      body.setAttribute('data-gt', '1');
-      body.addEventListener('click', gateVote, true);
-    }
-    var page = document.getElementById('expo');
-    if (page && !page.getAttribute('data-gt-watch')) {
-      page.setAttribute('data-gt-watch', '1');
-      new MutationObserver(function () { ensureTab(); paintLive(); }).observe(page, { childList: true, subtree: true });
-    }
-    setInterval(paintLive, 60000);
+    try {
+      if (document.getElementById('expoAdminTab')) { ensureTab(); paintLive(); }
+      var tabs = document.getElementById('expoTabs');
+      if (tabs && !tabs.getAttribute('data-gt')) {
+        tabs.setAttribute('data-gt', '1');
+        tabs.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-tab]');
+          if (!b || b.getAttribute('data-tab') !== 'admin') return;
+          e.stopPropagation();
+          e.preventDefault();
+          Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          renderAdmin();
+        }, true);
+      }
+      var body = document.getElementById('expoBody');
+      if (body && !body.getAttribute('data-gt')) {
+        body.setAttribute('data-gt', '1');
+        body.addEventListener('click', gateVote, true);
+      }
+      var page = document.getElementById('expo');
+      if (page && !page.getAttribute('data-gt-watch')) {
+        page.setAttribute('data-gt-watch', '1');
+        var busy = false;
+        new MutationObserver(function () {
+          if (busy) return;
+          busy = true;
+          setTimeout(function () { busy = false; ensureTab(); paintLive(); }, 120);
+        }).observe(page, { childList: true, subtree: true });
+      }
+      setInterval(paintLive, 60000);
+    } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
