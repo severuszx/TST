@@ -61,10 +61,6 @@ function out(r) {
   };
 }
 
-function esc(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 function mailBody(row) {
   const statusText = { adopted: '已采纳', done: '已处理完成', rejected: '未采纳', reviewing: '处理中' }[row.status] || '已处理';
   const reply = row.reply ? '<p style="margin:0 0 12px">处理说明：' + esc(row.reply) + '</p>' : '';
@@ -76,6 +72,9 @@ function mailBody(row) {
     + '<p style="margin:0 0 12px;color:#69766F">可在 <a href="https://theslowtide.pages.dev/?p=feedback" style="color:#182522">官网反馈页</a> 查看全部记录与状态。</p>'
     + '<p style="margin:16px 0 0;color:#69766F;font-size:13px">The Slow Tide · 此邮件由系统自动发送，无需回复。</p>'
     + '</div>';
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 async function sendMail(env, row) {
@@ -107,6 +106,12 @@ async function sendMail(env, row) {
 }
 
 export async function onRequest(context) {
+  try { return await run(context); } catch (e) {
+    return json({ ok: false, error: 'exception', msg: String((e && e.message) || e).slice(0, 300) }, 500, cors(context.request));
+  }
+}
+
+async function run(context) {
   const { request, env } = context;
   const DB = env && env.TST_DB;
   if (!DB) return json({ ok: false, error: 'no_db', msg: '数据库未连接，暂时无法读写反馈' }, 200, cors(request));
@@ -115,6 +120,7 @@ export async function onRequest(context) {
 
   try { await ensure(DB); } catch (e) { return json({ ok: false, error: 'db_error', msg: '反馈表初始化失败，请联系管理员' }, 200, cors(request)); }
 
+  /* ---------- 提交 ---------- */
   if (request.method === 'POST' && !op) {
     let b = {};
     try { b = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_json', msg: '提交内容格式不正确' }, 400, cors(request)); }
@@ -136,6 +142,7 @@ export async function onRequest(context) {
     return json({ ok: true, id: (ins.meta && ins.meta.last_row_id) || 0, status: 'pending', mail: email ? 'pending' : 'no_mail_addr' }, 200, cors(request));
   }
 
+  /* ---------- 我的反馈 ---------- */
   if (request.method === 'GET' && url.searchParams.get('mine')) {
     const me = await whoIs(request, env);
     if (!me.nick) return json({ ok: false, error: 'login_required', msg: '登录后才能查看自己的反馈' }, 401, cors(request));
@@ -143,11 +150,13 @@ export async function onRequest(context) {
     return json({ ok: true, list: ((r && r.results) || []).map(out), email: me.email ? me.email.replace(/^(.).*@/, '$1***@') : '' }, 200, cors(request));
   }
 
+  /* ---------- 公开反馈 ---------- */
   if (request.method === 'GET' && url.searchParams.get('list')) {
     const r = await DB.prepare("SELECT * FROM fb WHERE pub=1 AND status IN ('adopted','done') ORDER BY id DESC LIMIT 30").all();
     return json({ ok: true, list: ((r && r.results) || []).map(out) }, 200, cors(request));
   }
 
+  /* ---------- 后台：列表 ---------- */
   if (request.method === 'GET' && op === 'admin') {
     const me = await whoIs(request, env);
     if (!me.admin && !keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '当前账号没有反馈处理权限' }, 403, cors(request));
@@ -165,6 +174,7 @@ export async function onRequest(context) {
     return json({ ok: true, who: me.nick, admin: me.admin, counts: cnt, list: rows.map(out) }, 200, cors(request));
   }
 
+  /* ---------- 后台：处理 ---------- */
   if (request.method === 'POST' && (op === 'set' || op === 'resend')) {
     const me = await whoIs(request, env);
     if (!me.admin && !keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '当前账号没有反馈处理权限' }, 403, cors(request));
