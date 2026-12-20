@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261219l';
+const V = '20261219m';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const FONT_HEAD = '<script src="/content-fallback.js?v=' + V + '"></script>\n'
   + '<script src="/expo-enter.js?v=' + V + '"></script>\n'
@@ -9,6 +9,7 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/settings-search.js?v=' + V + '"></script>\n'
   + '<script src="/settings-privacy.js?v=' + V + '"></script>\n'
   + '<script src="/expo-page.js?v=' + V + '"></script>\n'
+  + '<script src="/expo-gate.js?v=' + V + '"></script>\n'
   + '<script src="/expo-entry.js?v=' + V + '"></script>\n'
   + '<script src="/expo-promo.js?v=' + V + '"></script>\n'
   + '<script src="/expo-hash-sync.js?v=' + V + '"></script>\n'
