@@ -1,4 +1,4 @@
-/* 博览会：阶段按真实时间推进；投稿审核统一在管理后台「机械博览会」中完成 */
+/* 博览会：阶段实时计算；不设独立导航，仅从「赛事活动」进入 */
 (function () {
   'use strict';
   var START = '2026-12-20';
@@ -34,6 +34,20 @@
     var next = PHASES[PHASES.indexOf(cur) + 1];
     if (next) out += ' · 距' + next.name + ' ' + (next.from - p.day) + ' 天（' + dateOf(next.from) + ' 起）';
     return out;
+  }
+
+  function stripNav() {
+    var nodes = document.querySelectorAll('.nav-link[data-nav="expo"], #moreMenu [data-nav="expo"]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
+    }
+    var drawer = document.getElementById('tstDrawer');
+    if (drawer) {
+      var bs = drawer.querySelectorAll('.list button');
+      for (var j = 0; j < bs.length; j++) {
+        if ((bs[j].textContent || '').trim() === '机械博览会') bs[j].parentNode.removeChild(bs[j]);
+      }
+    }
   }
 
   function paintLive() {
@@ -118,7 +132,9 @@
     } catch (e) {}
   }
 
+  stripNav();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  window.addEventListener('load', boot);
+  [300, 900, 1500, 2600, 4000].forEach(function (ms) { setTimeout(stripNav, ms); });
+  window.addEventListener('load', function () { boot(); stripNav(); });
 })();
