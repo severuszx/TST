@@ -42,8 +42,11 @@
   }
 
   function daysLeft() {
-    var end = new Date(EXPIRE + 'T23:59:59+08:00').getTime();
-    return Math.ceil((end - Date.now()) / 86400000);
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var parts = EXPIRE.split('-');
+    var end = Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return Math.round((end - today) / 86400000);
   }
   function expireText() {
     var d = daysLeft();

@@ -287,14 +287,13 @@
     var links = document.querySelectorAll('a[href*="theslowtidefk.pages.dev"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
-      var h = (a.getAttribute('href') || '').replace(/\/$/, '');
-      if (h !== 'https://theslowtidefk.pages.dev') continue;
-      if (!/反馈|申诉|问题/.test((a.textContent || '').trim())) continue;
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('/api/') >= 0) continue;
       a.setAttribute('href', '/?p=feedback');
       a.removeAttribute('target');
       a.removeAttribute('rel');
     }
-    var hosts = document.querySelectorAll('#privacy, #rule, #shopterms');
+    var hosts = document.querySelectorAll('#privacy, #rule, #shopterms, #help, #download');
     for (var j = 0; j < hosts.length; j++) {
       var walk = document.createTreeWalker(hosts[j], NodeFilter.SHOW_TEXT, null);
       var n;
