@@ -4,7 +4,8 @@
   var TITLE = '其他服务器 - The Slow Tide';
   var REALMS = 'https://mc.163.com/open/mc_realms/?realms=2702388110E';
   var CODE = '39739017';
-  var IDX = '其他服务器 亡者世界 整合包山头 Realms 邀请链接 生存租赁服 服号 39739017 网易版 运营方 到期时间 独立服务器';
+  var EXPIRE = '2027-01-20';
+  var IDX = '其他服务器 亡者世界 整合包山头 Realms 邀请链接 生存租赁服 服号 39739017 网易版 运营方 到期时间 独立服务器 第三方服务器';
 
   function toast(t) {
     if (typeof window.showToast === 'function') { window.showToast(t); return; }
@@ -40,24 +41,36 @@
     fallback();
   }
 
+  function daysLeft() {
+    var end = new Date(EXPIRE + 'T23:59:59+08:00').getTime();
+    return Math.ceil((end - Date.now()) / 86400000);
+  }
+  function expireText() {
+    var d = daysLeft();
+    if (d > 0) return EXPIRE + '（剩余 ' + d + ' 天）';
+    if (d === 0) return EXPIRE + '（今日到期）';
+    return '已于 ' + EXPIRE + ' 到期，是否续期以运营方公告为准';
+  }
+
   function build() {
-    if (document.getElementById('servers')) return;
-    var sec = document.createElement('section');
+    var sec = document.getElementById('servers');
+    if (sec) return;
+    sec = document.createElement('section');
     sec.id = 'servers';
     sec.className = 'page';
     sec.innerHTML = ''
       + '<style>#servers a.btn,#servers button.btn{text-decoration:none;}#servers .x-facts div b{white-space:nowrap;}#servers .sv-note{font-size:13px;color:var(--text-secondary);margin:10px 0 0;line-height:1.8}</style>'
       + '<div class="container">'
       + '<div class="section-title">其他服务器</div>'
-      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">本栏目收录与 The Slow Tide 相互独立的服务器入口。本站只做入口与信息展示，不参与运营、规则制定、账号处理与封禁申诉；各服务器的运营方、开放期限与进入方式逐条标注，相关事务请向对应运营方咨询。</p>'
-      + '<p class="sv-note">Realms 邀请链接需在游戏内使用：复制链接后，在网易版《我的世界》「好友」→「加入 Realms」中粘贴进入。</p></div>'
+      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">本栏目收录 The Slow Tide 之外的服务器入口。本站只做入口与信息展示，不参与这些服务器的运营、规则制定、账号处理与封禁申诉。每张卡片单独标注运营方、开放期限与进入方式，标注为“服务器官方”的条目由该服务器运营方自行管理；后续收录的第三方服务器同样在卡片中单独标明运营方。</p>'
+      + '<p class="sv-note">Realms 邀请链接用于游戏内加入：复制链接后，在网易版《我的世界》「好友」→「加入 Realms」中粘贴进入。</p></div>'
       + '<div class="card-grid">'
       + '<div class="card"><h3>亡者世界 · 整合包山头</h3>'
       + '<div class="content">网易版整合包山头，承载整合包玩法与联机进度。</div>'
       + '<div class="x-facts" style="margin-top:12px;">'
       + '<div><b>版本</b><span>网易版《我的世界》</span></div>'
       + '<div><b>运营方</b><span>亡者世界服务器官方</span></div>'
-      + '<div><b>到期时间</b><span>2027-01-20（自 2026-12-20 起 1 个月）</span></div>'
+      + '<div><b>到期时间</b><span id="svExpire">' + expireText() + '</span></div>'
       + '<div><b>进入方式</b><span>复制 Realms 邀请链接，在游戏内加入</span></div></div>'
       + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">'
       + '<button class="btn btn-primary" type="button" id="copyRealms">复制 Realms 链接</button>'
@@ -71,7 +84,9 @@
       + '<div><b>进入方式</b><span>游戏内搜索服号 ' + CODE + '</span></div></div>'
       + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">'
       + '<button class="btn btn-primary" type="button" id="copyRealmCode">复制服号</button></div></div>'
-      + '</div></div>';
+      + '</div>'
+      + '<p class="sv-note">以上条目的服务器与规则由对应运营方管理，本站不接受其账号、封禁与纠纷处理请求。</p>'
+      + '</div>';
     var anchor = document.getElementById('event') || document.querySelector('.page');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
     else document.body.appendChild(sec);
@@ -79,6 +94,8 @@
     if (cp) cp.addEventListener('click', function () { copy(CODE, '服号已复制'); });
     var cr = sec.querySelector('#copyRealms');
     if (cr) cr.addEventListener('click', function () { copy(REALMS, 'Realms 链接已复制，进游戏粘贴'); });
+    var ex = sec.querySelector('#svExpire');
+    if (ex) ex.textContent = expireText();
   }
 
   function navBtn(cls) {
@@ -130,6 +147,8 @@
           sec.classList.add('active');
           document.title = TITLE;
           window.scrollTo({ top: 0, behavior: 'auto' });
+          var ex = document.getElementById('svExpire');
+          if (ex) ex.textContent = expireText();
         } else {
           sec.classList.remove('active');
         }
