@@ -20,6 +20,7 @@
     sec.id = 'servers';
     sec.className = 'page';
     sec.innerHTML = ''
+      + '<style>#servers a.btn{text-decoration:none;}#servers .x-facts div b{white-space:nowrap;}</style>'
       + '<div class="container">'
       + '<div class="section-title">其他服务器</div>'
       + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">下列服务器与 The Slow Tide 相互独立，运营方为服务器官方。本站仅提供入口，不参与其运营、规则制定与账号处理，相关事务请向对应服务器官方咨询。</p></div>'
