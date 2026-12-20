@@ -93,10 +93,22 @@
     var home = document.getElementById('home');
     if (!home || !home.classList.contains('active')) return;
     if (location.hash) return;
+    if (/[?&]p=/.test(location.search)) return;
     shown = true;
     build();
   }
 
-  window.addEventListener('load', function () { setTimeout(maybeShow, 1200); });
+  function watchLeave() {
+    setInterval(function () {
+      var el = document.getElementById('expoPromo');
+      if (!el || !el.open) return;
+      var home = document.getElementById('home');
+      if (home && home.classList.contains('active')) return;
+      try { el.close(); } catch (e) {}
+      mark();
+    }, 700);
+  }
+
+  window.addEventListener('load', function () { setTimeout(maybeShow, 1200); watchLeave(); });
   document.addEventListener('click', function () { setTimeout(maybeShow, 600); }, true);
 })();
