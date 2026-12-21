@@ -508,6 +508,7 @@
       editing = p.id;
       el('cfgPick').innerHTML = profileOptions();
       el('cfgPick').value = p.id;
+      if (el('cfgPick').selectedIndex < 0) el('cfgPick').selectedIndex = 0;
       el('cfgName').value = p.name || '';
       el('cfgProv').value = p.provider || 'custom';
       el('cfgBase').value = p.base || '';
