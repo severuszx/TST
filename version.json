@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 20:40:00",
+  "updated_at": "2026-12-21 22:05:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -7,17 +7,17 @@
     "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
     "force": false,
     "size": 1013133,
-    "sha256": "0114809fe693da5115a502de17c9648008b192470500315025e95f3413871a0d"
+    "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/MAsUHXYvws",
-    "cdn": "https://aka.doubaocdn.com/s/MAsUHXYvws",
-    "apk_cdn": "https://aka.doubaocdn.com/s/MAsUHXYvws",
-    "versionCode": 184,
-    "versionName": "2.2.0-beta108",
+    "url": "https://aka.doubaocdn.com/s/3s7TB39x7g",
+    "cdn": "https://aka.doubaocdn.com/s/3s7TB39x7g",
+    "apk_cdn": "https://aka.doubaocdn.com/s/3s7TB39x7g",
+    "versionCode": 185,
+    "versionName": "2.2.0-beta109",
     "size": 2098989,
-    "sha256": "c78efab2673fcf03d18a34a3e57e28109625230413eca7741e1cc004d8bd7f14",
-    "note": "beta108：接管 JVM 的 exit()，初始化失败时进程不再直接消失；启动过程逐阶段落盘，崩溃后重开客户端自动上报启动日志与系统崩溃栈；版本页可查看上次中断、可抓系统日志；修复设置页昵称为空时的崩溃。",
+    "sha256": "bd69544c1de4fe99e0194a4a653dbf8710c8b7db3cd49f820835158207fcf679",
+    "note": "beta109：新增 AI 工具。自带 API Key 调用第三方模型，支持 DeepSeek、OpenAI、ChatGPT、火山方舟、Kimi、通义、智谱、OpenRouter 与自定义接口地址；多会话、流式输出、推理过程折叠、提示词库、附件文本注入、费用估算、Markdown 导出、备份与恢复。百宝箱「工具」与首页快捷卡新增入口。",
     "force": false
   }
 }
