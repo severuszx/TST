@@ -78,7 +78,8 @@
     + '#ai .ai-foot .msg{font-size:12.5px;flex:1;min-width:140px;line-height:1.7}'
     + '#ai .ai-foot .msg.bad{color:#B23A2E}'
     + '#ai .ai-foot .msg.ok{color:#3F6F52}'
-    + '@media(max-width:760px){#ai .ai-wrap{grid-template-columns:1fr}#ai .ai-side{display:none}#ai .ai-side.open{display:block}}';
+    + '@media(min-width:761px){#ai #aiSideBtn{display:none!important}}'
+    + '@media(max-width:760px){#ai .ai-wrap{grid-template-columns:1fr}#ai .ai-side{display:none;margin-bottom:12px}#ai .ai-side.open{display:block}#ai #aiSideBtn{display:inline-flex}}';
 
   function provName(p) {
     var a = A();
@@ -224,6 +225,7 @@
           } else renameSession(id);
           return;
         }
+        if (state.generating && state.stop) state.stop();
         state.sid = id;
         el('aiSide').classList.remove('open');
         render();
@@ -378,6 +380,7 @@
   function send() {
     var ta = el('aiInput');
     if (!ta) return;
+    if (state.generating) { toast('正在生成，等本次结束或点「停止」'); return; }
     var v = (ta.value || '').trim();
     if (!v) { toast('先输入内容'); return; }
     var p = A().activeProfile();
@@ -767,7 +770,7 @@
       search();
       banner();
       var side = el('aiSideBtn');
-      if (side && window.innerWidth <= 760) side.style.display = '';
+      if (side) side.style.display = '';
       window.addEventListener('online', banner);
       window.addEventListener('offline', banner);
       deepLink();
