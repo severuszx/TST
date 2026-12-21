@@ -79,7 +79,7 @@
     + '#ai .ai-foot .msg.bad{color:#B23A2E}'
     + '#ai .ai-foot .msg.ok{color:#3F6F52}'
     + '@media(min-width:761px){#ai #aiSideBtn{display:none!important}}'
-    + '@media(max-width:760px){#ai .ai-wrap{grid-template-columns:1fr}#ai .ai-side{display:none;margin-bottom:12px}#ai .ai-side.open{display:block}#ai #aiSideBtn{display:inline-flex}}';
+    + '@media(max-width:760px){#ai .ai-top .ai-model{flex-basis:100%}#ai .ai-wrap{grid-template-columns:1fr}#ai .ai-side{display:none;margin-bottom:12px}#ai .ai-side.open{display:block}#ai #aiSideBtn{display:inline-flex}}';
 
   function provName(p) {
     var a = A();
@@ -501,7 +501,7 @@
       + '<div class="ai-field"><label>系统提示词（可选，作用于该配置档的全部会话）</label><textarea id="cfgSys" placeholder="例如：回答只给结论与参数，不写客套与解释。"></textarea></div>'
       + '<div class="ai-foot"><span class="msg" id="cfgMsg"></span><button class="btn" type="button" id="cfgTest">测试连接</button><button class="btn" type="button" id="cfgClose">关闭</button><button class="btn btn-primary" type="button" id="cfgSave">保存并启用</button></div>'
       + '</div>';
-    document.body.appendChild(mask);
+    (document.getElementById('ai') || document.body).appendChild(mask);
 
     function fill(p) {
       editing = p.id;
@@ -639,7 +639,7 @@
       + '<div id="pmList"></div>'
       + '<div class="ai-field" style="margin-top:12px"><label>新增提示词</label><input type="text" id="pmName" placeholder="名称"><textarea id="pmText" style="margin-top:8px" placeholder="提示词正文"></textarea></div>'
       + '<div class="ai-foot"><span class="msg" id="pmMsg"></span><button class="btn" type="button" id="pmAdd">添加</button><button class="btn" type="button" id="pmClose">关闭</button></div></div>';
-    document.body.appendChild(mask);
+    (document.getElementById('ai') || document.body).appendChild(mask);
 
     function paint() {
       var box = el('pmList');
