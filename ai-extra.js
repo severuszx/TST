@@ -73,6 +73,10 @@
     chip.title = '按公开单价估算，实际以服务商账单为准';
   }
 
+  function sizeText(n) {
+    return n < 1024 ? n + ' B' : Math.round(n / 1024) + ' KB';
+  }
+
   function insertText(text) {
     var ta = $('aiInput');
     if (!ta) return;
@@ -87,7 +91,7 @@
   function takeFile(file) {
     if (!file) return;
     if (file.size > LIMIT) {
-      toast('文件 ' + Math.round(file.size / 1024) + ' KB，超过单文件 200 KB 上限。请分段粘贴。');
+      toast('文件 ' + sizeText(file.size) + '，超过单文件 200 KB 上限。请分段粘贴。');
       return;
     }
     var reader = new FileReader();
@@ -96,7 +100,7 @@
       if (!text.trim()) { toast('文件内容为空，未插入'); return; }
       var fence = '```';
       while (text.indexOf(fence) >= 0) fence += '`';
-      insertText('【文件 ' + file.name + '，' + Math.round(file.size / 1024) + ' KB】\n' + fence + '\n' + text.replace(/\s+$/, '') + '\n' + fence);
+      insertText('【文件 ' + file.name + '，' + sizeText(file.size) + '】\n' + fence + '\n' + text.replace(/\s+$/, '') + '\n' + fence);
     };
     reader.onerror = function () { toast('读取失败，浏览器未授予文件访问权限'); };
     reader.readAsText(file, 'utf-8');
