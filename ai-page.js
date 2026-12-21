@@ -482,6 +482,7 @@
       return a.PRESETS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sel ? ' selected' : '') + '>' + x.name + '</option>'; }).join('');
     }
     function profileOptions() {
+      if (!list.length) return '<option value="">新配置（尚未保存）</option>';
       return list.map(function (x) { return '<option value="' + x.id + '"' + (x.id === editing ? ' selected' : '') + '>' + a.escHTML(x.name || ('未命名 · ' + (x.model || '无模型'))) + '</option>'; }).join('');
     }
 
@@ -505,7 +506,7 @@
 
     function fill(p) {
       editing = p.id;
-      el('cfgPick').innerHTML = profileOptions() || '<option value="">未保存</option>';
+      el('cfgPick').innerHTML = profileOptions();
       el('cfgPick').value = p.id;
       el('cfgName').value = p.name || '';
       el('cfgProv').value = p.provider || 'custom';
