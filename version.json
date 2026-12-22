@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 21:15:00",
+  "updated_at": "2026-12-22 21:26:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/6N6YdpaUzZ",
-    "cdn": "https://aka.doubaocdn.com/s/6N6YdpaUzZ",
-    "apk_cdn": "https://aka.doubaocdn.com/s/6N6YdpaUzZ",
+    "url": "https://aka.doubaocdn.com/s/CGFXUbjf3j",
+    "cdn": "https://aka.doubaocdn.com/s/CGFXUbjf3j",
+    "apk_cdn": "https://aka.doubaocdn.com/s/CGFXUbjf3j",
     "versionCode": 186,
     "versionName": "2.2.0-beta110",
     "size": 2092581,
-    "sha256": "d94688e3307b9fd7f695979f8262ec6e12f2731a791050bca0bce9f3b8be805d",
-    "note": "beta110：AI 工具页按客户端版式重排，标题区收拢为一行状态说明，会话、接口配置、提示词、更多四个动作右对齐；输入区附件、提示词、导出与发送排在同一行；表格与代码块可横向滚动。首页快捷卡恢复为命令助手与 ID 查询，AI 工具入口位于百宝箱「工具」组。",
+    "sha256": "515beb9bd2c34fb50af909249f65f4899db75d9a24e16a0862e261ef8bae077b",
+    "note": "beta110：AI 工具页按客户端版式重排，标题区收拢为状态说明，会话、接口配置、提示词、更多四个动作右对齐；附件、提示词、导出与发送排在同一行；表格与代码块可横向滚动。请求失败时显示服务商原文与对应处理项。首页快捷卡恢复为命令助手与 ID 查询，AI 工具入口位于百宝箱「工具」组。",
     "force": false
   }
 }
