@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 21:26:00",
+  "updated_at": "2026-12-22 22:38:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/CGFXUbjf3j",
-    "cdn": "https://aka.doubaocdn.com/s/CGFXUbjf3j",
-    "apk_cdn": "https://aka.doubaocdn.com/s/CGFXUbjf3j",
-    "versionCode": 186,
-    "versionName": "2.2.0-beta110",
-    "size": 2092581,
-    "sha256": "515beb9bd2c34fb50af909249f65f4899db75d9a24e16a0862e261ef8bae077b",
-    "note": "beta110：AI 工具页按客户端版式重排，标题区收拢为状态说明，会话、接口配置、提示词、更多四个动作右对齐；附件、提示词、导出与发送排在同一行；表格与代码块可横向滚动。请求失败时显示服务商原文与对应处理项。首页快捷卡恢复为命令助手与 ID 查询，AI 工具入口位于百宝箱「工具」组。",
+    "url": "https://aka.doubaocdn.com/s/6EUUxR7Rdc",
+    "cdn": "https://aka.doubaocdn.com/s/6EUUxR7Rdc",
+    "apk_cdn": "https://aka.doubaocdn.com/s/6EUUxR7Rdc",
+    "versionCode": 187,
+    "versionName": "2.2.0-beta111",
+    "size": 2121253,
+    "sha256": "2fdb3644b79fb48bc202bd2f5268e6a821f60afd3215fdc13b2dc8d115b34457",
+    "note": "beta111：管理后台重做为真实队列。账号卡读取服务端权限，帖子队列列出最新 50 条并可逐条删除，删除结果与服务端原文直接回显；公告卡读取线上公告核对发布。页面响应改为可缓存，重复打开不再整页重下。",
     "force": false
   }
 }
