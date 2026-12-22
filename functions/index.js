@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261221c';
+const V = '20261221d';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const FONT_HEAD = '<script src="/content-fallback.js?v=' + V + '"></script>\n'
   + '<script src="/expo-enter.js?v=' + V + '"></script>\n'
@@ -18,6 +18,7 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/ai-page.js?v=' + V + '"></script>\n'
   + '<script src="/ai-ui.js?v=' + V + '"></script>\n'
   + '<script src="/ai-extra.js?v=' + V + '"></script>\n'
+  + '<script src="/ai-client.js?v=' + V + '"></script>\n'
   + '<script src="/chat-fix.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
   + '<script src="/event-fix.js?v=' + V + '"></script>\n';
