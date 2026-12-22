@@ -1,7 +1,11 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261221h';
+const V = '20261221i';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
+const SKIN_GUARD = '<script>(function(){try{if(/(^|[?&])(embed|client|app)=1/.test(location.search))document.documentElement.className+=" tst-ai-client"}catch(e){}})();</script>\n'
+  + '<style id="aiClientGuard">html.tst-ai-client body #ai .ai-head{visibility:hidden;animation:tstHeadIn 0s linear .6s forwards}'
+  + '@keyframes tstHeadIn{to{visibility:visible}}'
+  + 'html.tst-ai-client body #ai .ai-head.tst-ready{visibility:visible;animation:none}</style>';
 const FONT_HEAD = '<script src="/content-fallback.js?v=' + V + '"></script>\n'
   + '<script src="/expo-enter.js?v=' + V + '"></script>\n'
   + '<script src="/font-state.js?v=' + V + '"></script>';
@@ -24,6 +28,12 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
   + '<script src="/event-fix.js?v=' + V + '"></script>\n';
 
+function hash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
 function injectLive(html) {
   if (html.indexOf('/vote-live.js') >= 0) return html;
   const i = html.lastIndexOf('</body>');
@@ -37,7 +47,7 @@ function injectFont(html) {
   const m = /<head[^>]*>/i.exec(out);
   if (m) {
     const at = m.index + m[0].length;
-    out = out.slice(0, at) + FONT_HEAD + out.slice(at);
+    out = out.slice(0, at) + SKIN_GUARD + FONT_HEAD + out.slice(at);
   }
   const b = out.lastIndexOf('</body>');
   if (b >= 0) out = out.slice(0, b) + FONT_BODY + out.slice(b);
@@ -52,8 +62,13 @@ export async function onRequest(context) {
     const html = injectFont(injectLive(fixCopy(await res.text())));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
-    headers.delete('etag');
     headers.set('content-type', 'text/html; charset=utf-8');
+    const tag = 'W/"tst-' + hash(html) + '"';
+    headers.set('etag', tag);
+    headers.set('cache-control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    if (context.request.headers.get('if-none-match') === tag) {
+      return new Response(null, { status: 304, statusText: 'Not Modified', headers: headers });
+    }
     return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
   } catch (e) {
     return res;
