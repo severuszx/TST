@@ -1,60 +1,66 @@
 /* TST AI 工具 · 客户端皮肤
- * 客户端 WebView（embed=1 或 client=1）里把页面换成客户端版式：
+ * 客户端 WebView（embed=1 或 client=1）改用客户端版式：
  * 去掉官网标题区，控件按客户端尺度收紧，气泡与卡片贴齐屏幕。
+ * 页面渲染会重写 #ai 的 class，因此皮肤挂在 documentElement 上并用观察器维持。
  */
 (function () {
   'use strict';
 
-  function on() {
-    try {
-      return /(^|[?&])(embed|client)=1/.test(location.search);
-    } catch (e) { return false; }
-  }
+  var WANT = /(^|[?&])(embed|client|app)=1/.test(location.search || '');
+  window.__tstAiClient = WANT ? 1 : 0;
+  if (!WANT) return;
 
   var CSS = ''
-    + '#ai.ai-client .ai-head{margin:0 0 8px;gap:6px;justify-content:flex-end}'
-    + '#ai.ai-client .ai-head .ttl{display:none}'
-    + '#ai.ai-client .ai-head .sub{flex:1 1 100%;order:1;font-size:11.5px;line-height:1.6;min-width:0}'
-    + '#ai.ai-client .ai-head>button,#ai.ai-client .ai-head>span{order:2}'
-    + '#ai.ai-client .ai-head .btn-ghost{padding:5px 10px;font-size:12px;border-radius:8px}'
-    + '#ai.ai-client .ai-body{height:calc(100vh - 104px);min-height:300px}'
-    + '#ai.ai-client .ai-main,#ai.ai-client .ai-side{border-radius:14px}'
-    + '#ai.ai-client .ai-ctx{padding:7px 12px}'
-    + '#ai.ai-client .ai-msgs{padding:12px 12px 4px}'
-    + '#ai.ai-client .ai-m{margin-bottom:16px}'
-    + '#ai.ai-client .ai-bubble{font-size:14px;line-height:1.78}'
-    + '#ai.ai-client .ai-compose{padding:9px 10px 10px}'
-    + '#ai.ai-client .ai-compose textarea{font-size:14px;min-height:56px;border-radius:10px}'
-    + '#ai.ai-client .ai-bar .btn-primary,#ai.ai-client .ai-bar .btn-ghost{font-size:12.5px;padding:6px 12px}'
-    + '#ai.ai-client .ai-modal{border-radius:14px}';
+    + 'html.tst-ai-client #ai .ai-head{margin:0 0 8px;gap:6px;justify-content:flex-end;flex-wrap:wrap}'
+    + 'html.tst-ai-client #ai .ai-head .ttl{display:none!important}'
+    + 'html.tst-ai-client #ai .ai-head .sub{flex:1 1 100%;order:1;font-size:11.5px;line-height:1.6;min-width:0;margin:0}'
+    + 'html.tst-ai-client #ai .ai-head>button,html.tst-ai-client #ai .ai-head>span{order:2}'
+    + 'html.tst-ai-client #ai .ai-head .btn-ghost{padding:5px 10px;font-size:12px;border-radius:8px}'
+    + 'html.tst-ai-client #ai .ai-body{height:calc(100vh - 96px);min-height:280px}'
+    + 'html.tst-ai-client #ai .ai-main,html.tst-ai-client #ai .ai-side{border-radius:14px}'
+    + 'html.tst-ai-client #ai .ai-ctx{padding:7px 12px}'
+    + 'html.tst-ai-client #ai .ai-msgs{padding:12px 12px 4px}'
+    + 'html.tst-ai-client #ai .ai-m{margin-bottom:16px}'
+    + 'html.tst-ai-client #ai .ai-bubble{font-size:14px;line-height:1.78}'
+    + 'html.tst-ai-client #ai .ai-compose{padding:9px 10px 10px}'
+    + 'html.tst-ai-client #ai .ai-compose textarea{font-size:14px;min-height:56px;border-radius:10px}'
+    + 'html.tst-ai-client #ai .ai-bar .btn-primary,html.tst-ai-client #ai .ai-bar .btn-ghost{font-size:12.5px;padding:6px 12px}'
+    + 'html.tst-ai-client #ai .ai-modal{border-radius:14px}'
+    + 'html.tst-ai-client #ai{padding:10px 10px 0}';
 
   function style() {
     if (document.getElementById('aiClientStyle')) return;
     var st = document.createElement('style');
     st.id = 'aiClientStyle';
     st.textContent = CSS;
-    document.head.appendChild(st);
+    (document.head || document.documentElement).appendChild(st);
   }
 
   function mark() {
-    var sec = document.getElementById('ai');
-    if (!sec) return false;
-    sec.classList.add('ai-client');
+    var root = document.documentElement;
+    if (!root.classList.contains('tst-ai-client')) root.classList.add('tst-ai-client');
     style();
-    var body = sec.querySelector('.ai-body');
-    if (body) body.style.height = '';
-    return true;
+    var sec = document.getElementById('ai');
+    if (sec && !sec.classList.contains('ai-client')) sec.classList.add('ai-client');
+    if (sec && sec.dataset.clientFit !== '1') {
+      sec.dataset.clientFit = '1';
+      var body = sec.querySelector('.ai-body');
+      if (body) body.style.height = '';
+    }
   }
 
   function boot() {
-    if (!on()) return;
     mark();
     var n = 0;
     var t = setInterval(function () {
       mark();
-      if (++n > 40) clearInterval(t);
+      if (++n > 60) clearInterval(t);
     }, 250);
+    try {
+      new MutationObserver(mark).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    } catch (e) {}
     window.addEventListener('load', mark);
+    window.addEventListener('resize', mark);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
