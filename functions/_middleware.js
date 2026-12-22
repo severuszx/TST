@@ -8,9 +8,9 @@ const DEADLINE_TAG = '/vote-deadline.js?v=3';
 
 function patchLogin(html) {
   const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
-  const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，等一下再登；一直不出来就直接输密码登'; renderTs(); return; }";
+  const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，稍后重试；持续不出则直接输入密码登录'; renderTs(); return; }";
   const oldErr = "'error-callback':function(){ tsToken=''; }";
-  const newErr = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证没加载出来。换流量或关代理再试；这次直接输密码也能登。'; } }";
+  const newErr = "'error-callback':function(){ tsToken=''; window.__tsDown=1; var _h=document.getElementById('loginHint'); if(_h && !_h.textContent){ _h.textContent='人机验证加载失败。更换网络或关闭代理后重试；本次可直接输入密码登录。'; } }";
   if (html.indexOf(oldBlock) >= 0) html = html.replace(oldBlock, newBlock);
   if (html.indexOf(oldErr) >= 0) html = html.replace(oldErr, newErr);
   return html;
@@ -192,7 +192,9 @@ export async function onRequest(context) {
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
-    headers.set('cache-control', 'no-store');
+    if (!headers.has('cache-control') || headers.get('cache-control') === 'no-store') {
+      headers.set('cache-control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    }
     return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
   } catch (e) {
     return res;
