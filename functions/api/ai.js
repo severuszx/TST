@@ -194,7 +194,7 @@ async function run(context) {
       error: codeOf(r.status),
       status: r.status,
       msg: pickMessage(t, key)
-    }, 200, request);
+    }, r.status, request);
   }
 
   const ct = (r.headers.get('content-type') || '').toLowerCase();
@@ -220,7 +220,12 @@ async function run(context) {
     return json({ ok: false, error: 'bad_upstream', msg: '上游返回的不是 JSON：' + pickMessage(text, key) }, 502, request);
   }
   if (d.error) {
-    return json({ ok: false, error: 'upstream', msg: pickMessage(text, key) }, 200, request);
+    return json({
+      ok: false,
+      error: codeOf(r.status || 502),
+      status: r.status || 502,
+      msg: pickMessage(text, key)
+    }, 502, request);
   }
   const choice = d.choices && d.choices[0];
   const msg = choice && choice.message;
