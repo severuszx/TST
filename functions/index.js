@@ -63,7 +63,7 @@ export async function onRequest(context) {
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
-    const tag = 'W/"tst-' + hash(html) + '"';
+    const tag = '"tst-' + hash(html) + '"';
     headers.set('etag', tag);
     headers.set('cache-control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
     if (context.request.headers.get('if-none-match') === tag) {
