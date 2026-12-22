@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261221e';
+const V = '20261221f';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const FONT_HEAD = '<script src="/content-fallback.js?v=' + V + '"></script>\n'
   + '<script src="/expo-enter.js?v=' + V + '"></script>\n'
