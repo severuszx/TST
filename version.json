@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 22:30:00",
+  "updated_at": "2026-12-23 22:55:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/1Te89B4Mgd",
-    "cdn": "https://aka.doubaocdn.com/s/1Te89B4Mgd",
-    "apk_cdn": "https://aka.doubaocdn.com/s/1Te89B4Mgd",
-    "versionCode": 205,
-    "versionName": "2.2.0-beta129",
+    "url": "https://aka.doubaocdn.com/s/Vc9iifUxbA",
+    "cdn": "https://aka.doubaocdn.com/s/Vc9iifUxbA",
+    "apk_cdn": "https://aka.doubaocdn.com/s/Vc9iifUxbA",
+    "versionCode": 206,
+    "versionName": "2.2.0-beta130",
     "size": 2129626,
-    "sha256": "b4c83c15d0afb3673b8d16d9fcc3b61087aa50a7d0c96c095c6414c1f12eb2d6",
-    "note": "beta129：补声明 4 个未注册页面（修站内工具页闪退），桥接库逐个自检，启动链路在环境变量之后继续留痕。",
+    "sha256": "c68a412e0a561db44377d756570b76b5f8a9ccf77b28ce2068eb20c1bb00d311",
+    "note": "beta130：诊断收成一行，点开才是弹窗；启动不再调用会终止进程的动态库搜索路径设置；修复选区助手重复挂载视图导致的闪退。",
     "force": false
   }
 }
