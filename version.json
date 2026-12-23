@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 13:02:00",
+  "updated_at": "2026-12-23 13:22:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/oi8gva7JZt",
-    "cdn": "https://aka.doubaocdn.com/s/oi8gva7JZt",
-    "apk_cdn": "https://aka.doubaocdn.com/s/oi8gva7JZt",
-    "versionCode": 197,
-    "versionName": "2.2.0-beta121",
+    "url": "https://aka.doubaocdn.com/s/RSKpEEEr2s",
+    "cdn": "https://aka.doubaocdn.com/s/RSKpEEEr2s",
+    "apk_cdn": "https://aka.doubaocdn.com/s/RSKpEEEr2s",
+    "versionCode": 198,
+    "versionName": "2.2.0-beta122",
     "size": 2125530,
-    "sha256": "35652f384ec376c2d6df9997c265f5d3584e9ae1dfeeb960115015a0cbd841e5",
-    "note": "beta121：修复公告补充记录字段未转换导致的空白条目；Java 启动器载入失败时留在本页显示原因，不再直接退出。",
+    "sha256": "86358e7770219d2b0a4114ee3d0d6d8633aadd9893b48868f7988c95b3662c0c",
+    "note": "beta122：游戏进程改为独立 :game 进程，原生崩溃不再带走客户端；启动前在后台载入运行库，失败时页面显示异常原文。",
     "force": false
   }
 }
