@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 12:05:00",
+  "updated_at": "2026-12-23 12:40:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/5qSKeoxOve",
-    "cdn": "https://aka.doubaocdn.com/s/5qSKeoxOve",
-    "apk_cdn": "https://aka.doubaocdn.com/s/5qSKeoxOve",
-    "versionCode": 194,
-    "versionName": "2.2.0-beta118",
-    "size": 2125349,
-    "sha256": "b9cd88cc9e9ea1ddf861f1088284d3803464fba12efcb829ffeb45ff7c5969bf",
-    "note": "beta118：悬浮导航放大触控区，单项 48dp 高、72dp 宽、字号 14.5sp，新增按下反馈；公告版本节点读取发布清单。",
+    "url": "https://aka.doubaocdn.com/s/526CKkqoEw",
+    "cdn": "https://aka.doubaocdn.com/s/526CKkqoEw",
+    "apk_cdn": "https://aka.doubaocdn.com/s/526CKkqoEw",
+    "versionCode": 196,
+    "versionName": "2.2.0-beta120",
+    "size": 2125530,
+    "sha256": "a5a6d3f96a1e75c48512dde4fbbcb7539393acb4e848545b5ca3f44af3dfaf54",
+    "note": "beta120：全客户端补动效（页面转场、卡片错峰入场、按下回弹）；公告读取补充记录，补齐 beta110 至 beta119。",
     "force": false
   }
 }
