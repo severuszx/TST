@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 13:22:00",
+  "updated_at": "2026-12-23 13:52:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/RSKpEEEr2s",
-    "cdn": "https://aka.doubaocdn.com/s/RSKpEEEr2s",
-    "apk_cdn": "https://aka.doubaocdn.com/s/RSKpEEEr2s",
-    "versionCode": 198,
-    "versionName": "2.2.0-beta122",
-    "size": 2125530,
-    "sha256": "86358e7770219d2b0a4114ee3d0d6d8633aadd9893b48868f7988c95b3662c0c",
-    "note": "beta122：游戏进程改为独立 :game 进程，原生崩溃不再带走客户端；启动前在后台载入运行库，失败时页面显示异常原文。",
+    "url": "https://aka.doubaocdn.com/s/T1s2vR5xtP",
+    "cdn": "https://aka.doubaocdn.com/s/T1s2vR5xtP",
+    "apk_cdn": "https://aka.doubaocdn.com/s/T1s2vR5xtP",
+    "versionCode": 199,
+    "versionName": "2.2.0-beta123",
+    "size": 2129626,
+    "sha256": "a4d69641ccecd6f696e5eadc4bb532a7fd9d4d5336a1bd230d01dd5e7765b373",
+    "note": "beta123：启动器新增「上次启动输出」，直接显示 Java 进程退出码与运行输出，可一键复制。",
     "force": false
   }
 }
