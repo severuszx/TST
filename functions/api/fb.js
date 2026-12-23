@@ -97,17 +97,74 @@ function statusTextOf(st) {
   return { adopted: '已采纳', done: '已处理完成', rejected: '未采纳', reviewing: '处理中' }[st] || '已处理';
 }
 
+const FB_MAIL_TPL = '<!DOCTYPE html>\n'
+  + '<html lang="zh-CN">\n'
+  + '<head>\n'
+  + '<meta charset="UTF-8">\n'
+  + '<title>反馈处理结果</title>\n'
+  + '</head>\n'
+  + '<body style="margin:0;padding:0;background:#f4f5f6;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Microsoft YaHei\',Arial,sans-serif;color:#2b2f33;">\n'
+  + '  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f6;padding:28px 14px;">\n'
+  + '    <tr>\n'
+  + '      <td align="center">\n'
+  + '        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border:1px solid #e3e7ea;border-radius:8px;overflow:hidden;">\n'
+  + '\n'
+  + '          <tr>\n'
+  + '            <td style="padding:24px 28px 16px 28px;border-bottom:1px solid #edf0f2;">\n'
+  + '              <div style="font-size:17px;font-weight:700;color:#244b4a;letter-spacing:0.5px;">\n'
+  + '                The Slow Tide\n'
+  + '              </div>\n'
+  + '            </td>\n'
+  + '          </tr>\n'
+  + '\n'
+  + '          <tr>\n'
+  + '            <td style="padding:24px 28px 18px 28px;font-size:14px;line-height:1.8;color:#4a5157;">\n'
+  + '              你之前在官网提交的反馈已经处理完毕，内容如下。\n'
+  + '            </td>\n'
+  + '          </tr>\n'
+  + '\n'
+  + '          <tr>\n'
+  + '            <td style="padding:0 28px 18px 28px;">\n'
+  + '              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">你的反馈</div>\n'
+  + '              <div style="background:#f7f8f9;border-left:3px solid #8b9da1;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{feedback_content}}</div>\n'
+  + '            </td>\n'
+  + '          </tr>\n'
+  + '\n'
+  + '          <tr>\n'
+  + '            <td style="padding:0 28px 18px 28px;">\n'
+  + '              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">处理结果</div>\n'
+  + '              <div style="background:#f3f8f4;border-left:3px solid #6f9b7c;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{solution_content}}</div>\n'
+  + '            </td>\n'
+  + '          </tr>\n'
+  + '\n'
+  + '          <tr>\n'
+  + '            <td style="padding:0 28px 24px 28px;font-size:13px;line-height:1.8;color:#7a838a;">\n'
+  + '              如果还有其他问题或想法，可以继续在官网反馈页提交。\n'
+  + '            </td>\n'
+  + '          </tr>\n'
+  + '\n'
+  + '          <tr>\n'
+  + '            <td style="padding:14px 28px 20px 28px;border-top:1px solid #edf0f2;font-size:12px;line-height:1.8;color:#9aa3aa;">\n'
+  + '              官网：theslowtide.pages.dev<br>\n'
+  + '              QQ群：833470853\n'
+  + '            </td>\n'
+  + '          </tr>\n'
+  + '\n'
+  + '        </table>\n'
+  + '      </td>\n'
+  + '    </tr>\n'
+  + '  </table>\n'
+  + '</body>\n'
+  + '</html>';
+
 function mailBody(row) {
-  const statusText = statusTextOf(row.status);
-  const reply = row.reply ? '<p style="margin:0 0 12px">处理说明：' + esc(row.reply) + '</p>' : '';
-  return ''
-    + '<div style="font:15px/1.8 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#182522;max-width:560px">'
-    + '<p style="margin:0 0 12px">你提交的反馈已有处理结果。</p>'
-    + '<p style="margin:0 0 12px">标题：' + esc(row.title) + '<br>类型：' + esc(row.kind) + '<br>结果：' + statusText + '</p>'
-    + reply
-    + '<p style="margin:0 0 12px;color:#69766F">可在 <a href="https://theslowtide.pages.dev/?p=feedback" style="color:#182522">官网反馈页</a> 查看全部记录与状态。</p>'
-    + '<p style="margin:16px 0 0;color:#69766F;font-size:13px">The Slow Tide · 此邮件由系统自动发送，无需回复。</p>'
-    + '</div>';
+  const title = clip(row.title, 80);
+  const body = clip(row.body, 600);
+  const content = title ? ('标题：' + title + (body ? '\n' + body : '')) : body;
+  const solution = clip(row.reply, 300) || statusTextOf(row.status);
+  return FB_MAIL_TPL
+    .replace(/\{\{feedback_content\}\}/g, esc(content))
+    .replace(/\{\{solution_content\}\}/g, esc(solution));
 }
 
 async function sendResend(env, row) {
@@ -234,7 +291,6 @@ async function run(context) {
 
   try { await ensure(DB); } catch (e) { return json({ ok: false, error: 'db_error', msg: '反馈表初始化失败，请检查数据库绑定' }, 200, request); }
 
-  /* ---------- 提交 ---------- */
   if (request.method === 'POST' && !op) {
     let b = {};
     try { b = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_json', msg: '提交内容格式不正确' }, 400, request); }
@@ -256,7 +312,6 @@ async function run(context) {
     return json({ ok: true, id: (ins.meta && ins.meta.last_row_id) || 0, status: 'pending', mail: email ? 'pending' : 'no_mail_addr' }, 200, request);
   }
 
-  /* ---------- 我的反馈 ---------- */
   if (request.method === 'GET' && url.searchParams.get('mine')) {
     const me = await whoIs(request, env);
     if (!me.nick) return json({ ok: false, error: 'login_required', msg: '登录后才能查看自己的反馈' }, 401, request);
@@ -264,13 +319,11 @@ async function run(context) {
     return json({ ok: true, list: ((r && r.results) || []).map(out), email: me.email ? me.email.replace(/^(.).*@/, '$1***@') : '' }, 200, request);
   }
 
-  /* ---------- 公开反馈 ---------- */
   if (request.method === 'GET' && url.searchParams.get('list')) {
     const r = await DB.prepare("SELECT * FROM fb WHERE pub=1 AND status IN ('adopted','done') ORDER BY id DESC LIMIT 30").all();
     return json({ ok: true, list: ((r && r.results) || []).map(out) }, 200, request);
   }
 
-  /* ---------- 后台：列表 ---------- */
   if (request.method === 'GET' && op === 'admin') {
     const me = await whoIs(request, env);
     if (!me.admin && !keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '当前账号没有反馈处理权限' }, 403, request);
@@ -288,7 +341,6 @@ async function run(context) {
     return json({ ok: true, who: me.nick, admin: me.admin, counts: cnt, list: rows.map(out) }, 200, request);
   }
 
-  /* ---------- 后台：迁移旧反馈 ---------- */
   if (request.method === 'POST' && op === 'import') {
     const me = await whoIs(request, env);
     if (!me.admin && !keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '当前账号没有反馈处理权限' }, 403, request);
@@ -301,7 +353,6 @@ async function run(context) {
     }
   }
 
-  /* ---------- 后台：写入发信配置 ---------- */
   if (request.method === 'POST' && op === 'setconf') {
     if (!keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '该操作需要管理密钥' }, 403, request);
     let b = {};
@@ -316,18 +367,23 @@ async function run(context) {
     return json({ ok: n > 0, saved: n, key: (await confGet(DB, 'brevo_key')) ? 'set' : 'empty', from: await confGet(DB, 'brevo_from') }, 200, request);
   }
 
-  /* ---------- 后台：发信自检 ---------- */
   if (request.method === 'POST' && op === 'mailtest') {
     const me = await whoIs(request, env);
     if (!me.admin && !keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '当前账号没有反馈处理权限' }, 403, request);
     let b = {};
     try { b = await request.json(); } catch (e) {}
     const to = clip(b.to || (await confGet(DB, 'brevo_from')) || BREVO_SENDER_FALLBACK, 120);
-    const mail = await sendMail(env, DB, { email: to, title: '邮件通道自检', kind: '系统', status: 'done', reply: '这是一封自检邮件，收到即表示反馈结果通知可正常发送。' });
+    const mail = await sendMail(env, DB, {
+      email: to,
+      title: '邮件通道自检',
+      body: '这是一封自检邮件，用于确认反馈结果通知可以正常送达。',
+      kind: '系统',
+      status: 'done',
+      reply: '收到这封邮件即表示反馈结果通知可以正常发送。'
+    });
     return json({ ok: mail.state === 'sent', to: to, mail: mail.state, via: mail.via || '', detail: mail.detail || '' }, 200, request);
   }
 
-  /* ---------- 后台：处理 ---------- */
   if (request.method === 'POST' && (op === 'set' || op === 'resend')) {
     const me = await whoIs(request, env);
     if (!me.admin && !keyOK(request, env)) return json({ ok: false, error: 'forbidden', msg: '当前账号没有反馈处理权限' }, 403, request);
