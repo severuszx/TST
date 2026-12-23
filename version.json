@@ -1,1 +1,23 @@
-placeholder
+{
+  "updated_at": "2026-12-23 11:26:00",
+  "release": {
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
+    "versionCode": 77,
+    "versionName": "2.1.1",
+    "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
+    "force": false,
+    "size": 1013133,
+    "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
+  },
+  "beta": {
+    "url": "https://aka.doubaocdn.com/s/AcXdQYZcjU",
+    "cdn": "https://aka.doubaocdn.com/s/AcXdQYZcjU",
+    "apk_cdn": "https://aka.doubaocdn.com/s/AcXdQYZcjU",
+    "versionCode": 192,
+    "versionName": "2.2.0-beta116",
+    "size": 2125349,
+    "sha256": "3aad76e763dae3ff27cb83fbc81fe3345850e98ff817767c57fc7bd5a2060602",
+    "note": "beta116：悬浮导航改为底部居中横排胶囊；公告列表按发布清单补齐最新版本，不再止于本机所装版本。",
+    "force": false
+  }
+}
