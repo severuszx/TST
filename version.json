@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 14:20:00",
+  "updated_at": "2026-12-23 14:40:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/zZkflj28jY",
-    "cdn": "https://aka.doubaocdn.com/s/zZkflj28jY",
-    "apk_cdn": "https://aka.doubaocdn.com/s/zZkflj28jY",
-    "versionCode": 200,
-    "versionName": "2.2.0-beta124",
+    "url": "https://aka.doubaocdn.com/s/6UUDxrmgXT",
+    "cdn": "https://aka.doubaocdn.com/s/6UUDxrmgXT",
+    "apk_cdn": "https://aka.doubaocdn.com/s/6UUDxrmgXT",
+    "versionCode": 201,
+    "versionName": "2.2.0-beta125",
     "size": 2129626,
-    "sha256": "780dfb13b6cc8f7baf95d6e57f4480ba1923151666fc87082022e8be7629a010",
-    "note": "beta124：移除客户端进程内载入 libjvm 的预检，改为文件头校验；该载入会初始化 JVM 并终止进程。",
+    "sha256": "e349cc2d110e72c71d808ad2e2cf0f19361aa8fb5447681b373e9c050a4d93d7",
+    "note": "beta125：启动失败后回到启动器，顶部直接显示上次启动的退出码与输出末尾，无需自行查找日志。",
     "force": false
   }
 }
