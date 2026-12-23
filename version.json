@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 22:05:00",
+  "updated_at": "2026-12-23 22:30:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/OYShQwD3zY",
-    "cdn": "https://aka.doubaocdn.com/s/OYShQwD3zY",
-    "apk_cdn": "https://aka.doubaocdn.com/s/OYShQwD3zY",
-    "versionCode": 204,
-    "versionName": "2.2.0-beta128",
+    "url": "https://aka.doubaocdn.com/s/1Te89B4Mgd",
+    "cdn": "https://aka.doubaocdn.com/s/1Te89B4Mgd",
+    "apk_cdn": "https://aka.doubaocdn.com/s/1Te89B4Mgd",
+    "versionCode": 205,
+    "versionName": "2.2.0-beta129",
     "size": 2129626,
-    "sha256": "ebe79c44a95efe56b65d53771db1470b9b0ec701db513f7bbcff35e4daa07e01",
-    "note": "beta128：启动链路逐步留痕（进程启动→启动器点击→详情页进入→索引读取→游戏页创建），诊断卡同时显示崩溃记录。",
+    "sha256": "b4c83c15d0afb3673b8d16d9fcc3b61087aa50a7d0c96c095c6414c1f12eb2d6",
+    "note": "beta129：补声明 4 个未注册页面（修站内工具页闪退），桥接库逐个自检，启动链路在环境变量之后继续留痕。",
     "force": false
   }
 }
