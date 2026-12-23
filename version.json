@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 22:52:00",
+  "updated_at": "2026-12-23 09:10:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/O49CNOzes8",
-    "cdn": "https://aka.doubaocdn.com/s/O49CNOzes8",
-    "apk_cdn": "https://aka.doubaocdn.com/s/O49CNOzes8",
-    "versionCode": 188,
-    "versionName": "2.2.0-beta112",
+    "url": "https://aka.doubaocdn.com/s/1DZNcJc0vn",
+    "cdn": "https://aka.doubaocdn.com/s/1DZNcJc0vn",
+    "apk_cdn": "https://aka.doubaocdn.com/s/1DZNcJc0vn",
+    "versionCode": 189,
+    "versionName": "2.2.0-beta113",
     "size": 2121253,
-    "sha256": "71fe0ddf8c680fee5d30e478f6244545efb734bbac3cda33fdebfff11790ff2c",
-    "note": "beta112：网络层加入磁盘缓存，冷启动与弱网直接读取上次结果，网络失败回落本地内容；内容页 WebView 启用标准缓存；音乐页取消禁用缓存。",
+    "sha256": "a7b5d326726c80db98047bc95411c0bf534c182e99b7e1221695ce4a78aefc89",
+    "note": "beta113：ID 查询接入物品与方块材质图标，缺失纹理自动回退并隐藏占位；图标懒加载，长列表不卡。",
     "force": false
   }
 }
