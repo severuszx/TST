@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-23 13:52:00",
+  "updated_at": "2026-12-23 14:20:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
     "versionName": "2.1.1",
-    "note": "正式版：终端闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
+    "note": "正式版：终闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
     "force": false,
     "size": 1013133,
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/T1s2vR5xtP",
-    "cdn": "https://aka.doubaocdn.com/s/T1s2vR5xtP",
-    "apk_cdn": "https://aka.doubaocdn.com/s/T1s2vR5xtP",
-    "versionCode": 199,
-    "versionName": "2.2.0-beta123",
+    "url": "https://aka.doubaocdn.com/s/zZkflj28jY",
+    "cdn": "https://aka.doubaocdn.com/s/zZkflj28jY",
+    "apk_cdn": "https://aka.doubaocdn.com/s/zZkflj28jY",
+    "versionCode": 200,
+    "versionName": "2.2.0-beta124",
     "size": 2129626,
-    "sha256": "a4d69641ccecd6f696e5eadc4bb532a7fd9d4d5336a1bd230d01dd5e7765b373",
-    "note": "beta123：启动器新增「上次启动输出」，直接显示 Java 进程退出码与运行输出，可一键复制。",
+    "sha256": "780dfb13b6cc8f7baf95d6e57f4480ba1923151666fc87082022e8be7629a010",
+    "note": "beta124：移除客户端进程内载入 libjvm 的预检，改为文件头校验；该载入会初始化 JVM 并终止进程。",
     "force": false
   }
 }
