@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 23:40:00",
+  "updated_at": "2026-12-24 00:05:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/XXgP2TbNN3",
-    "cdn": "https://aka.doubaocdn.com/s/XXgP2TbNN3",
-    "apk_cdn": "https://aka.doubaocdn.com/s/XXgP2TbNN3",
-    "versionCode": 208,
-    "versionName": "2.2.0-beta132",
+    "url": "https://aka.doubaocdn.com/s/9h9BlgJ4a2",
+    "cdn": "https://aka.doubaocdn.com/s/9h9BlgJ4a2",
+    "apk_cdn": "https://aka.doubaocdn.com/s/9h9BlgJ4a2",
+    "versionCode": 209,
+    "versionName": "2.2.0-beta133",
     "size": 2133722,
-    "sha256": "55ba1b4031c5d996a39cab5737345317c45feec20c4b01c919faaae42ba31fd3",
-    "note": "beta132：启动前在独立进程试加载桥接库，加载会终止进程时直接给出结论，不再让游戏页反复闪回。",
+    "sha256": "5e1be50e8569bd77862313f95deaec5e6994cc06203f7dd2ef18af995ffbc6a4",
+    "note": "beta133：详情页启动同样先过桥接闸门，桥接不可用时不进游戏页，直接给出结论。",
     "force": false
   }
 }
