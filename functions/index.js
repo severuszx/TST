@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261221i';
+const V = '20261223a';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const SKIN_GUARD = '<script>(function(){try{if(/(^|[?&])(embed|client|app)=1/.test(location.search))document.documentElement.className+=" tst-ai-client"}catch(e){}})();</script>\n'
   + '<style id="aiClientGuard">html.tst-ai-client body #ai .ai-head{visibility:hidden;animation:tstHeadIn 0s linear .6s forwards}'
@@ -23,7 +23,6 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/ai-ui.js?v=' + V + '"></script>\n'
   + '<script src="/ai-extra.js?v=' + V + '"></script>\n'
   + '<script src="/ai-client.js?v=' + V + '"></script>\n'
-  + '<script src="/nav-float.js?v=' + V + '"></script>\n'
   + '<script src="/chat-fix.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
   + '<script src="/event-fix.js?v=' + V + '"></script>\n';
