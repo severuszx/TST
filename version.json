@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 11:47:00",
+  "updated_at": "2026-12-23 12:05:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/KKIF2VEGid",
-    "cdn": "https://aka.doubaocdn.com/s/KKIF2VEGid",
-    "apk_cdn": "https://aka.doubaocdn.com/s/KKIF2VEGid",
-    "versionCode": 193,
-    "versionName": "2.2.0-beta117",
+    "url": "https://aka.doubaocdn.com/s/5qSKeoxOve",
+    "cdn": "https://aka.doubaocdn.com/s/5qSKeoxOve",
+    "apk_cdn": "https://aka.doubaocdn.com/s/5qSKeoxOve",
+    "versionCode": 194,
+    "versionName": "2.2.0-beta118",
     "size": 2125349,
-    "sha256": "ba9db3872be66b834afaeed97eb47d927c0e79e55ce618ce8c8a772868a52226",
-    "note": "beta117：修正公告列表止于 beta82，版本节点改为读取发布清单并置于最前；悬浮导航居中横排。",
+    "sha256": "b9cd88cc9e9ea1ddf861f1088284d3803464fba12efcb829ffeb45ff7c5969bf",
+    "note": "beta118：悬浮导航放大触控区，单项 48dp 高、72dp 宽、字号 14.5sp，新增按下反馈；公告版本节点读取发布清单。",
     "force": false
   }
 }
