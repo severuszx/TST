@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 10:05:00",
+  "updated_at": "2026-12-23 11:02:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/bF5BQ5a9oK",
-    "cdn": "https://aka.doubaocdn.com/s/bF5BQ5a9oK",
-    "apk_cdn": "https://aka.doubaocdn.com/s/bF5BQ5a9oK",
-    "versionCode": 190,
-    "versionName": "2.2.0-beta114",
+    "url": "https://aka.doubaocdn.com/s/bU55gTUkEQ",
+    "cdn": "https://aka.doubaocdn.com/s/bU55gTUkEQ",
+    "apk_cdn": "https://aka.doubaocdn.com/s/bU55gTUkEQ",
+    "versionCode": 191,
+    "versionName": "2.2.0-beta115",
     "size": 2121253,
-    "sha256": "55b9dd32f68577d88817015efa503313162840867e6752f5020704c7c0a8f9e7",
-    "note": "beta114：原生页改为悬浮导航（首页、目录、返回常驼右下），首页移除底部标签栅；命令助手的目标选择器与输入框统一为同一圆角、描边与字号。",
+    "sha256": "0f85d9c18e64d3962b583217591c9ff47d8f039c91a2398cd2ac5f868bfae31e",
+    "note": "beta115：首页快捷区改为四格卡片（命令助手、ID 查询、百宝箱、公告），新增区块标题；底部标签栅与悬浮胶囊并存问题一并清理。",
     "force": false
   }
 }
