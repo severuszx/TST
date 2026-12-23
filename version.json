@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 14:40:00",
+  "updated_at": "2026-12-23 21:25:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/6UUDxrmgXT",
-    "cdn": "https://aka.doubaocdn.com/s/6UUDxrmgXT",
-    "apk_cdn": "https://aka.doubaocdn.com/s/6UUDxrmgXT",
-    "versionCode": 201,
-    "versionName": "2.2.0-beta125",
+    "url": "https://aka.doubaocdn.com/s/9JhA6UICKy",
+    "cdn": "https://aka.doubaocdn.com/s/9JhA6UICKy",
+    "apk_cdn": "https://aka.doubaocdn.com/s/9JhA6UICKy",
+    "versionCode": 202,
+    "versionName": "2.2.0-beta126",
     "size": 2129626,
-    "sha256": "e349cc2d110e72c71d808ad2e2cf0f19361aa8fb5447681b373e9c050a4d93d7",
-    "note": "beta125：启动失败后回到启动器，顶部直接显示上次启动的退出码与输出末尾，无需自行查找日志。",
+    "sha256": "6558293e4d7dd38859f49e2b12e11d1ccc62363f8071095ec837cc1c83ad2f7a",
+    "note": "beta126：启动失败回到启动器页时，顶部显示游戏进程自己的日志末尾，可直接看到终止在哪个阶段。",
     "force": false
   }
 }
