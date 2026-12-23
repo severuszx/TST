@@ -9,51 +9,32 @@ export async function onRequest(context) {
   const key = String(req.headers.get('x-tst-key') || '');
   if (key !== ((env && env.TST_TOKEN) || KEY_FALLBACK)) return json({ ok: false, error: 'forbidden' }, 403);
 
-  const out = { ok: true, mail: {}, tables: [], counts: {} };
-  out.mail.hasKey = !!String(env.RESEND_KEY || '').trim();
-  out.mail.keyLen = String(env.RESEND_KEY || '').trim().length;
-  out.mail.from = String(env.MAIL_FROM || '(默认 no-reply@theslowtide.pages.dev)');
-
-  if (out.mail.hasKey) {
-    try {
-      const r = await fetch('https://api.resend.com/domains', { headers: { authorization: 'Bearer ' + String(env.RESEND_KEY).trim() } });
-      let d = null;
-      try { d = await r.json(); } catch (e) {}
-      out.mail.status = r.status;
-      out.mail.domains = ((d && d.data) || []).map(function (x) { return { name: x.name, status: x.status }; });
-      if (!r.ok) out.mail.detail = JSON.stringify(d).slice(0, 240);
-    } catch (e) {
-      out.mail.error = String((e && e.message) || e).slice(0, 160);
-    }
-  }
+  const out = { ok: true, mail: {}, counts: {}, cols: {} };
+  out.mail.hasResend = !!String(env.RESEND_KEY || '').trim();
+  out.mail.hasBrevo = !!String(env.BREVO_KEY || '').trim();
+  out.mail.hasSendgrid = !!String(env.SENDGRID_KEY || '').trim();
+  out.mail.hasSmtp = !!String(env.SMTP_URL || '').trim();
+  out.mail.from = String(env.MAIL_FROM || '(默认)');
+  out.mail.fromAddr = String(env.MAIL_FROM_ADDR || '(未设)');
+  out.mail.replyTo = String(env.MAIL_REPLY_TO || '(未设)');
 
   const DB = env.TST_DB;
-  if (!DB) {
-    out.error = 'no_db';
-    return json(out);
-  }
-  try {
-    const t = await DB.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();
-    out.tables = ((t && t.results) || []).map(function (x) { return x.name; });
-  } catch (e) {
-    out.tablesErr = String((e && e.message) || e).slice(0, 160);
-  }
-  const pairs = [['fb', 'fb'], ['feedback', 'feedback'], ['users', 'users']];
-  for (const p of pairs) {
+  if (!DB) return json(Object.assign(out, { error: 'no_db' }));
+  const t = await DB.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();
+  const names = ((t && t.results) || []).map(function (x) { return x.name; });
+  out.tables = names;
+  const watch = names.filter(function (n) { return /fb|feed|report|appeal|outbox|mail|msg|suggest|idea/i.test(n); });
+  for (const n of watch) {
     try {
-      const c = await DB.prepare('SELECT COUNT(*) AS n FROM ' + p[0]).first();
-      out.counts[p[1]] = c && c.n;
+      const c = await DB.prepare('SELECT COUNT(*) AS n FROM "' + n + '"').first();
+      out.counts[n] = c && c.n;
     } catch (e) {
-      out.counts[p[1]] = 'ERR ' + String((e && e.message) || e).slice(0, 80);
+      out.counts[n] = 'ERR';
     }
+    try {
+      const p = await DB.prepare('PRAGMA table_info("' + n + '")').all();
+      out.cols[n] = ((p && p.results) || []).map(function (x) { return x.name; }).join(',');
+    } catch (e) {}
   }
-  try {
-    const pl = await DB.prepare('PRAGMA table_info(feedback)').all();
-    out.feedbackCols = ((pl && pl.results) || []).map(function (x) { return x.name; });
-  } catch (e) {}
-  try {
-    const pl2 = await DB.prepare('PRAGMA table_info(fb)').all();
-    out.fbCols = ((pl2 && pl2.results) || []).map(function (x) { return x.name; });
-  } catch (e) {}
   return json(out);
 }
