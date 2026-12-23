@@ -5,7 +5,7 @@
   var REALMS = 'https://mc.163.com/open/mc_realms/?realms=2702388110E';
   var CODE = '39739017';
   var EXPIRE = '2027-01-20';
-  var IDX = '其他服务器 亡者世界 整合包山头 Realms 邀请链接 生存租赁服 服号 39739017 网易版 运营方 到期时间 独立服务器 第三方服务器';
+  var IDX = '其他服务器 亡者世界 整合包山头 Realms 邀请链接 生存租赁服 服号 39739017 网易版 运营方 到期时间 独立服务器';
 
   function toast(t) {
     if (typeof window.showToast === 'function') { window.showToast(t); return; }
@@ -13,7 +13,7 @@
     d.textContent = t;
     d.style.cssText = 'position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:rgba(24,37,34,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:8px;z-index:100000;max-width:80vw;line-height:1.6;';
     document.body.appendChild(d);
-    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2600);
+    setTimeout(function () { if (d.parentNode) document.body.removeChild(d); }, 2600);
   }
 
   function copy(text, okTip) {
@@ -65,30 +65,29 @@
       + '<style>#servers a.btn,#servers button.btn{text-decoration:none;}#servers .x-facts div b{white-space:nowrap;}#servers .sv-note{font-size:13px;color:var(--text-secondary);margin:10px 0 0;line-height:1.8}</style>'
       + '<div class="container">'
       + '<div class="section-title">其他服务器</div>'
-      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">本栏目收录 The Slow Tide 之外的服务器入口。本站只做入口与信息展示，不参与这些服务器的运营、规则制定、账号处理与封禁申诉。每张卡片单独标注运营方、开放期限与进入方式，标注为“服务器官方”的条目由该服务器运营方自行管理；后续收录的第三方服务器同样在卡片中单独标明运营方。</p>'
-      + '<p class="sv-note">Realms 邀请链接用于游戏内加入：复制链接后，在网易版《我的世界》「好友」→「加入 Realms」中粘贴进入。</p></div>'
+      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">本栏目收录 The Slow Tide 之外的服务器入口。以下两个条目均由 The Slow Tide 运营，规则、账号与封禁申诉按本站流程处理；每张卡片单独标注开放期限与进入方式。</p>'
       + '<div class="card-grid">'
       + '<div class="card"><h3>亡者世界 · 整合包山头</h3>'
       + '<div class="content">网易版整合包山头，承载整合包玩法与联机进度。</div>'
       + '<div class="x-facts" style="margin-top:12px;">'
       + '<div><b>版本</b><span>网易版《我的世界》</span></div>'
-      + '<div><b>运营方</b><span>亡者世界服务器官方</span></div>'
+      + '<div><b>运营方</b><span>The Slow Tide（本站）</span></div>'
       + '<div><b>到期时间</b><span id="svExpire">' + expireText() + '</span></div>'
       + '<div><b>进入方式</b><span>复制 Realms 邀请链接，在游戏内加入</span></div></div>'
       + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">'
       + '<button class="btn btn-primary" type="button" id="copyRealms">复制 Realms 链接</button>'
       + '<a class="btn" href="' + REALMS + '" target="_blank" rel="noopener">查看链接原文</a></div></div>'
-      + '<div class="card"><h3>亡者世界 · 生存租赁服</h3>'
-      + '<div class="content">网易版生存租赁服，服号 ' + CODE + '。</div>'
+      + '<div class="card"><h3>生存租赁服</h3>'
+      + '<div class="content">独立的网易版生存租赁服，与亡者世界没有隶属关系，服号 ' + CODE + '。</div>'
       + '<div class="x-facts" style="margin-top:12px;">'
       + '<div><b>版本</b><span>网易版《我的世界》</span></div>'
-      + '<div><b>运营方</b><span>亡者世界服务器官方</span></div>'
+      + '<div><b>运营方</b><span>The Slow Tide（本站）</span></div>'
       + '<div><b>到期时间</b><span>永久续费，长期开放</span></div>'
       + '<div><b>进入方式</b><span>游戏内搜索服号 ' + CODE + '</span></div></div>'
       + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">'
       + '<button class="btn btn-primary" type="button" id="copyRealmCode">复制服号</button></div></div>'
       + '</div>'
-      + '<p class="sv-note">以上条目的服务器与规则由对应运营方管理，本站不接受其账号、封禁与纠纷处理请求。</p>'
+      + '<p class="sv-note">以上条目由 The Slow Tide 运营，账号、封禁与纠纷按站内反馈渠道处理。</p>'
       + '</div>';
     var anchor = document.getElementById('event') || document.querySelector('.page');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
@@ -96,7 +95,7 @@
     var cp = sec.querySelector('#copyRealmCode');
     if (cp) cp.addEventListener('click', function () { copy(CODE, '服号已复制'); });
     var cr = sec.querySelector('#copyRealms');
-    if (cr) cr.addEventListener('click', function () { copy(REALMS, 'Realms 链接已复制，进游戏粘贴'); });
+    if (cr) cr.addEventListener('click', function () { copy(REALMS, 'Realms 链接已复制'); });
     var ex = sec.querySelector('#svExpire');
     if (ex) ex.textContent = expireText();
   }
