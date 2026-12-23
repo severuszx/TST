@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 21:45:00",
+  "updated_at": "2026-12-23 22:05:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/hKlttFLkDb",
-    "cdn": "https://aka.doubaocdn.com/s/hKlttFLkDb",
-    "apk_cdn": "https://aka.doubaocdn.com/s/hKlttFLkDb",
-    "versionCode": 203,
-    "versionName": "2.2.0-beta127",
+    "url": "https://aka.doubaocdn.com/s/OYShQwD3zY",
+    "cdn": "https://aka.doubaocdn.com/s/OYShQwD3zY",
+    "apk_cdn": "https://aka.doubaocdn.com/s/OYShQwD3zY",
+    "versionCode": 204,
+    "versionName": "2.2.0-beta128",
     "size": 2129626,
-    "sha256": "2546894694e77eee2bf3d9849fdc53d031039f393cc01caaaa2b6197a7f39031",
-    "note": "beta127：Java 启动器页常驻「启动诊断」卡，不再依赖是否有退出码；点击启动的行为先落盘，进程被终止也能看到停在哪个阶段。",
+    "sha256": "ebe79c44a95efe56b65d53771db1470b9b0ec701db513f7bbcff35e4daa07e01",
+    "note": "beta128：启动链路逐步留痕（进程启动→启动器点击→详情页进入→索引读取→游戏页创建），诊断卡同时显示崩溃记录。",
     "force": false
   }
 }
