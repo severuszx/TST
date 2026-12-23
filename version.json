@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 22:55:00",
+  "updated_at": "2026-12-23 23:15:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/Vc9iifUxbA",
-    "cdn": "https://aka.doubaocdn.com/s/Vc9iifUxbA",
-    "apk_cdn": "https://aka.doubaocdn.com/s/Vc9iifUxbA",
-    "versionCode": 206,
-    "versionName": "2.2.0-beta130",
-    "size": 2129626,
-    "sha256": "c68a412e0a561db44377d756570b76b5f8a9ccf77b28ce2068eb20c1bb00d311",
-    "note": "beta130：诊断收成一行，点开才是弹窗；启动不再调用会终止进程的动态库搜索路径设置；修复选区助手重复挂载视图导致的闪退。",
+    "url": "https://aka.doubaocdn.com/s/8APddmr2SQ",
+    "cdn": "https://aka.doubaocdn.com/s/8APddmr2SQ",
+    "apk_cdn": "https://aka.doubaocdn.com/s/8APddmr2SQ",
+    "versionCode": 207,
+    "versionName": "2.2.0-beta131",
+    "size": 2133722,
+    "sha256": "29b1220369bed0c4c1ab595bf1535453ce359655b0c19a09bf8cc9878e35fcec",
+    "note": "beta131：桥接库逐个试载，终止在哪一个库会自动记入跳过表，下次启动绕过它继续。",
     "force": false
   }
 }
