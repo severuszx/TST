@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 21:25:00",
+  "updated_at": "2026-12-23 21:45:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/9JhA6UICKy",
-    "cdn": "https://aka.doubaocdn.com/s/9JhA6UICKy",
-    "apk_cdn": "https://aka.doubaocdn.com/s/9JhA6UICKy",
-    "versionCode": 202,
-    "versionName": "2.2.0-beta126",
+    "url": "https://aka.doubaocdn.com/s/hKlttFLkDb",
+    "cdn": "https://aka.doubaocdn.com/s/hKlttFLkDb",
+    "apk_cdn": "https://aka.doubaocdn.com/s/hKlttFLkDb",
+    "versionCode": 203,
+    "versionName": "2.2.0-beta127",
     "size": 2129626,
-    "sha256": "6558293e4d7dd38859f49e2b12e11d1ccc62363f8071095ec837cc1c83ad2f7a",
-    "note": "beta126：启动失败回到启动器页时，顶部显示游戏进程自己的日志末尾，可直接看到终止在哪个阶段。",
+    "sha256": "2546894694e77eee2bf3d9849fdc53d031039f393cc01caaaa2b6197a7f39031",
+    "note": "beta127：Java 启动器页常驻「启动诊断」卡，不再依赖是否有退出码；点击启动的行为先落盘，进程被终止也能看到停在哪个阶段。",
     "force": false
   }
 }
