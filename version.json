@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 09:10:00",
+  "updated_at": "2026-12-23 10:05:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/1DZNcJc0vn",
-    "cdn": "https://aka.doubaocdn.com/s/1DZNcJc0vn",
-    "apk_cdn": "https://aka.doubaocdn.com/s/1DZNcJc0vn",
-    "versionCode": 189,
-    "versionName": "2.2.0-beta113",
+    "url": "https://aka.doubaocdn.com/s/bF5BQ5a9oK",
+    "cdn": "https://aka.doubaocdn.com/s/bF5BQ5a9oK",
+    "apk_cdn": "https://aka.doubaocdn.com/s/bF5BQ5a9oK",
+    "versionCode": 190,
+    "versionName": "2.2.0-beta114",
     "size": 2121253,
-    "sha256": "a7b5d326726c80db98047bc95411c0bf534c182e99b7e1221695ce4a78aefc89",
-    "note": "beta113：ID 查询接入物品与方块材质图标，缺失纹理自动回退并隐藏占位；图标懒加载，长列表不卡。",
+    "sha256": "55b9dd32f68577d88817015efa503313162840867e6752f5020704c7c0a8f9e7",
+    "note": "beta114：原生页改为悬浮导航（首页、目录、返回常驼右下），首页移除底部标签栅；命令助手的目标选择器与输入框统一为同一圆角、描边与字号。",
     "force": false
   }
 }
