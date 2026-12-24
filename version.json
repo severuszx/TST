@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 20:25:00",
+  "updated_at": "2026-12-24 20:50:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/CLkyVmfzij",
-    "cdn": "https://aka.doubaocdn.com/s/CLkyVmfzij",
-    "apk_cdn": "https://aka.doubaocdn.com/s/CLkyVmfzij",
-    "versionCode": 211,
-    "versionName": "2.2.0-beta135",
+    "url": "https://aka.doubaocdn.com/s/5L8keD0myx",
+    "cdn": "https://aka.doubaocdn.com/s/5L8keD0myx",
+    "apk_cdn": "https://aka.doubaocdn.com/s/5L8keD0myx",
+    "versionCode": 212,
+    "versionName": "2.2.0-beta136",
     "size": 2115506,
-    "sha256": "7edcec5f96a87c981955fe5efedb6235ffaa165655e78df5492876a06b739adb",
-    "note": "beta135：取消隔离自检对启动的拦截，点启动直接进游戏进程；桥接库载入即终止时记入跳过表并自动续跑，最多三次。",
+    "sha256": "9ea6262bacb0f7288394b15e1b009d957c35509d9501f89039e1079936cc1bc6",
+    "note": "beta136：自动续跑改由跳过表变化触发，游戏进程被信号带走也能继续；回到详情页即判定，不等返回值。",
     "force": false
   }
 }
