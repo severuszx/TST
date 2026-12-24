@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 21:55:00",
+  "updated_at": "2026-12-24 22:20:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/yEvPc49GEw",
-    "cdn": "https://aka.doubaocdn.com/s/yEvPc49GEw",
-    "apk_cdn": "https://aka.doubaocdn.com/s/yEvPc49GEw",
-    "versionCode": 216,
-    "versionName": "2.2.0-beta140",
+    "url": "https://aka.doubaocdn.com/s/sd0tG7PbvS",
+    "cdn": "https://aka.doubaocdn.com/s/sd0tG7PbvS",
+    "apk_cdn": "https://aka.doubaocdn.com/s/sd0tG7PbvS",
+    "versionCode": 217,
+    "versionName": "2.2.0-beta141",
     "size": 2185588,
-    "sha256": "a1c12d277360bcef7b1c73ce960c26fe3e7a27cfe15d84d2b3d59a5c767762ea",
-    "note": "beta140：换成自研 JNI 桥接库 libtstjvm.so，不再加载 PojavLauncher 的 libpojavexec；建 JVM 与调主类由本库完成。",
+    "sha256": "d4554e181062df0328160207dfd9b9b387e49d2316e89f5decf0db725dfe3d3d",
+    "note": "beta141：自研桥接库改用 RegisterNatives 显式注册 native 方法，避开符号名查找失败；新增桥接注册状态回读行。",
     "force": false
   }
 }
