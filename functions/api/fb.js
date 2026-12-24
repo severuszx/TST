@@ -97,65 +97,87 @@ function statusTextOf(st) {
   return { adopted: '已采纳', done: '已处理完成', rejected: '未采纳', reviewing: '处理中' }[st] || '已处理';
 }
 
-const FB_MAIL_TPL = '<!DOCTYPE html>\n'
-  + '<html lang="zh-CN">\n'
-  + '<head>\n'
-  + '<meta charset="UTF-8">\n'
-  + '<title>反馈处理结果</title>\n'
-  + '</head>\n'
-  + '<body style="margin:0;padding:0;background:#f4f5f6;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Microsoft YaHei\',Arial,sans-serif;color:#2b2f33;">\n'
-  + '  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f6;padding:28px 14px;">\n'
-  + '    <tr>\n'
-  + '      <td align="center">\n'
-  + '        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border:1px solid #e3e7ea;border-radius:8px;overflow:hidden;">\n'
-  + '\n'
-  + '          <tr>\n'
-  + '            <td style="padding:24px 28px 16px 28px;border-bottom:1px solid #edf0f2;">\n'
-  + '              <div style="font-size:17px;font-weight:700;color:#244b4a;letter-spacing:0.5px;">\n'
-  + '                The Slow Tide\n'
-  + '              </div>\n'
-  + '            </td>\n'
-  + '          </tr>\n'
-  + '\n'
-  + '          <tr>\n'
-  + '            <td style="padding:24px 28px 18px 28px;font-size:14px;line-height:1.8;color:#4a5157;">\n'
-  + '              你之前在官网提交的反馈已经处理完毕，内容如下。\n'
-  + '            </td>\n'
-  + '          </tr>\n'
-  + '\n'
-  + '          <tr>\n'
-  + '            <td style="padding:0 28px 18px 28px;">\n'
-  + '              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">你的反馈</div>\n'
-  + '              <div style="background:#f7f8f9;border-left:3px solid #8b9da1;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{feedback_content}}</div>\n'
-  + '            </td>\n'
-  + '          </tr>\n'
-  + '\n'
-  + '          <tr>\n'
-  + '            <td style="padding:0 28px 18px 28px;">\n'
-  + '              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">处理结果</div>\n'
-  + '              <div style="background:#f3f8f4;border-left:3px solid #6f9b7c;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{solution_content}}</div>\n'
-  + '            </td>\n'
-  + '          </tr>\n'
-  + '\n'
-  + '          <tr>\n'
-  + '            <td style="padding:0 28px 24px 28px;font-size:13px;line-height:1.8;color:#7a838a;">\n'
-  + '              如果还有其他问题或想法，可以继续在官网反馈页提交。\n'
-  + '            </td>\n'
-  + '          </tr>\n'
-  + '\n'
-  + '          <tr>\n'
-  + '            <td style="padding:14px 28px 20px 28px;border-top:1px solid #edf0f2;font-size:12px;line-height:1.8;color:#9aa3aa;">\n'
-  + '              官网：theslowtide.pages.dev<br>\n'
-  + '              QQ群：833470853\n'
-  + '            </td>\n'
-  + '          </tr>\n'
-  + '\n'
-  + '        </table>\n'
-  + '      </td>\n'
-  + '    </tr>\n'
-  + '  </table>\n'
-  + '</body>\n'
-  + '</html>';
+const FB_MAIL_TPL = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反馈处理结果</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f5f6;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#2b2f33;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f6;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border:1px solid #e3e7ea;border-radius:8px;overflow:hidden;">
+
+          <tr>
+            <td style="padding:24px 28px 16px 28px;border-bottom:1px solid #edf0f2;">
+              <div style="font-size:17px;font-weight:700;color:#244b4a;letter-spacing:0.5px;">
+                The Slow Tide
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:24px 28px 10px 28px;font-size:14px;line-height:1.8;color:#4a5157;">
+              本次提交的反馈已处理完毕，结果如下。
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 28px 18px 28px;font-size:12px;line-height:1.8;color:#7a838a;">
+              编号 #{{feedback_id}} &nbsp;·&nbsp; 提交时间 {{created_at}}（北京时间） &nbsp;·&nbsp; 处理状态 {{status_text}}
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 28px 18px 28px;">
+              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">你的反馈</div>
+              <div style="background:#f7f8f9;border-left:3px solid #8b9da1;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{feedback_content}}</div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 28px 18px 28px;">
+              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">处理结果</div>
+              <div style="background:#f3f8f4;border-left:3px solid #6f9b7c;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{solution_content}}</div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 28px 18px 28px;font-size:13px;line-height:1.8;color:#7a838a;">
+              需要补充说明或追问，请在官网反馈页找到编号 #{{feedback_id}} 的反馈继续提交。
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 28px 22px 28px;font-size:12px;line-height:1.8;color:#9aa3aa;">
+              本邮件由系统自动发送，无需回复。
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:14px 28px 20px 28px;border-top:1px solid #edf0f2;font-size:12px;line-height:1.8;color:#9aa3aa;">
+              官网：theslowtide.pages.dev<br>
+              反馈页：theslowtide.pages.dev/?p=feedback<br>
+              QQ群：833470853
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+function fmtTime(sec) {
+  const n = Number(sec || 0);
+  if (!n) return '';
+  const d = new Date((n + 8 * 3600) * 1000);
+  const p = function (x) { return String(x).padStart(2, '0'); };
+  return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+}
 
 function mailBody(row) {
   const title = clip(row.title, 80);
@@ -164,7 +186,10 @@ function mailBody(row) {
   const solution = clip(row.reply, 300) || statusTextOf(row.status);
   return FB_MAIL_TPL
     .replace(/\{\{feedback_content\}\}/g, esc(content))
-    .replace(/\{\{solution_content\}\}/g, esc(solution));
+    .replace(/\{\{solution_content\}\}/g, esc(solution))
+    .replace(/\{\{feedback_id\}\}/g, String(row.id || ''))
+    .replace(/\{\{created_at\}\}/g, esc(fmtTime(row.created)) || '—')
+    .replace(/\{\{status_text\}\}/g, esc(statusTextOf(row.status)));
 }
 
 async function sendResend(env, row) {
