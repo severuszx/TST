@@ -311,9 +311,8 @@
     var h = (location.hash || '').replace(/^#/, '');
     var q = '';
     try { q = new URLSearchParams(location.search).get('p') || ''; } catch (e) {}
-    if (h === 'feedback' || q === 'feedback') {
-      if (typeof window.switchPage === 'function') window.switchPage('feedback');
-    }
+    var key = q || (h === 'feedback' ? 'feedback' : '');
+    if (key && typeof window.switchPage === 'function' && document.getElementById(key)) window.switchPage(key);
   }
 
   function boot() {

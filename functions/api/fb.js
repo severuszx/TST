@@ -145,21 +145,35 @@ const FB_MAIL_TPL = `<!DOCTYPE html>
           </tr>
 
           <tr>
+            <td align="center" style="padding:6px 28px 20px 28px;">
+              <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
+                <tr>
+                  <td align="center" bgcolor="#244b4a" style="border-radius:6px;">
+                    <a href="https://theslowtide.pages.dev/?p=feedback" target="_blank" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:6px;">打开官网反馈页</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
             <td style="padding:0 28px 18px 28px;font-size:13px;line-height:1.8;color:#7a838a;">
-              需要补充说明或追问，请在官网反馈页找到编号 #{{feedback_id}} 的反馈继续提交。
+              需要补充说明或追问，可在反馈页找到编号 #{{feedback_id}} 的反馈继续提交。
             </td>
           </tr>
 
           <tr>
             <td style="padding:0 28px 22px 28px;font-size:12px;line-height:1.8;color:#9aa3aa;">
-              本邮件由系统自动发送，无需回复。
+              本邮件由系统自动发送，无需回复。邮箱地址仅用于账号验证与反馈通知，不用于营销推送；数据处理方式见<a href="https://theslowtide.pages.dev/?p=privacy" target="_blank" style="color:#6f9b7c;text-decoration:none;">《隐私政策》</a>。
             </td>
           </tr>
 
           <tr>
             <td style="padding:14px 28px 20px 28px;border-top:1px solid #edf0f2;font-size:12px;line-height:1.8;color:#9aa3aa;">
-              官网：theslowtide.pages.dev<br>
-              反馈页：theslowtide.pages.dev/?p=feedback<br>
+              <a href="https://theslowtide.pages.dev/" target="_blank" style="color:#7a838a;text-decoration:none;">官网</a>
+              &nbsp;·&nbsp; <a href="https://theslowtide.pages.dev/?p=feedback" target="_blank" style="color:#7a838a;text-decoration:none;">反馈页</a>
+              &nbsp;·&nbsp; <a href="https://theslowtide.pages.dev/?p=privacy" target="_blank" style="color:#7a838a;text-decoration:none;">隐私政策</a>
+              <br>
               QQ群：833470853
             </td>
           </tr>

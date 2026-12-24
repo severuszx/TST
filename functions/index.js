@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261223a';
+const V = '20261224a';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const SKIN_GUARD = '<script>(function(){try{if(/(^|[?&])(embed|client|app)=1/.test(location.search))document.documentElement.className+=" tst-ai-client"}catch(e){}})();</script>\n'
   + '<style id="aiClientGuard">html.tst-ai-client body #ai .ai-head{visibility:hidden;animation:tstHeadIn 0s linear .6s forwards}'
