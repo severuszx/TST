@@ -1,0 +1,24 @@
+name: mail-links
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mail_links.py'
+      - '.github/workflows/mail-links.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch mail links and deep link
+        run: python3 mail_links.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "feat: 邮件加入站内入口与隐私政策链接，站内深链支持任意页面"
+          git push
