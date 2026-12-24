@@ -1,0 +1,30 @@
+name: split embeds
+
+on:
+  push:
+    paths:
+      - split_embeds.mjs
+      - .github/workflows/split-embeds.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 外置嵌入页面
+        run: node split_embeds.mjs
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html embed functions/_middleware.js
+          if git diff --cached --quiet; then echo "无变化，跳过提交"; exit 0; fi
+          git commit -m "perf: 嵌入页面外置为独立文件并按需加载"
+          git push

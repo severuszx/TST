@@ -36,3 +36,6 @@
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/embed/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
