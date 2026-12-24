@@ -1,33 +1,18 @@
 #!/usr/bin/env python3
-# 首页瘦身：把内联样式与两个大内联脚本改成外链文件（带内容哈希）。
+# 首页瘦身：把内联样式合并成一个外链样式表（带内容哈希）。
 # 处理前先屏蔽所有 <script>…</script>（含 type="text/plain" 嵌入文档），
 # 保证嵌入文档内部的 <style> 与脚本一字不动。
+# 注意：不抽取内联脚本。functions/_middleware.js 依赖在首页 HTML 内做字符串替换，
+# 脚本一旦外链，发帖、删帖、公告分享、加载提示等补丁会静默失效。
 import hashlib
 import pathlib
 import re
 
 SRC = pathlib.Path('index.html')
 KEEP_STYLE_IDS = {'aiClientGuard'}
-JS_MIN = 20000
 
 s = SRC.read_text(encoding='utf-8')
 script_re = re.compile(r'<script\b([^>]*)>(.*?)</script>', re.S | re.I)
-
-created = []
-pieces = []
-last = 0
-for m in script_re.finditer(s):
-    attrs, code = m.group(1), m.group(2)
-    if 'text/plain' in attrs.lower() or len(code) < JS_MIN:
-        continue
-    digest = hashlib.sha1(code.encode('utf-8')).hexdigest()[:8]
-    name = 'tst-inline.%s.js' % digest
-    pathlib.Path(name).write_text(code, encoding='utf-8')
-    created.append((name, len(code)))
-    pieces.append(s[last:m.start()])
-    pieces.append('<script src="/%s"></script>' % name)
-    last = m.end()
-stage1 = ''.join(pieces) + s[last:] if pieces else s
 
 scripts = []
 
@@ -37,7 +22,7 @@ def mask(m):
     return '\x00SCRIPT%d\x00' % (len(scripts) - 1)
 
 
-masked = script_re.sub(mask, stage1)
+masked = script_re.sub(mask, s)
 style_re = re.compile(r'<style([^>]*)>(.*?)</style>', re.S | re.I)
 parts = []
 first_at = None
@@ -73,6 +58,4 @@ result = re.sub(r'\x00SCRIPT(\d+)\x00', lambda m: scripts[int(m.group(1))], resu
 
 SRC.write_text(result, encoding='utf-8')
 print('样式外链 /%s（%d 字节）' % (css_name, len(css)))
-for name, size in created:
-    print('脚本外链 /%s（%d 字节）' % (name, size))
-print('首页 %d → %d 字节' % (len(s), len(result)))
+print('首页 %d → %d 字符' % (len(s), len(result)))
