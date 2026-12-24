@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 00:05:00",
+  "updated_at": "2026-12-24 20:15:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/9h9BlgJ4a2",
-    "cdn": "https://aka.doubaocdn.com/s/9h9BlgJ4a2",
-    "apk_cdn": "https://aka.doubaocdn.com/s/9h9BlgJ4a2",
-    "versionCode": 209,
-    "versionName": "2.2.0-beta133",
-    "size": 2133722,
-    "sha256": "5e1be50e8569bd77862313f95deaec5e6994cc06203f7dd2ef18af995ffbc6a4",
-    "note": "beta133：详情页启动同样先过桥接闸门，桥接不可用时不进游戏页，直接给出结论。",
+    "url": "https://aka.doubaocdn.com/s/Tj3VyVklsX",
+    "cdn": "https://aka.doubaocdn.com/s/Tj3VyVklsX",
+    "apk_cdn": "https://aka.doubaocdn.com/s/Tj3VyVklsX",
+    "versionCode": 210,
+    "versionName": "2.2.0-beta134",
+    "size": 2115506,
+    "sha256": "74d1c56efeb9d9c2b07f7d94ee28c8784b4ddbdb345250d584836177a51b01f9",
+    "note": "beta134：修复桥接自检结论弹窗在页面已关闭时弹出、导致客户端整进程退出的问题；结论改写入启动诊断。",
     "force": false
   }
 }
