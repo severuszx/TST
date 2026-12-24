@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 21:12:00",
+  "updated_at": "2026-12-24 21:20:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/MNcVFPDHop",
-    "cdn": "https://aka.doubaocdn.com/s/MNcVFPDHop",
-    "apk_cdn": "https://aka.doubaocdn.com/s/MNcVFPDHop",
-    "versionCode": 214,
-    "versionName": "2.2.0-beta138",
+    "url": "https://aka.doubaocdn.com/s/DefWvzCEv7",
+    "cdn": "https://aka.doubaocdn.com/s/DefWvzCEv7",
+    "apk_cdn": "https://aka.doubaocdn.com/s/DefWvzCEv7",
+    "versionCode": 215,
+    "versionName": "2.2.0-beta139",
     "size": 2181420,
-    "sha256": "226841c5a87a5ab0b58c959aa9e8817b4591e96df53adc74cb7a3c97905df5d2",
-    "note": "beta138：五个桥接库随 APK 装入应用原生库目录，改用安装目录加载；补齐 net.kdt.pojavlaunch.Logger、ExitActivity、CriticalNativeTest 三个类，消除桥接库载入时的类查找失败。",
+    "sha256": "54805040d0f2e765a21e70dfe51e600bd11462a7997ed2033474dd6c4ef4b2db",
+    "note": "beta139：跳过 libpojavexec.so 的链接期构造入口（env_init），验证桥接库能否载入；预载日志补载入耗时与失败原因。",
     "force": false
   }
 }
