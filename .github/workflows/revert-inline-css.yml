@@ -1,0 +1,25 @@
+name: revert-inline-css
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'revert_inline_css.sh'
+      - '.github/workflows/revert-inline-css.yml'
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash revert_inline_css.sh
+      - name: Commit
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo clean; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "revert: 回滚样式外链（嵌入文档样式被误合并）"
+          git push
