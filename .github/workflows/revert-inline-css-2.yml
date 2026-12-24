@@ -1,0 +1,27 @@
+name: revert-inline-css-2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'revert_css.sh'
+      - '.github/workflows/revert-inline-css-2.yml'
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Revert index.html to previous version
+        run: bash revert_css.sh
+      - name: Commit
+        run: |
+          git status --porcelain
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo clean; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "revert: 回滚首页样式外链，恢复嵌入文档样式"
+          git push
