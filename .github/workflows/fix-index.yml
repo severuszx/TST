@@ -1,0 +1,27 @@
+name: fix-index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'fix_index.sh'
+      - '.github/workflows/fix-index.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore good index.html then slim
+        run: bash fix_index.sh
+      - name: Commit
+        run: |
+          git status --porcelain
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo clean; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "perf: 恢复首页正确版本并改外链样式与大脚本"
+          git push
