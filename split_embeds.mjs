@@ -1,7 +1,7 @@
 import fs from 'fs';
 
 const KEYS = ['hogwarts', 'planning', 'tool', 'rank', 'market', 'treehole', 'appeal', 'report'];
-const STUB = (k) => '<script type="text/plain" id="embed-' + k + '" data-src="/embed/' + k + '.html"></script>';
+const STUB = (k) => '<script type="text/plain" id="embed-' + k + '" data-src="/embed/' + k + '"></script>';
 
 // 载入站点文案替换表，保持抽取后的文案与线上一致
 let cj = fs.readFileSync('functions/_copy_fix.js', 'utf8');
@@ -72,6 +72,13 @@ for (const k of KEYS) {
   fs.writeFileSync('embed/' + k + '.html', fixed, 'utf8');
   html = html.slice(0, m.index) + STUB(k) + html.slice(m.index + m[0].length);
   report.push(k + ': 抽取 ' + raw.length + ' 字符 -> embed/' + k + '.html');
+}
+
+// 外置入口统一为无扩展名地址，避免 Pages 对 .html 的 308 跳转
+for (const k of KEYS) {
+  const oldSrc = 'id="embed-' + k + '" data-src="/embed/' + k + '.html"';
+  const newSrc = 'id="embed-' + k + '" data-src="/embed/' + k + '"';
+  if (html.indexOf(oldSrc) >= 0) html = html.split(oldSrc).join(newSrc);
 }
 
 // 让 loadEmbed 支持按需拉取
