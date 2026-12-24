@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月度报告 - The Slow Tide</title>
+<meta name="description" content="每月/每年的个人游戏数据报告：在线时长、金币收支、死亡次数、财富排名。">
+<style>
+body{background:var(--bg,#f3f5f8);color:var(--text,#1f2937);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;}
+.rp-main{padding:26px 0 46px;max-width:900px;}
+.rp-title{font-size:24px;font-weight:800;letter-spacing:.5px;}
+.rp-sub{font-size:13px;color:var(--text-secondary,#5b6675);margin:4px 0 16px;}
+.rp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.rp-tabs button{padding:6px 14px;border:1px solid var(--border,#e2e8f0);background:var(--card,#fff);border-radius:6px;font-size:13px;cursor:pointer;color:var(--text,#1f2937);}
+.rp-tabs button.on{background:var(--accent-soft,rgba(82,82,91,.1));border-color:var(--accent,#52525b);font-weight:700;}
+.rp-stage{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:var(--shadow,0 4px 14px rgba(15,23,42,.06));min-height:320px;padding:26px;position:relative;}
+.rp-page{display:none;}
+.rp-page.on{display:block;}
+.rp-kicker{font-size:12px;letter-spacing:2px;color:var(--text-secondary,#5b6675);text-transform:uppercase;}
+.rp-big{font-size:38px;font-weight:800;letter-spacing:.5px;margin:6px 0 4px;}
+.rp-big small{font-size:15px;font-weight:600;color:var(--text-secondary,#5b6675);margin-left:6px;}
+.rp-desc{font-size:14px;color:var(--text-secondary,#5b6675);line-height:1.9;}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px;}
+.rp-cell{border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:12px 14px;}
+.rp-cell .k{font-size:12px;color:var(--text-secondary,#5b6675);}
+.rp-cell .v{font-size:22px;font-weight:800;margin-top:2px;letter-spacing:.5px;}
+.rp-nav{display:flex;align-items:center;justify-content:space-between;margin-top:18px;}
+.rp-nav button{padding:8px 16px;border:1px solid var(--border,#e2e8f0);background:var(--card,#fff);border-radius:8px;font-size:13px;cursor:pointer;color:var(--text,#1f2937);}
+.rp-nav button:disabled{opacity:.4;cursor:not-allowed;}
+.rp-dots{display:flex;gap:6px;}
+.rp-dots i{width:6px;height:6px;border-radius:50%;background:var(--border,#e2e8f0);display:block;}
+.rp-dots i.on{background:var(--primary,#0f172a);}
+.rp-empty{text-align:center;color:var(--text-secondary,#5b6675);font-size:14px;padding:60px 0;line-height:2;}
+.rp-hist{margin-top:18px;font-size:13px;color:var(--text-secondary,#5b6675);}
+.rp-hist table{width:100%;border-collapse:collapse;margin-top:8px;}
+.rp-hist th,.rp-hist td{padding:7px 6px;border-bottom:1px solid var(--border,#e2e8f0);text-align:left;font-size:13px;}
+.rp-hist td.num{text-align:right;font-variant-numeric:tabular-nums;}
+</style>
+<style id="tst-unified-chrome">
+:root{
+
+color-scheme:light;
+
+--bg:#f3f5f8;
+
+--text:#1f2937;
+
+--text-secondary:#5b6675;
+
+--border:#e2e8f0;
+
+--card:#ffffff;
+
+--hover:#eef2f7;
+
+--header-bg:rgba(255,255,255,.92);
+
+--primary:#0f172a;
+
+--accent:#52525b;
+
+--accent-soft:rgba(82,82,91,.1);
+
+--shadow:0 4px 14px rgba(15,23,42,.07);
+
+--hero-grad:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+
+}
+
+html[data-theme="dark"]{
+
+color-scheme:dark;
+
+--bg:#111113;
+
+--text:#e5e5e7;
+
+--text-secondary:#9a9aa0;
+
+--border:#26262b;
+
+--card:#18181b;
+
+--hover:#222226;
+
+--header-bg:rgba(17,17,19,.92);
+
+--primary:#f4f4f5;
+
+--accent:#a1a1aa;
+
+--accent-soft:rgba(161,161,170,.14);
+
+--shadow:0 4px 14px rgba(0,0,0,.5);
+
+--hero-grad:linear-gradient(135deg,#0a0a0b 0%,#18181b 100%);
+
+}
+
+html[data-theme="dark"] .btn-primary{background:#71717a;}
+
+body{
+
+background:var(--bg);
+
+color:var(--text);
+
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+
+line-height:1.65;
+
+}
+
+
+
+.site-header{
+
+position:sticky;top:0;z-index:100;
+
+background:var(--header-bg);
+
+backdrop-filter:blur(10px);
+
+border-bottom:1px solid var(--border);
+
+}
+
+.header-inner{
+
+display:flex;align-items:center;gap:12px;
+
+min-height:56px;
+
+flex-wrap:nowrap;
+
+position:relative;
+
+}
+
+.logo{
+
+font-size:20px;font-weight:700;color:var(--primary);
+
+display:flex;align-items:center;gap:8px;white-space:nowrap;
+
+}
+
+.logo-mark{
+
+width:34px;height:34px;border-radius:4px;
+
+background:var(--hero-grad);
+
+color:#fff;display:flex;align-items:center;justify-content:center;
+
+font-size:18px;flex:none;
+
+}
+
+.logo-img{
+
+width:34px;height:34px;border-radius:4px;
+
+object-fit:cover;flex:none;display:block;
+
+}
+
+html[data-theme="dark"] .logo-img{filter:invert(1);mix-blend-mode:screen;}
+
+.main-nav{
+
+display:flex;gap:2px;flex:1;flex-wrap:nowrap;min-width:0;
+
+}
+
+.nav-link{
+
+padding:7px 10px;border-radius:6px;border:none;background:transparent;
+
+color:var(--text);font-size:14px;cursor:pointer;white-space:nowrap;
+
+text-decoration:none;
+
+}
+
+.nav-link:hover{background:var(--hover);}
+
+.nav-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600;}
+
+.nav-more{position:relative;z-index:10002;}
+
+.more-menu{position:fixed;top:0;left:0;min-width:186px;transform:none;z-index:900;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,visibility .12s;}
+
+.nav-more.open .more-menu,.more-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;}
+
+.more-menu .nav-link{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;color:#2a3650;font-size:14px;font-weight:600;letter-spacing:2px;transition:background-color .14s ease,color .14s ease;}
+
+.more-menu .nav-link::after{content:'›';opacity:.35;font-weight:700;transition:opacity .14s ease;}
+
+.more-menu .nav-link:hover,.more-menu .nav-link:focus{background:linear-gradient(90deg,rgba(56,189,248,.16),rgba(125,211,252,.06));color:#0369a1;transform:none;}
+
+html[data-theme="dark"] .more-menu{background:linear-gradient(165deg,rgba(18,26,44,.94),rgba(10,16,30,.97));border-color:rgba(148,163,184,.22);}
+
+html[data-theme="dark"] .more-menu::before{border-left-color:rgba(148,163,184,.22);border-top-color:rgba(148,163,184,.22);}
+
+html[data-theme="dark"] .more-menu .nav-link{color:#dbe4f0;}
+
+html[data-theme="dark"] .more-menu .nav-link:hover{background:rgba(56,189,248,.14);color:#7dd3fc;}
+
+html[data-theme="glass"] .more-menu{background:rgba(255,255,255,.34);border-color:rgba(255,255,255,.45);}
+
+html[data-theme="glass"] .more-menu::before{border-left-color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.45);}
+
+html[data-theme="glass"] .more-menu .nav-link{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25);}
+
+html[data-theme="glass"] .more-menu .nav-link:hover{background:rgba(255,255,255,.3);color:#fff;}
+
+.more-menu .nav-link{text-align:left;width:100%;}
+
+.time-badge{
+
+display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+
+padding:4px 10px;border:1px solid var(--border);border-radius:6px;
+
+background:var(--card);font-size:12px;line-height:1.35;white-space:nowrap;
+
+}
+
+.tb-time{color:var(--primary);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tb-uptime{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.header-right{
+
+display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;
+
+}
+
+.time-badge{
+
+display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+
+padding:4px 10px;border:1px solid var(--border);border-radius:6px;
+
+background:var(--card);font-size:12px;line-height:1.35;white-space:nowrap;
+
+}
+
+.tb-time{color:var(--primary);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tb-uptime{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.btn{
+
+padding:8px 14px;border-radius:6px;border:1px solid var(--border);
+
+background:var(--card);color:var(--text);cursor:pointer;font-size:14px;white-space:nowrap;
+
+}
+
+.btn:hover{background:var(--hover);}
+
+.btn-primary{
+
+background:#52525b;
+
+border:none;color:#fff;font-weight:600;
+
+}
+
+.btn-primary:hover{filter:brightness(1.06);}
+
+.btn-danger{background:#fee2e2;border-color:#fecaca;color:#b91c1c;}
+
+.btn-danger:hover{background:#fecaca;}
+
+.feedback-btn{
+
+padding:8px 14px;border-radius:6px;border:1px solid var(--border);
+
+background:var(--card);color:var(--text);font-weight:600;text-decoration:none;
+
+font-size:14px;white-space:nowrap;transition:background-color .2s ease;
+
+}
+
+.feedback-btn:hover{background:var(--hover);}
+
+.icon-btn{
+
+width:38px;height:38px;border-radius:6px;border:1px solid var(--border);
+
+background:var(--card);color:var(--text);cursor:pointer;font-size:17px;
+
+display:flex;align-items:center;justify-content:center;
+
+}
+
+.icon-btn:hover{background:var(--hover);}
+
+
+
+.theme-toggle{
+
+position:relative;width:54px;height:28px;flex:none;
+
+border:1px solid var(--border);background:var(--card);
+
+border-radius:14px;cursor:pointer;padding:0;overflow:hidden;
+
+}
+
+.theme-toggle .tt-ic{
+
+position:absolute;top:50%;
+
+font-size:13px;line-height:1;pointer-events:none;
+
+}
+
+.theme-toggle .tt-sun{left:8px;opacity:.75;}
+
+.theme-toggle .tt-moon{right:8px;opacity:.75;}
+
+.theme-toggle .tt-thumb{
+
+position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+
+background:var(--accent);display:flex;align-items:center;justify-content:center;
+
+font-size:11px;color:#fff;transition:left .28s cubic-bezier(.4,0,.2,1),background-color .28s;
+
+}
+
+html[data-theme="dark"] .theme-toggle .tt-thumb{left:29px;}
+
+
+
+body,.site-header,.card,.server-card,.search-row input,.suggest-box,.results-box,
+
+.rule-section,.modal,.admin-tab,.btn,.feedback-btn,.icon-btn,.theme-toggle,
+
+.time-badge,.footer-col,.img-item,.toast-item{
+
+transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+
+}
+
+
+
+.site-footer{
+
+margin-top:40px;padding:30px 0 18px;border-top:1px solid var(--border);
+
+background:var(--card);
+
+}
+
+.footer-grid{
+
+display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:26px;
+
+padding-bottom:20px;border-bottom:1px solid var(--border);
+
+}
+
+.footer-col h4{
+
+font-size:14px;font-weight:700;margin-bottom:10px;color:var(--primary);
+
+}
+
+.footer-col p{
+
+font-size:13px;color:var(--text-secondary);line-height:1.7;
+
+}
+
+.footer-links{list-style:none;font-size:13px;color:var(--text-secondary);line-height:2;}
+
+.footer-links button{
+
+border:none;background:none;color:var(--text-secondary);cursor:pointer;padding:0;font-size:13px;
+
+}
+
+.footer-links button:hover{color:var(--accent);}
+
+.footer-links a{color:var(--accent);text-decoration:none;}
+
+.footer-links a:hover{text-decoration:underline;}
+
+.footer-bottom{
+
+padding-top:14px;text-align:center;color:var(--text-secondary);font-size:12px;
+
+}
+
+@media(max-width:720px){
+
+.footer-grid{grid-template-columns:1fr;gap:16px;}
+
+}
+
+@media(max-width:960px){
+.header-inner{gap:8px;flex-wrap:wrap;}
+.main-nav{order:3;flex-basis:100%;display:flex;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px;}
+.main-nav::-webkit-scrollbar{display:none;}
+.header-right{margin-left:0;flex-wrap:nowrap;}
+.nav-link{font-size:13px;padding:7px 10px;}
+}html[data-theme="glass"] .site-footer{position:relative;z-index:1;}
+
+
+
+html[data-theme="glass"] .site-header{
+
+background:linear-gradient(180deg,rgba(255,255,255,calc(var(--gn1,.16)*1.35)) 0%,rgba(255,255,255,var(--gn1,.16)) 100%);
+
+backdrop-filter:saturate(250%) contrast(1.04);
+
+border-bottom:1px solid rgba(255,255,255,.75);
+
+box-shadow:0 10px 36px rgba(90,110,170,.1),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -14px 30px rgba(255,255,255,.18);
+
+}
+
+html[data-theme="glass"] .logo{text-shadow:0 0 20px rgba(79,99,216,.3);}
+
+html[data-theme="glass"] .logo-img{filter:none;}
+
+html[data-theme="glass"] .main-nav a,
+
+html[data-theme="glass"] .main-nav button{transition:color .25s ease,text-shadow .25s ease;}
+
+html[data-theme="glass"] .main-nav a:hover,
+
+html[data-theme="glass"] .main-nav button:hover{color:#4f63d8;text-shadow:0 0 16px rgba(79,99,216,.4);}
+
+
+
+.container{max-width:1140px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px;}
+a{color:var(--accent);}
+button{font-family:inherit;}
+@media(max-width:960px){
+  .site-header .header-inner{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;}
+  .time-badge{display:none!important;}
+  .main-nav{display:none!important;}
+  #navBurgerFix{display:flex!important;}
+}
+@media(min-width:961px){
+  #navBurgerFix{display:none!important;}
+  .tst-drawer{display:none!important;}
+}
+
+</style>
+</head>
+<body>
+
+<main class="container rp-main">
+  <div class="rp-title">月度报告</div>
+  <div class="rp-sub">按自然月汇总你的游戏数据。数据由服务器插件在每月 1 日结算后上报。</div>
+
+  <div class="rp-tabs" id="rpTabs"></div>
+
+  <div class="rp-stage" id="rpStage">
+    <div class="rp-empty" id="rpEmpty">加载中…</div>
+    <div id="rpPages"></div>
+    <div class="rp-nav" id="rpNav" style="display:none;">
+      <button type="button" id="rpPrev">上一页</button>
+      <div class="rp-dots" id="rpDots"></div>
+      <button type="button" id="rpNext">下一页</button>
+    </div>
+  </div>
+
+  <div class="rp-hist" id="rpHist"></div>
+</main>
+
+<script>
+(function () {
+  var TOKEN = '';
+  try { TOKEN = localStorage.getItem('tst_token') || ''; } catch (e) {}
+  var pages = [], cur = 0, ym = '';
+  function el(id) { return document.getElementById(id); }
+  function api(path) {
+    var headers = {};
+    if (TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+    return fetch(path, { headers: headers }).then(function (r) { return r.json(); });
+  }
+  function fmt(n) { return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function hm(min) {
+    min = Number(min || 0);
+    var h = Math.floor(min / 60), m = min % 60;
+    return h + '<small>小时</small>' + (m ? ' ' + m + '<small>分</small>' : '');
+  }
+  function monthTabs() {
+    var now = new Date(), arr = [];
+    for (var i = 0; i < 6; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      var v = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      arr.push({ v: v, label: (i === 0 ? '本月' : (d.getMonth() + 1) + ' 月') });
+    }
+    el('rpTabs').innerHTML = arr.map(function (x) {
+      return '<button type="button" data-ym="' + x.v + '"' + (x.v === ym ? ' class="on"' : '') + '>' + x.label + '</button>';
+    }).join('');
+    document.querySelectorAll('#rpTabs button').forEach(function (b) {
+      b.onclick = function () {
+        ym = b.getAttribute('data-ym');
+        document.querySelectorAll('#rpTabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        load();
+      };
+    });
+  }
+  function buildPages(c) {
+    var out = [];
+    out.push({
+      k: '在线时长', big: hm(c.online_min),
+      desc: '这个月你在 TST 待了 ' + Math.round((Number(c.online_min || 0) / 60) * 10) / 10 + ' 小时。'
+    });
+    out.push({
+      k: '金币流水', big: fmt(Number(c.coins_in || 0) - Number(c.coins_out || 0)),
+      desc: '收入 ' + fmt(c.coins_in) + '，支出 ' + fmt(c.coins_out) + '，净结余如上（正数为攒下来的）。'
+    });
+    out.push({
+      k: '死亡次数', big: fmt(c.deaths) + '<small>次</small>',
+      desc: Number(c.deaths) > 30 ? '这个月有点惨，下个月记得带不死图腾。' : '控制得不错，继续保持。'
+    });
+    out.push({
+      k: '最常买', big: (c.top_item || '—'),
+      desc: '这是你这个月买得最多的物品。'
+    });
+    out.push({
+      k: '财富排名', big: (c.wealth_rank ? '第 ' + c.wealth_rank + '<small>名</small>' : '—'),
+      desc: c.wealth_rank ? '按月末金币余额在全服排序。' : '本月没有财富排名数据。'
+    });
+    return out;
+  }
+  function renderPages() {
+    el('rpPages').innerHTML = pages.map(function (p, i) {
+      return '<div class="rp-page' + (i === 0 ? ' on' : '') + '"><div class="rp-kicker">' + p.k + '</div>' +
+        '<div class="rp-big">' + p.big + '</div><div class="rp-desc">' + p.desc + '</div></div>';
+    }).join('');
+    el('rpDots').innerHTML = pages.map(function (_, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('');
+    el('rpPrev').disabled = true;
+    el('rpNext').disabled = pages.length <= 1;
+    cur = 0;
+    el('rpNav').style.display = pages.length > 1 ? 'flex' : 'none';
+  }
+  function go(n) {
+    if (n < 0 || n >= pages.length) return;
+    cur = n;
+    document.querySelectorAll('.rp-page').forEach(function (p, i) { p.classList.toggle('on', i === n); });
+    document.querySelectorAll('#rpDots i').forEach(function (p, i) { p.classList.toggle('on', i === n); });
+    el('rpPrev').disabled = n === 0;
+    el('rpNext').disabled = n === pages.length - 1;
+  }
+  el('rpPrev').onclick = function () { go(cur - 1); };
+  el('rpNext').onclick = function () { go(cur + 1); };
+
+  function load() {
+    el('rpEmpty').style.display = 'block';
+    el('rpEmpty').textContent = '加载中…';
+    el('rpPages').innerHTML = '';
+    el('rpNav').style.display = 'none';
+    api('/api/report/me?ym=' + ym).then(function (d) {
+      if (!d || !d.ok) {
+        var map = { login_required: '请先登录后查看报告。<a href="/login?next=/report.html">去登录</a>', need_mc_bind: '尚未绑定游戏角色，请到 <a href="/profile">个人中心</a> 绑定。' };
+        el('rpEmpty').innerHTML = map[d && d.error] || ('接口异常：' + ((d && d.error) || 'unknown'));
+        el('rpHist').innerHTML = '';
+        return;
+      }
+      if (!d.current) {
+        el('rpEmpty').innerHTML = '这个月还没有数据。<br>插件会在每月结算后上报，也可以联系管理员补数据。';
+        el('rpHist').innerHTML = '';
+        return;
+      }
+      el('rpEmpty').style.display = 'none';
+      pages = buildPages(d.current);
+      renderPages();
+      var h = (d.history || []).filter(function (x) { return x.ym !== d.ym; });
+      el('rpHist').innerHTML = h.length ? ('<b>历史月份</b><table><thead><tr><th>月份</th><th>在线</th><th>死亡</th><th>净结余</th></tr></thead><tbody>' +
+        h.map(function (x) {
+          return '<tr><td>' + x.ym + '</td><td>' + Math.round(Number(x.online_min || 0) / 60) + ' 小时</td><td>' + fmt(x.deaths) + '</td><td class="num">' + fmt(Number(x.coins_in || 0) - Number(x.coins_out || 0)) + '</td></tr>';
+        }).join('') + '</tbody></table>') : '';
+    }).catch(function () {
+      el('rpEmpty').innerHTML = '网络异常，稍后再试';
+    });
+  }
+
+  ym = (function () {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  })();
+  monthTabs();
+  load();
+})();

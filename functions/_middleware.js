@@ -145,11 +145,11 @@ const BUSY_PAIRS = [
 ];
 
 function patchPost(html) {
-  for (let q = 0; q < POST_FIX_PAIRS.length; q++) {
-    if (html.indexOf(POST_FIX_PAIRS[q][0]) >= 0) html = html.split(POST_FIX_PAIRS[q][0]).join(POST_FIX_PAIRS[q][1]);
-  }
   for (let k = 0; k < BUSY_PAIRS.length; k++) {
     if (html.indexOf(BUSY_PAIRS[k][0]) >= 0) html = html.split(BUSY_PAIRS[k][0]).join(BUSY_PAIRS[k][1]);
+  }
+  for (let q = 0; q < POST_FIX_PAIRS.length; q++) {
+    if (html.indexOf(POST_FIX_PAIRS[q][0]) >= 0) html = html.split(POST_FIX_PAIRS[q][0]).join(POST_FIX_PAIRS[q][1]);
   }
   if (html.indexOf('id="poCard"') < 0) return html;
   for (let i = 0; i < POST_PAIRS.length; i++) {

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潮汐排行榜 - The Slow Tide</title>
+<style>
+:root{--bg:#f3f5f8;--card:#ffffff;--text:#1f2937;--muted:#5b6675;--border:#e2e8f0;--soft:#f8fafc;--accent:#52525b}
+html[data-theme="dark"]{--bg:#0b1017;--card:#141b25;--text:#e8edf5;--muted:#93a0b3;--border:#222d3b;--soft:#111823;--accent:#3f3f46}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 18px 56px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:21px;font-weight:700;letter-spacing:.4px}
+.sub{font-size:12.5px;color:var(--muted);margin-top:6px}
+.tot{font-size:12px;color:var(--muted);text-align:right;line-height:1.7}
+.tot b{color:var(--text);font-size:15px}
+.mine{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--border);border-radius:6px;background:var(--card);font-size:13px;margin-bottom:14px;flex-wrap:wrap}
+.mine .k{font-weight:600}
+.mine .v{color:var(--muted)}
+.mine a{margin-left:auto;color:var(--text);font-weight:600;text-decoration:none;font-size:12.5px;cursor:pointer;border-bottom:1px solid var(--border)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{appearance:none;border:1px solid var(--border);background:var(--card);color:var(--text);font:600 13px/1 inherit;padding:9px 16px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tabs button:hover{background:var(--soft)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .tabs button.on{color:#fff}
+.list{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:38px 34px minmax(0,1fr) 130px;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--soft)}
+.no{font-size:13px;font-weight:600;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.row[data-r="1"] .no,.row[data-r="2"] .no,.row[data-r="3"] .no{color:var(--text);font-weight:700}
+.av{width:32px;height:32px;border:1px solid var(--border);border-radius:4px;background-color:#dbe2ea;background-repeat:no-repeat;background-size:800% 800%;background-position:-100% -100%;image-rendering:pixelated}
+.nm{min-width:0}
+.nm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val{text-align:right;white-space:nowrap}
+.val b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.val span{font-size:11.5px;color:var(--muted);margin-left:6px}
+.empty{padding:52px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:6px}
+.foot{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.9}
+
+
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.34);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);border-left:1px solid var(--border);transform:translateX(102%);transition:transform .2s cubic-bezier(.2,.8,.2,1);z-index:21;display:flex;flex-direction:column;overflow:hidden}
+body.open .mask{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.dhead{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border);flex:none}
+.dhead b{font-size:15px;font-weight:600}
+.dhead .rk{margin-left:auto;font-size:12px;color:var(--muted)}
+.dhead button{appearance:none;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+.dbody{overflow-y:auto;padding:16px 16px 28px;flex:1}
+.stage{border:1px solid var(--border);border-radius:8px;background:var(--soft);height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.stage canvas{max-width:100%;max-height:100%}
+.stage .fallback{font-size:12px;color:var(--muted);text-align:center;padding:20px;line-height:1.9}
+.stage .hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:12px}
+.stats div{padding:11px 13px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats div:nth-child(2n){border-right:0}
+.stats div:nth-last-child(-n+2){border-bottom:0}
+.stats span{display:block;font-size:11.5px;color:var(--muted)}
+.stats b{display:block;font-size:15px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.lock{margin-top:14px;padding:11px 13px;border:1px solid var(--border);border-radius:6px;background:var(--soft);font-size:12.5px;color:var(--muted);line-height:1.8}
+.lock a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px solid var(--border);cursor:pointer}
+
+@media(max-width:600px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .wrap{padding:18px 14px 40px}
+ h1{font-size:19px}
+ .row{display:block;position:relative;padding:11px 12px 11px 62px}
+ .no{position:absolute;left:10px;top:14px;width:22px;font-size:12.5px}
+ .av{position:absolute;left:28px;top:10px;width:28px;height:28px}
+ .nm b{font-size:13.5px}
+ .val{text-align:left;margin-top:4px}
+ .val b{font-size:14px}
+ .stats b{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>潮汐排行榜</h1>
+      <div class="sub">在线时长、金币余额、死亡次数 · 由服务器插件每 2 分钟同步</div>
+    </div>
+    <div class="tot">收录角色 <b id="rkTotal">—</b><br><span id="rkTime">同步时间 —</span></div>
+  </div>
+  <div id="rkMine"></div>
+  <div class="tabs" id="rkTabs">
+    <button data-m="online" class="on">在线时长</button>
+    <button data-m="coins">金币余额</button>
+    <button data-m="deaths">死亡次数</button>
+  </div>
+  <div class="list" id="rkList"><div class="empty">正在读取服务器数据…</div></div>
+  <div class="foot">点任意角色可以查看该角色的 3D 皮肤和统计。<br>护甲与背包在个人中心查看。</div>
+</div>
+
+<div class="mask" id="rkMask"></div>
+<div class="drawer" id="rkDrawer">
+  <div class="dhead"><b id="dName">—</b><span class="rk" id="dRank"></span><button id="dClose">×</button></div>
+  <div class="dbody">
+    <div class="stage" id="dStage"><div class="fallback">3D 皮肤加载中…</div><div class="hint">按住拖动可旋转</div></div>
+    <div class="stats" id="dStats"></div>
+    <div id="dLock"></div>
+  </div>
+</div>
+
+<script>
+var TOKEN = '';
+try { TOKEN = localStorage.getItem('tst_token') || ''; } catch (e) { TOKEN = ''; }
+
+var state = { metric: 'online', rows: [], mine: null, total: 0, viewer: null };
+
+function el(id) { return document.getElementById(id); }
+function fmtInt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtHours(min) {
+  min = Math.max(0, Math.round(Number(min) || 0));
+  if (min < 60) return min + ' 分钟';
+  var h = Math.floor(min / 60), m = min % 60;
+  if (h >= 1000) return (h / 1000).toFixed(1) + 'k 小时';
+  return m ? (h + ' 小时 ' + m + ' 分') : (h + ' 小时');
+}
+function shortVal(mins) {
+  var v = Math.max(0, Math.round(Number(mins) || 0));
+  if (v < 60) return v + ' 分';
+  var h = v / 60;
+  return (h >= 1000 ? (h / 1000).toFixed(1) + 'k' : (h >= 100 ? Math.round(h) : h.toFixed(1))) + ' 小时';
+}
+function ago(ts) {
+  if (!ts) return '未同步';
+  if (ts > 1e12) ts = Math.round(ts / 1000);
+  var d = Math.max(0, Math.round(Date.now() / 1000 - ts));
+  if (d < 90) return '刚刚同步';
+  if (d < 3600) return Math.round(d / 60) + ' 分钟前';
+  if (d < 86400) return Math.round(d / 3600) + ' 小时前';
+  return Math.round(d / 86400) + ' 天前';
+}
+function skinHash(b64) {
+  if (!b64) return '';
+  var raw = String(b64);
+  if (raw.indexOf('http') === 0) return raw.split('/').pop().replace(/[^a-f0-9]/gi, '');
+  if (/^[0-9a-f]{30,}$/i.test(raw)) return raw;
+  try {
+    var s = String(b64).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var txt = decodeURIComponent(escape(window.atob(s)));
+    var j = JSON.parse(txt);
+    var u = j && j.textures && j.textures.SKIN && j.textures.SKIN.url;
+    if (!u) return '';
+    return String(u).split('/').pop().replace(/[^a-f0-9]/gi, '');
+  } catch (e) { return ''; }
+}
+function skinUrl(b64) {
+  var h = skinHash(b64);
+  return h ? ('/api/skin?t=' + h) : '';
+}
+function api(p) {
+  var headers = {};
+  if (TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+  return fetch(p, { headers: headers }).then(function (r) { return r.json(); });
+}
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function renderMine() {
+  var box = el('rkMine');
+  var it = state.mine;
+  if (!TOKEN) {
+    box.innerHTML = '<div class="mine"><span class="k">登录后</span><span class="v">可以看到自己的排名和角色</span><a href="/login">去登录</a></div>';
+    return;
+  }
+  if (!it) {
+    box.innerHTML = '<div class="mine"><span class="k">你的角色</span><span class="v">还没有同步数据，进服并绑定角色后自动出现</span><a href="/profile">去绑定</a></div>';
+    return;
+  }
+  box.innerHTML = '<div class="mine"><span class="k">你 · ' + esc(it.mc) + '</span><span class="v">第 <b>' + it.rank + '</b> 名 / 共 ' + (it.total || state.total) + ' 人 · ' + metricText(it.value) + '</span><a href="javascript:;" id="rkMineGo">查看我的角色</a></div>';
+  var go = el('rkMineGo');
+  if (go) go.onclick = function () { openPlayer(it.mc); };
+}
+function metricText(v) {
+  if (state.metric === 'online') return shortVal(v);
+  if (state.metric === 'coins') return fmtInt(v) + ' 金币';
+  return fmtInt(v) + ' 次死亡';
+}
+
+function render() {
+  var box = el('rkList');
+  var rows = state.rows || [];
+  el('rkTotal').textContent = state.total || 0;
+  if (rows.length) el('rkTime').textContent = '同步 ' + ago(rows[0].ts);
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty"><b>榜上还没有数据</b>服务器插件约每 2 分钟上报一次；有玩家在线满 2 分钟后，榜单会在下一次同步出现。<br>进服玩一会儿，这里就会出现名字。</div>';
+    return;
+  }
+  var html = '';
+  rows.forEach(function (r, i) {
+    var v = Number(state.metric === 'online' ? r.online_min : (state.metric === 'coins' ? r.coins : r.deaths)) || 0;
+    html += '<div class="row" data-r="' + (i + 1) + '" data-mc="' + esc(r.mc) + '" onclick="openPlayer(this.getAttribute(\'data-mc\'))">'
+      + '<div class="no">' + (i + 1) + '</div>'
+      + '<div class="av"><img alt="" src="https://minotar.net/helm/' + encodeURIComponent(r.mc) + '/40" style="width:100%;height:100%;border-radius:3px;image-rendering:pixelated;"></div>'
+      + '<div class="nm"><b>' + esc(r.mc) + '</b><span>' + ago(r.ts) + ' · 在线 ' + shortVal(r.online_min) + '</span></div>'
+      + '<div class="val"><b>' + (state.metric === 'online' ? shortVal(v) : fmtInt(v)) + '</b><span>' + (state.metric === 'online' ? '累计在线' : (state.metric === 'coins' ? '金币' : '次数')) + '</span></div>'
+      + '</div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll('.row').forEach(function (row) {
+    row.onclick = function () { openPlayer(row.getAttribute('data-mc')); };
+  });
+}
+
+function bindRetry() {
+  var b = el('rkRetry');
+  if (b) b.onclick = function () { load(state.metric); };
+}
+
+function load(metric) {
+  state.metric = metric || state.metric;
+  el('rkList').innerHTML = '<div class="empty">正在读取…</div>';
+  api('/api/rank/top?metric=' + state.metric + '&limit=30').then(function (d) {
+    if (!d || !d.ok) {
+      el('rkList').innerHTML = '<div class="empty"><b>读取失败</b>接口返回 ' + esc((d && d.error) || 'unknown') + '<br><button type="button" id="rkRetry" style="margin-top:10px;padding:5px 14px;font-size:12.5px;">重试</button></div>';
+      bindRetry();
+      return;
+    }
+    state.rows = d.rows || [];
+    state.mine = d.mine || null;
+    state.total = d.total || 0;
+    renderMine();
+    render();
+  }).catch(function () {
+    el('rkList').innerHTML = '<div class="empty"><b>网络异常</b>没能连上排行榜接口，可能是网络波动。<br><button type="button" id="rkRetry" style="margin-top:10px;padding:5px 14px;font-size:12.5px;">重试</button></div>';
+    bindRetry();
+  });
+}
+
+
+function openPlayer(mc) {
+  document.body.classList.add('open');
+  el('dName').textContent = mc;
+  el('dRank').textContent = '';
+  el('dStage').innerHTML = '<div class="fallback">3D 皮肤加载中…</div><div class="hint">按住拖动可旋转</div>';
+  el('dStats').innerHTML = '';
+  el('dLock').innerHTML = '';
+  if (state.viewer) { try { state.viewer.dispose(); } catch (e) {} state.viewer = null; }
+
+  api('/api/rank/player?mc=' + encodeURIComponent(mc)).then(function (d) {
+    if (!d || !d.ok) { el('dStage').innerHTML = '<div class="fallback">读取失败：' + esc((d && d.error) || 'unknown') + '</div>'; return; }
+    if (!d.ready) {
+      el('dStage').innerHTML = '<div class="fallback">这个角色还没有同步数据<br>进服 2 分钟后才会出现</div>';
+      el('dStats').innerHTML = '<div><span>状态</span><b>待同步</b></div><div><span>角色</span><b>' + esc(mc) + '</b></div>';
+      return;
+    }
+    var s = d.snapshot;
+    el('dName').textContent = s.mc || mc;
+    el('dRank').textContent = s.rank_online ? ('在线排名 #' + s.rank_online) : '';
+    el('dStats').innerHTML =
+      '<div><span>累计在线</span><b>' + fmtHours(s.online_min) + '</b></div>'
+      + '<div><span>金币余额</span><b>' + fmtInt(s.coins) + '</b></div>'
+      + '<div><span>死亡次数</span><b>' + fmtInt(s.deaths) + '</b></div>'
+      + '<div><span>最近同步</span><b style="font-size:13.5px">' + ago(s.ts) + '</b></div>';
+    mountSkin(s);
+    el('dLock').innerHTML = '<div class="lock">护甲与背包在个人中心页面查看。<a href="/profile">去个人中心</a></div>';
+  }).catch(function () {
+    el('dStage').innerHTML = '<div class="fallback">网络异常</div>';
+  });
+}
+
+function mountSkin(s) {
+  var stage = el('dStage');
+  var mc = (s && s.mc) || '';
+  if (!mc) { stage.innerHTML = '<div class="fallback">没有角色名</div>'; return; }
+  stage.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><img alt="" style="width:150px;height:auto;image-rendering:pixelated;" src="https://minotar.net/body/' + encodeURIComponent(mc) + '/180"></div><div class="hint">形象由皮肤站生成，非正版账号显示默认皮肤</div>';
+}
+
+el('dClose').onclick = function () { document.body.classList.remove('open'); };
+el('rkMask').onclick = function () { document.body.classList.remove('open'); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.body.classList.remove('open'); });
+
+el('rkTabs').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-m]');
+  if (!b) return;
+  el('rkTabs').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  load(b.getAttribute('data-m'));
+});
+
+load('online');
+</script>
+</body>
+</html>

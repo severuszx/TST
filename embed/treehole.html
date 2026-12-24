@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>匿名树洞 - The Slow Tide</title>
+<meta name="description" content="匿名发一段话，不显示昵称。高赞内容会在游戏内播报。">
+<style>
+body{background:var(--bg,#f3f5f8);color:var(--text,#1f2937);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;}
+.th-main{padding:26px 0 46px;max-width:820px;}
+.th-title{font-size:24px;font-weight:800;letter-spacing:.5px;}
+.th-sub{font-size:13px;color:var(--text-secondary,#5b6675);margin:4px 0 18px;}
+.th-card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:16px;box-shadow:var(--shadow,0 4px 14px rgba(15,23,42,.06));margin-bottom:14px;}
+.th-write textarea{width:100%;min-height:96px;resize:vertical;padding:10px 12px;border:1px solid var(--border,#e2e8f0);border-radius:8px;background:var(--card,#fff);color:var(--text,#1f2937);font-size:14px;font-family:inherit;line-height:1.7;outline:none;}
+.th-write textarea:focus{border-color:var(--accent,#52525b);}
+.th-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;}
+.th-count{font-size:12px;color:var(--text-secondary,#5b6675);}
+.th-btn{padding:9px 18px;border:0;border-radius:8px;background:var(--primary,#0f172a);color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+.th-btn:disabled{opacity:.55;cursor:not-allowed;}
+.th-tabs{display:flex;gap:8px;margin-bottom:12px;}
+.th-tabs button{padding:6px 14px;border:1px solid var(--border,#e2e8f0);background:var(--card,#fff);border-radius:6px;font-size:13px;cursor:pointer;color:var(--text,#1f2937);}
+.th-tabs button.on{background:var(--accent-soft,rgba(82,82,91,.1));border-color:var(--accent,#52525b);font-weight:700;}
+.th-post{padding:14px 0;border-bottom:1px dashed var(--border,#e2e8f0);}
+.th-post:last-child{border-bottom:0;}
+.th-post .txt{font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:break-word;}
+.th-post .meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--text-secondary,#5b6675);}
+.th-like{border:0;background:transparent;color:var(--text-secondary,#5b6675);font-size:12px;cursor:pointer;padding:4px 8px;border-radius:6px;}
+.th-like:hover{background:var(--hover,#eef2f7);}
+.th-like.on{color:#c2410c;font-weight:700;}
+.th-empty{text-align:center;color:var(--text-secondary,#5b6675);font-size:13px;padding:26px 0;}
+.th-note{font-size:12px;color:var(--text-secondary,#5b6675);line-height:1.8;}
+</style>
+<style id="tst-unified-chrome">
+:root{
+
+color-scheme:light;
+
+--bg:#f3f5f8;
+
+--text:#1f2937;
+
+--text-secondary:#5b6675;
+
+--border:#e2e8f0;
+
+--card:#ffffff;
+
+--hover:#eef2f7;
+
+--header-bg:rgba(255,255,255,.92);
+
+--primary:#0f172a;
+
+--accent:#52525b;
+
+--accent-soft:rgba(82,82,91,.1);
+
+--shadow:0 4px 14px rgba(15,23,42,.07);
+
+--hero-grad:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+
+}
+
+html[data-theme="dark"]{
+
+color-scheme:dark;
+
+--bg:#111113;
+
+--text:#e5e5e7;
+
+--text-secondary:#9a9aa0;
+
+--border:#26262b;
+
+--card:#18181b;
+
+--hover:#222226;
+
+--header-bg:rgba(17,17,19,.92);
+
+--primary:#f4f4f5;
+
+--accent:#a1a1aa;
+
+--accent-soft:rgba(161,161,170,.14);
+
+--shadow:0 4px 14px rgba(0,0,0,.5);
+
+--hero-grad:linear-gradient(135deg,#0a0a0b 0%,#18181b 100%);
+
+}
+
+html[data-theme="dark"] .btn-primary{background:#71717a;}
+
+body{
+
+background:var(--bg);
+
+color:var(--text);
+
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+
+line-height:1.65;
+
+}
+
+
+
+.site-header{
+
+position:sticky;top:0;z-index:100;
+
+background:var(--header-bg);
+
+backdrop-filter:blur(10px);
+
+border-bottom:1px solid var(--border);
+
+}
+
+.header-inner{
+
+display:flex;align-items:center;gap:12px;
+
+min-height:56px;
+
+flex-wrap:nowrap;
+
+position:relative;
+
+}
+
+.logo{
+
+font-size:20px;font-weight:700;color:var(--primary);
+
+display:flex;align-items:center;gap:8px;white-space:nowrap;
+
+}
+
+.logo-mark{
+
+width:34px;height:34px;border-radius:4px;
+
+background:var(--hero-grad);
+
+color:#fff;display:flex;align-items:center;justify-content:center;
+
+font-size:18px;flex:none;
+
+}
+
+.logo-img{
+
+width:34px;height:34px;border-radius:4px;
+
+object-fit:cover;flex:none;display:block;
+
+}
+
+html[data-theme="dark"] .logo-img{filter:invert(1);mix-blend-mode:screen;}
+
+.main-nav{
+
+display:flex;gap:2px;flex:1;flex-wrap:nowrap;min-width:0;
+
+}
+
+.nav-link{
+
+padding:7px 10px;border-radius:6px;border:none;background:transparent;
+
+color:var(--text);font-size:14px;cursor:pointer;white-space:nowrap;
+
+text-decoration:none;
+
+}
+
+.nav-link:hover{background:var(--hover);}
+
+.nav-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600;}
+
+.nav-more{position:relative;z-index:10002;}
+
+.more-menu{position:fixed;top:0;left:0;min-width:186px;transform:none;z-index:900;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,visibility .12s;}
+
+.nav-more.open .more-menu,.more-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;}
+
+.more-menu .nav-link{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;color:#2a3650;font-size:14px;font-weight:600;letter-spacing:2px;transition:background-color .14s ease,color .14s ease;}
+
+.more-menu .nav-link::after{content:'›';opacity:.35;font-weight:700;transition:opacity .14s ease;}
+
+.more-menu .nav-link:hover,.more-menu .nav-link:focus{background:linear-gradient(90deg,rgba(56,189,248,.16),rgba(125,211,252,.06));color:#0369a1;transform:none;}
+
+html[data-theme="dark"] .more-menu{background:linear-gradient(165deg,rgba(18,26,44,.94),rgba(10,16,30,.97));border-color:rgba(148,163,184,.22);}
+
+html[data-theme="dark"] .more-menu::before{border-left-color:rgba(148,163,184,.22);border-top-color:rgba(148,163,184,.22);}
+
+html[data-theme="dark"] .more-menu .nav-link{color:#dbe4f0;}
+
+html[data-theme="dark"] .more-menu .nav-link:hover{background:rgba(56,189,248,.14);color:#7dd3fc;}
+
+html[data-theme="glass"] .more-menu{background:rgba(255,255,255,.34);border-color:rgba(255,255,255,.45);}
+
+html[data-theme="glass"] .more-menu::before{border-left-color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.45);}
+
+html[data-theme="glass"] .more-menu .nav-link{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25);}
+
+html[data-theme="glass"] .more-menu .nav-link:hover{background:rgba(255,255,255,.3);color:#fff;}
+
+.more-menu .nav-link{text-align:left;width:100%;}
+
+.time-badge{
+
+display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+
+padding:4px 10px;border:1px solid var(--border);border-radius:6px;
+
+background:var(--card);font-size:12px;line-height:1.35;white-space:nowrap;
+
+}
+
+.tb-time{color:var(--primary);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tb-uptime{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.header-right{
+
+display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;
+
+}
+
+.time-badge{
+
+display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+
+padding:4px 10px;border:1px solid var(--border);border-radius:6px;
+
+background:var(--card);font-size:12px;line-height:1.35;white-space:nowrap;
+
+}
+
+.tb-time{color:var(--primary);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.tb-uptime{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;}
+
+.btn{
+
+padding:8px 14px;border-radius:6px;border:1px solid var(--border);
+
+background:var(--card);color:var(--text);cursor:pointer;font-size:14px;white-space:nowrap;
+
+}
+
+.btn:hover{background:var(--hover);}
+
+.btn-primary{
+
+background:#52525b;
+
+border:none;color:#fff;font-weight:600;
+
+}
+
+.btn-primary:hover{filter:brightness(1.06);}
+
+.btn-danger{background:#fee2e2;border-color:#fecaca;color:#b91c1c;}
+
+.btn-danger:hover{background:#fecaca;}
+
+.feedback-btn{
+
+padding:8px 14px;border-radius:6px;border:1px solid var(--border);
+
+background:var(--card);color:var(--text);font-weight:600;text-decoration:none;
+
+font-size:14px;white-space:nowrap;transition:background-color .2s ease;
+
+}
+
+.feedback-btn:hover{background:var(--hover);}
+
+.icon-btn{
+
+width:38px;height:38px;border-radius:6px;border:1px solid var(--border);
+
+background:var(--card);color:var(--text);cursor:pointer;font-size:17px;
+
+display:flex;align-items:center;justify-content:center;
+
+}
+
+.icon-btn:hover{background:var(--hover);}
+
+
+
+.theme-toggle{
+
+position:relative;width:54px;height:28px;flex:none;
+
+border:1px solid var(--border);background:var(--card);
+
+border-radius:14px;cursor:pointer;padding:0;overflow:hidden;
+
+}
+
+.theme-toggle .tt-ic{
+
+position:absolute;top:50%;
+
+font-size:13px;line-height:1;pointer-events:none;
+
+}
+
+.theme-toggle .tt-sun{left:8px;opacity:.75;}
+
+.theme-toggle .tt-moon{right:8px;opacity:.75;}
+
+.theme-toggle .tt-thumb{
+
+position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+
+background:var(--accent);display:flex;align-items:center;justify-content:center;
+
+font-size:11px;color:#fff;transition:left .28s cubic-bezier(.4,0,.2,1),background-color .28s;
+
+}
+
+html[data-theme="dark"] .theme-toggle .tt-thumb{left:29px;}
+
+
+
+body,.site-header,.card,.server-card,.search-row input,.suggest-box,.results-box,
+
+.rule-section,.modal,.admin-tab,.btn,.feedback-btn,.icon-btn,.theme-toggle,
+
+.time-badge,.footer-col,.img-item,.toast-item{
+
+transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+
+}
+
+
+
+.site-footer{
+
+margin-top:40px;padding:30px 0 18px;border-top:1px solid var(--border);
+
+background:var(--card);
+
+}
+
+.footer-grid{
+
+display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:26px;
+
+padding-bottom:20px;border-bottom:1px solid var(--border);
+
+}
+
+.footer-col h4{
+
+font-size:14px;font-weight:700;margin-bottom:10px;color:var(--primary);
+
+}
+
+.footer-col p{
+
+font-size:13px;color:var(--text-secondary);line-height:1.7;
+
+}
+
+.footer-links{list-style:none;font-size:13px;color:var(--text-secondary);line-height:2;}
+
+.footer-links button{
+
+border:none;background:none;color:var(--text-secondary);cursor:pointer;padding:0;font-size:13px;
+
+}
+
+.footer-links button:hover{color:var(--accent);}
+
+.footer-links a{color:var(--accent);text-decoration:none;}
+
+.footer-links a:hover{text-decoration:underline;}
+
+.footer-bottom{
+
+padding-top:14px;text-align:center;color:var(--text-secondary);font-size:12px;
+
+}
+
+@media(max-width:720px){
+
+.footer-grid{grid-template-columns:1fr;gap:16px;}
+
+}
+
+@media(max-width:960px){
+.header-inner{gap:8px;flex-wrap:wrap;}
+.main-nav{order:3;flex-basis:100%;display:flex;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px;}
+.main-nav::-webkit-scrollbar{display:none;}
+.header-right{margin-left:0;flex-wrap:nowrap;}
+.nav-link{font-size:13px;padding:7px 10px;}
+}html[data-theme="glass"] .site-footer{position:relative;z-index:1;}
+
+
+
+html[data-theme="glass"] .site-header{
+
+background:linear-gradient(180deg,rgba(255,255,255,calc(var(--gn1,.16)*1.35)) 0%,rgba(255,255,255,var(--gn1,.16)) 100%);
+
+backdrop-filter:saturate(250%) contrast(1.04);
+
+border-bottom:1px solid rgba(255,255,255,.75);
+
+box-shadow:0 10px 36px rgba(90,110,170,.1),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -14px 30px rgba(255,255,255,.18);
+
+}
+
+html[data-theme="glass"] .logo{text-shadow:0 0 20px rgba(79,99,216,.3);}
+
+html[data-theme="glass"] .logo-img{filter:none;}
+
+html[data-theme="glass"] .main-nav a,
+
+html[data-theme="glass"] .main-nav button{transition:color .25s ease,text-shadow .25s ease;}
+
+html[data-theme="glass"] .main-nav a:hover,
+
+html[data-theme="glass"] .main-nav button:hover{color:#4f63d8;text-shadow:0 0 16px rgba(79,99,216,.4);}
+
+
+
+.container{max-width:1140px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px;}
+a{color:var(--accent);}
+button{font-family:inherit;}
+@media(max-width:960px){
+  .site-header .header-inner{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;}
+  .time-badge{display:none!important;}
+  .main-nav{display:none!important;}
+  #navBurgerFix{display:flex!important;}
+}
+@media(min-width:961px){
+  #navBurgerFix{display:none!important;}
+  .tst-drawer{display:none!important;}
+}
+
+</style>
+</head>
+<body>
+
+<main class="container th-main">
+  <div class="th-title">匿名树洞</div>
+  <div class="th-sub">不显示昵称、不记录身份，只按 IP 做发帖频率限制。高赞内容会在游戏内播报。</div>
+
+  <div class="th-card th-write">
+    <textarea id="thText" maxlength="300" placeholder="想说什么就写在这里（2-300 字）。请勿发布广告、外挂、账号交易类内容。"></textarea>
+    <div class="th-bar">
+      <span class="th-count" id="thCount">0 / 300</span>
+      <button class="th-btn" id="thPostBtn" type="button">匿名发布</button>
+    </div>
+    <div class="th-note" id="thMsg">登录后才能发布。规则：2-300 字，60 秒一条，每天最多 5 条；发布后公开可赞，但不显示你的昵称。</div>
+  </div>
+
+  <div class="th-tabs">
+    <button type="button" data-sort="new" class="on">最新</button>
+    <button type="button" data-sort="hot">最热</button>
+  </div>
+
+  <div class="th-card" id="thList"><div class="th-empty">加载中…</div></div>
+</main>
+
+<script>
+(function () {
+  var TOKEN = '';
+  try { TOKEN = localStorage.getItem('tst_token') || ''; } catch (e) {}
+  var sort = 'new', liked = [];
+  function el(id) { return document.getElementById(id); }
+  function api(path, opts) {
+    var headers = { 'Content-Type': 'application/json' };
+    if (TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+    return fetch(path, Object.assign({ headers: headers }, opts || {})).then(function (r) { return r.json(); });
+  }
+  function timeAgo(ts) {
+    var d = new Date(ts * 1000), diff = (Date.now() - d.getTime()) / 1000;
+    if (diff < 60) return '刚刚';
+    if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
+    if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
+    return (d.getMonth() + 1) + '-' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function render(posts) {
+    var box = el('thList');
+    if (!posts.length) { box.innerHTML = '<div class="th-empty">还没有人说话，来做第一个。</div>'; return; }
+    box.innerHTML = '';
+    posts.forEach(function (p) {
+      var row = document.createElement('div');
+      row.className = 'th-post';
+      var on = liked.indexOf(p.id) >= 0;
+      row.innerHTML = '<div class="txt"></div>' +
+        '<div class="meta"><span>匿名 · ' + timeAgo(p.ts) + '</span>' +
+        '<button type="button" class="th-like' + (on ? ' on' : '') + '">' + (on ? '已赞' : '赞') + ' ' + (p.likes || 0) + '</button></div>';
+      row.querySelector('.txt').textContent = p.content;
+      row.querySelector('.th-like').onclick = function () {
+        api('/api/treehole/like', { method: 'POST', body: JSON.stringify({ id: p.id }) }).then(function (d) {
+          if (!d || !d.ok) return;
+          var idx = liked.indexOf(p.id);
+          if (d.liked && idx < 0) liked.push(p.id);
+          if (!d.liked && idx >= 0) liked.splice(idx, 1);
+          load();
+        });
+      };
+      box.appendChild(row);
+    });
+  }
+  function load() {
+    api('/api/treehole/list?sort=' + sort).then(function (d) {
+      if (!d || !d.ok) { el('thList').innerHTML = '<div class="th-empty">接口异常：' + ((d && d.error) || 'unknown') + '</div>'; return; }
+      liked = d.liked || [];
+      render(d.posts || []);
+    }).catch(function () { el('thList').innerHTML = '<div class="th-empty">网络异常，稍后再试</div>'; });
+  }
+
+  el('thText').oninput = function () { el('thCount').textContent = el('thText').value.length + ' / 300'; };
+  el('thPostBtn').onclick = function () {
+    if (!TOKEN) { el('thMsg').textContent = '请先登录后再发布。'; el('thMsg').style.color = '#b42318'; return; }
+    var v = el('thText').value.trim();
+    if (v.length < 2) { el('thMsg').textContent = '至少写 2 个字。'; el('thMsg').style.color = '#b42318'; return; }
+    var btn = el('thPostBtn'); btn.disabled = true;
+    api('/api/treehole/post', { method: 'POST', body: JSON.stringify({ content: v }) }).then(function (d) {
+      btn.disabled = false;
+      if (d && d.ok) {
+        el('thText').value = ''; el('thCount').textContent = '0 / 300';
+        el('thMsg').textContent = '已发布。'; el('thMsg').style.color = '';
+        sort = 'new';
+        document.querySelectorAll('.th-tabs button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-sort') === 'new'); });
+        load();
+      } else {
+        var map = {
+          login_required: '请先登录',
+          too_short: '至少写 2 个字',
+          too_fast: '发得太快了，60 秒后再试',
+          daily_limit: '每天最多发 5 条',
+          blocked_word: '内容包含不允许的词汇'
+        };
+        el('thMsg').textContent = map[d && d.error] || ('发布失败：' + ((d && d.error) || 'unknown'));
+        el('thMsg').style.color = '#b42318';
+      }
+    }).catch(function () { btn.disabled = false; el('thMsg').textContent = '网络异常，稍后再试'; el('thMsg').style.color = '#b42318'; });
+  };
+  document.querySelectorAll('.th-tabs button').forEach(function (b) {
+    b.onclick = function () {
+      sort = b.getAttribute('data-sort');
+      document.querySelectorAll('.th-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      load();
+    };
+  });
+  load();
+})();
+</script>
+
+</body>
+</html>
