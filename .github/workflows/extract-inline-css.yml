@@ -1,0 +1,23 @@
+name: extract-inline-css
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'extract_inline_css.py'
+      - '.github/workflows/extract-inline-css.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 extract_inline_css.py
+      - name: Commit
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo clean; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "perf: 首页内联样式合并为外链样式表"
+          git push
