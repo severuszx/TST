@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 20:56:00",
+  "updated_at": "2026-12-25 23:22:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/8G0Uq3h6Rh",
-    "cdn": "https://aka.doubaocdn.com/s/8G0Uq3h6Rh",
-    "apk_cdn": "https://aka.doubaocdn.com/s/8G0Uq3h6Rh",
-    "versionCode": 219,
-    "versionName": "2.2.0-beta143",
-    "size": 2206068,
-    "sha256": "8cf6f1906085f9736e3e6da345a11d6dca8882922bea196dff16a3f591692e02",
-    "note": "beta143：启动记录改为独立页面，崩溃条目按时间倒序折叠、旧版本条目单列标注，补启动器侧链路记录；安装新版本自动归档上一版崩溃记录。",
+    "url": "https://aka.doubaocdn.com/s/ygjSv1qgnZ",
+    "cdn": "https://aka.doubaocdn.com/s/ygjSv1qgnZ",
+    "apk_cdn": "https://aka.doubaocdn.com/s/ygjSv1qgnZ",
+    "versionCode": 220,
+    "versionName": "2.2.0-beta144",
+    "size": 2201972,
+    "sha256": "fdfc288048ec3f51986c44e6d8e6e67f6a4c419151c27ebe4091af311f3bc5ca",
+    "note": "beta144：自研桥接库补 libdl 依赖，修复 dlopen 符号无法定位导致整库载入失败；桥接库改为链接官方 bionic 库并逐个符号核验。",
     "force": false
   }
 }
