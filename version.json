@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 20:35:00",
+  "updated_at": "2026-12-25 20:56:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/gM5PlIvQ73",
-    "cdn": "https://aka.doubaocdn.com/s/gM5PlIvQ73",
-    "apk_cdn": "https://aka.doubaocdn.com/s/gM5PlIvQ73",
-    "versionCode": 218,
-    "versionName": "2.2.0-beta142",
-    "size": 2197876,
-    "sha256": "01a1f957172969761d777f322e5df16750060bdfc2f434d3adb43fada760e956",
-    "note": "beta142：启动器首页按启动器形态重做，实例主卡与一键启动；新增账户页，支持离线、微软设备码、外置验证服务器三类账户；记住上次版本并缓存版本清单，断网也可选回；运行环境收进折叠区。",
+    "url": "https://aka.doubaocdn.com/s/8G0Uq3h6Rh",
+    "cdn": "https://aka.doubaocdn.com/s/8G0Uq3h6Rh",
+    "apk_cdn": "https://aka.doubaocdn.com/s/8G0Uq3h6Rh",
+    "versionCode": 219,
+    "versionName": "2.2.0-beta143",
+    "size": 2206068,
+    "sha256": "8cf6f1906085f9736e3e6da345a11d6dca8882922bea196dff16a3f591692e02",
+    "note": "beta143：启动记录改为独立页面，崩溃条目按时间倒序折叠、旧版本条目单列标注，补启动器侧链路记录；安装新版本自动归档上一版崩溃记录。",
     "force": false
   }
 }
