@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 13:10:00",
+  "updated_at": "2026-12-27 14:36:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/WXUOaDHOSz",
-    "cdn": "https://aka.doubaocdn.com/s/WXUOaDHOSz",
-    "apk_cdn": "https://aka.doubaocdn.com/s/WXUOaDHOSz",
-    "versionCode": 221,
-    "versionName": "2.2.0-beta145",
-    "size": 2206140,
-    "sha256": "5968ab2ec1dc9e0cffc69a860e1633d7cc0bc667cda48cb12c086a0d6101f997",
-    "note": "beta145：启动前先做闸门自检（载入桥接库、载入 libjvm、创建 JVM），不通过不交接并给出原文；修启动参数把“java”误当主类；补 libstdc++ 占位库，解除 Pojav 窗口库在此系统上必载失败。",
+    "url": "https://aka.doubaocdn.com/s/RUJ3rRKUjC",
+    "cdn": "https://aka.doubaocdn.com/s/RUJ3rRKUjC",
+    "apk_cdn": "https://aka.doubaocdn.com/s/RUJ3rRKUjC",
+    "versionCode": 222,
+    "versionName": "2.2.0-beta146",
+    "size": 2214332,
+    "sha256": "357164612cc00fab1eae68b5e0ba31cc429df0d0e843d266f34cc9aa9300a3d3",
+    "note": "beta146：新增站内邮件。官网个人中心新增邮件卡与全屏邮箱（收件箱、已发送、写信、删除、未读数）；客户端「我的」页新增站内邮件入口，原生实现同一套收发、已读、删除与分页。",
     "force": false
   }
 }
