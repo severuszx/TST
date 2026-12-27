@@ -25,7 +25,8 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/ai-client.js?v=' + V + '"></script>\n'
   + '<script src="/chat-fix.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
-  + '<script src="/event-fix.js?v=' + V + '"></script>\n';
+  + '<script src="/event-fix.js?v=' + V + '"></script>\n'
+  + '<script src="/mail-page.js?v=' + V + '"></script>\n';
 
 function hash(s) {
   let h = 5381;
