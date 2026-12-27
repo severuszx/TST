@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 23:22:00",
+  "updated_at": "2026-12-27 13:10:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/ygjSv1qgnZ",
-    "cdn": "https://aka.doubaocdn.com/s/ygjSv1qgnZ",
-    "apk_cdn": "https://aka.doubaocdn.com/s/ygjSv1qgnZ",
-    "versionCode": 220,
-    "versionName": "2.2.0-beta144",
-    "size": 2201972,
-    "sha256": "fdfc288048ec3f51986c44e6d8e6e67f6a4c419151c27ebe4091af311f3bc5ca",
-    "note": "beta144：自研桥接库补 libdl 依赖，修复 dlopen 符号无法定位导致整库载入失败；桥接库改为链接官方 bionic 库并逐个符号核验。",
+    "url": "https://aka.doubaocdn.com/s/WXUOaDHOSz",
+    "cdn": "https://aka.doubaocdn.com/s/WXUOaDHOSz",
+    "apk_cdn": "https://aka.doubaocdn.com/s/WXUOaDHOSz",
+    "versionCode": 221,
+    "versionName": "2.2.0-beta145",
+    "size": 2206140,
+    "sha256": "5968ab2ec1dc9e0cffc69a860e1633d7cc0bc667cda48cb12c086a0d6101f997",
+    "note": "beta145：启动前先做闸门自检（载入桥接库、载入 libjvm、创建 JVM），不通过不交接并给出原文；修启动参数把“java”误当主类；补 libstdc++ 占位库，解除 Pojav 窗口库在此系统上必载失败。",
     "force": false
   }
 }
