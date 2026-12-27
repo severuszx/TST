@@ -34,6 +34,7 @@
     + '.mail-item .subject{font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
     + '.mail-item .prev{font-size:12px;color:var(--text-secondary,#69766F);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
     + '@keyframes mailIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}'
+    + '.mail-pane{background:var(--card,#fff);border:1px solid var(--border,#E6EDE8);border-radius:14px;padding:16px;animation:mailIn .24s ease both;}'
     + '.mail-view h4{margin:0 0 6px;font-size:17px;color:var(--text,#182522);}'
     + '.mail-view .meta{font-size:12px;color:var(--text-secondary,#69766F);line-height:1.9;margin-bottom:12px;}'
     + '.mail-view .text{font-size:14px;line-height:1.95;white-space:pre-wrap;word-break:break-word;color:var(--text,#182522);}'
@@ -103,6 +104,7 @@
   function $(id) { return document.getElementById(id); }
 
   var box = 'inbox';
+  var mode = 'list';
   var cache = { inbox: null, sent: null };
   var sheet, bodyEl, tabs, badge, recent, titleEl;
 
@@ -180,6 +182,8 @@
   }
 
   function loadList() {
+    mode = 'list';
+    chrome();
     if (!token()) { bodyEl.innerHTML = '<div class="mail-empty">邮件需登录后读取。</div>'; return; }
     if (navigator.onLine === false) {
       retryBlock('当前离线，邮件需联网读取。');
@@ -187,6 +191,7 @@
     }
     if (cache[box]) renderList(cache[box]); else bodyEl.innerHTML = sketch(4);
     api('list?box=' + box + '&limit=30').then(function (j) {
+      if (mode !== 'list') return;
       if (!j.ok) {
         retryBlock('邮件列表读取失败（HTTP ' + (j._status || 0) + '，' + esc(j.error || '未知') + '）。');
         return;
@@ -194,20 +199,25 @@
       cache[box] = j.items || [];
       renderList(cache[box]);
     }).catch(function () {
+      if (mode !== 'list') return;
       retryBlock('请求未完成，可能网络中断。');
     });
   }
 
   function openMail(id, fromBox) {
     if (!id) return;
+    mode = 'view';
+    chrome();
     bodyEl.innerHTML = sketch(2);
     api('item?id=' + id).then(function (j) {
+      if (mode !== 'view') return;
       if (!j.ok) {
         bodyEl.innerHTML = '<div class="mail-empty">这封邮件打不开（' + esc(j.error || ('HTTP ' + (j._status || 0))) + '）。</div>';
         return;
       }
       var m = j.mail;
-      bodyEl.innerHTML = '<div class="mail-view"><h4>' + esc(m.subject) + '</h4>'
+      titleEl.textContent = '邮件正文';
+      bodyEl.innerHTML = '<div class="mail-pane"><div class="mail-view"><h4>' + esc(m.subject) + '</h4>'
         + '<div class="meta">发件人 ' + esc(m.from) + '<br>收件人 ' + esc(m.to) + '<br>'
         + when(m.at) + (m.box === 'sent' ? ' · 已发送' : '') + '</div>'
         + '<div class="text">' + esc(m.body) + '</div>'
@@ -215,7 +225,7 @@
         + '<button class="mail-btn" type="button" id="mailReply">回复</button>'
         + '<button class="mail-btn" type="button" id="mailDel">删除</button>'
         + '<button class="mail-btn" type="button" id="mailListBack">返回列表</button>'
-        + '</div></div>';
+        + '</div></div></div>';
       var back = $('mailListBack');
       if (back) back.addEventListener('click', function () { openBox(fromBox); });
       var del = $('mailDel');
@@ -235,11 +245,14 @@
       });
       if (fromBox === 'inbox') loadSummary();
     }).catch(function () {
+      if (mode !== 'view') return;
       bodyEl.innerHTML = '<div class="mail-empty">请求未完成，可能网络中断。</div>';
     });
   }
 
   function openCompose(to, subject) {
+    mode = 'compose';
+    chrome();
     titleEl.textContent = '写邮件';
     bodyEl.innerHTML = '<form class="mail-form" id="mailForm">'
       + '<div><label for="mfTo">收件人（站内昵称）</label><input id="mfTo" maxlength="32" autocomplete="off"></div>'
@@ -271,6 +284,7 @@
         }
         cache.inbox = null; cache.sent = null;
         openBox('sent'); loadSummary();
+        titleEl.textContent = '已发送';
       }).catch(function () {
         err.textContent = '请求未完成，可能网络中断。内容仍在，可直接重试。';
         btn.disabled = false; btn.textContent = '发送';
@@ -280,11 +294,18 @@
 
   function openBox(b) {
     box = b === 'sent' ? 'sent' : 'inbox';
+    mode = 'list';
     titleEl.textContent = box === 'sent' ? '已发送' : '收件箱';
     Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (x) {
       x.className = x.getAttribute('data-box') === box ? 'on' : '';
     });
     loadList();
+  }
+
+  function chrome() {
+    var t = $('mailTabs'), n = $('mailNew');
+    if (t) t.style.display = mode === 'list' ? 'flex' : 'none';
+    if (n) n.style.display = mode === 'list' ? '' : 'none';
   }
 
   function openSheet(b) {
