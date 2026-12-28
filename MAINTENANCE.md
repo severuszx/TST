@@ -1,11 +1,11 @@
 # 维护模式
 
-2026-12-28 起全站停服。除安装包目录与版本信息外，全部页面与接口返回 503。
+开关当前为 **关闭**（`ON = false`），官网全部页面与接口正常响应。下述机制保持可用，下次停服只需把开关改回 `true` 并推送。
 
 ## 开关
 
 - `functions/_maintenance.js`：`ON = true` 为停服，改为 `false` 即恢复。`SINCE` 为对外口径的暂停日期。
-- 白名单 `ALLOW`：`/version.json`、`/dl/`。停服期间取包与版本核对不受影响。
+- 白名单 `ALLOW`：`/version.json`、`/dl/`、`/api/notice`。停服期间取包、版本核对与对外发信不受影响。
 - 文档请求（`sec-fetch-dest: document` 或 `accept` 含 `text/html`）返回纯文字维护页；其余请求返回 JSON `{ok:false,error:"maintenance"}`，带 `x-tst-maint: 1` 与 `retry-after: 3600`。
 
 ## 入口
@@ -26,7 +26,12 @@
 
 排除项填不存在的路径，作用是满足校验，实际不放行任何真实路径。`/dl/*` 若写进 `exclude`，下载函数不参与路由，`/dl/...` 全部 404。
 
-## 恢复
+## 停运告知邮件
 
-1. `ON = false` 后推送，构建完成后页面与接口自动恢复；页面补丁（投票、busy 遮罩、AXI、分享、发版、登录）仍在 `_middleware.js` 内，无需重建。
-2. 客户端同步把 `SiteOff.ON` 改为 false 并重新打包，否则客户端仍会拦住入口。
+`POST /api/notice`，请求头 `x-tst-key`，请求体 `{kind:"notice"|"supplement", to:[{email,name}]}`，单次最多 100 封，逐封独立信包。发信走 Brevo，发件人 The Slow Tide。该接口在维护白名单内，停服期间仍可用。
+
+## 恢复与停服
+
+1. 停服：`ON = true` 推送，构建完成后页面与接口转入 503。
+2. 恢复：`ON = false` 推送，页面与接口自动恢复；页面补丁（投票、busy 遮罩、AXI、分享、发版、登录）仍在 `_middleware.js` 内，无需重建。
+3. 客户端同步：`SiteOff.ON` 改 false（恢复）或 true（停服）后重新打包递增版本，否则客户端与官网状态不一致。
