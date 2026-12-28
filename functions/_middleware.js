@@ -1,6 +1,7 @@
 import { EVENT_CARD } from './_event_card.js';
 import { AXI_HTML } from './_axi_widget.js';
 import { SHARE_HTML } from './_share_widget.js';
+import { gate } from './_maintenance.js';
 
 const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
@@ -163,6 +164,10 @@ export async function onRequest(context) {
   const { request, next } = context;
   let pathname = '/';
   try { pathname = new URL(request.url).pathname; } catch (e) {}
+
+  // 维护模式：除安装包目录与版本信息外，全部页面与接口在此直接拦下
+  const maint = gate(request, pathname);
+  if (maint) return maint;
 
   if (LOGIN_PATHS.has(pathname)) {
     const res = await next();
