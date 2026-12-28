@@ -4,7 +4,7 @@
  * ON = true 时：官网全部页面与接口返回维护页（503），仅放行安装包、版本信息与对外发信接口。
  * 恢复：把 ON 改为 false 后推送，_routes.json 与中间件逻辑无需改动。
  */
-export const ON = true;
+export const ON = false;
 export const SINCE = '2026-12-28';
 
 /** 维护期间仍然放行的路径：安装包与版本信息，用于取包与版本核对；停运告知接口用于对外发信。 */
