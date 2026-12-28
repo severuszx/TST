@@ -1,6 +1,5 @@
 {
   "version": 1,
-  "description": "维护模式：全部请求进入 Functions，由 _middleware.js 统一拦截；安装包目录直接由静态资源返回",
-  "include": ["/*"],
-  "exclude": ["/dl/*"]
+  "description": "维护模式：全部请求进入 Functions，由 _middleware.js 统一拦截；安装包路径与版本信息在拦截模块内放行",
+  "include": ["/*"]
 }
