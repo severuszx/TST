@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 14:36:00",
+  "updated_at": "2026-12-28 19:35:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/RUJ3rRKUjC",
-    "cdn": "https://aka.doubaocdn.com/s/RUJ3rRKUjC",
-    "apk_cdn": "https://aka.doubaocdn.com/s/RUJ3rRKUjC",
-    "versionCode": 222,
-    "versionName": "2.2.0-beta146",
-    "size": 2214332,
-    "sha256": "357164612cc00fab1eae68b5e0ba31cc429df0d0e843d266f34cc9aa9300a3d3",
-    "note": "beta146：新增站内邮件。官网个人中心新增邮件卡与全屏邮箱（收件箱、已发送、写信、删除、未读数）；客户端「我的」页新增站内邮件入口，原生实现同一套收发、已读、删除与分页。",
+    "url": "https://aka.doubaocdn.com/s/WsAN87GZuI",
+    "cdn": "https://aka.doubaocdn.com/s/WsAN87GZuI",
+    "apk_cdn": "https://aka.doubaocdn.com/s/WsAN87GZuI",
+    "versionCode": 223,
+    "versionName": "2.2.0-beta147",
+    "size": 2218428,
+    "sha256": "c26e76927c9ed1f8ac7b61bea62351c3f586b3f0bfccf434ae7bc7661c3a40b4",
+    "note": "beta147：维护模式。官网全站返回维护页，仅保留安装包目录与版本信息；客户端启动即进入拦截页，主界面、内嵌官网页面与后台接口均不再响应，需重新开放后使用。",
     "force": false
   }
 }
