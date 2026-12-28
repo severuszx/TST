@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 19:35:00",
+  "updated_at": "2026-12-28 19:40:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/WsAN87GZuI",
-    "cdn": "https://aka.doubaocdn.com/s/WsAN87GZuI",
-    "apk_cdn": "https://aka.doubaocdn.com/s/WsAN87GZuI",
-    "versionCode": 223,
-    "versionName": "2.2.0-beta147",
+    "url": "https://aka.doubaocdn.com/s/FPrKb2cVTo",
+    "cdn": "https://aka.doubaocdn.com/s/FPrKb2cVTo",
+    "apk_cdn": "https://aka.doubaocdn.com/s/FPrKb2cVTo",
+    "versionCode": 224,
+    "versionName": "2.2.0-beta148",
     "size": 2218428,
-    "sha256": "c26e76927c9ed1f8ac7b61bea62351c3f586b3f0bfccf434ae7bc7661c3a40b4",
-    "note": "beta147：维护模式。官网全站返回维护页，仅保留安装包目录与版本信息；客户端启动即进入拦截页，主界面、内嵌官网页面与后台接口均不再响应，需重新开放后使用。",
+    "sha256": "b8616ecf0035aee0d3b285e5634d7468f3f0e5d5ccdcfa11592ff5953ec7899a",
+    "note": "beta148：维护模式。客户端启动即进入拦截页，不提供登录、跳过与返回，仅可退出；主界面、内嵌官网页面与后台接口均不响应。",
     "force": false
   }
 }
