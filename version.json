@@ -1,23 +1,25 @@
 {
-  "updated_at": "2026-12-28 19:40:00",
+  "updated_at": "2026-12-28 20:15:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
     "versionName": "2.1.1",
-    "note": "正式版：终闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
-    "force": false,
+    "note": "官网与客户端在线服务已于 2026-12-28 停止，恢复时间另发公告。",
+    "force": true,
     "size": 1013133,
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://aka.doubaocdn.com/s/FPrKb2cVTo",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta148.apk",
     "cdn": "https://aka.doubaocdn.com/s/FPrKb2cVTo",
     "apk_cdn": "https://aka.doubaocdn.com/s/FPrKb2cVTo",
     "versionCode": 224,
     "versionName": "2.2.0-beta148",
+    "minVersion": 224,
+    "force": true,
     "size": 2218428,
     "sha256": "b8616ecf0035aee0d3b285e5634d7468f3f0e5d5ccdcfa11592ff5953ec7899a",
-    "note": "beta148：维护模式。客户端启动即进入拦截页，不提供登录、跳过与返回，仅可退出；主界面、内嵌官网页面与后台接口均不响应。",
-    "force": false
+    "note": "在线服务已停止。此版本启动即进入停服拦截页，不提供登录与跳过。",
+    "apk_note": "same"
   }
 }
