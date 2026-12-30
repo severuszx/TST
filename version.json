@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:32:00",
+  "updated_at": "2026-12-30 22:45:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta153.apk",
-    "cdn": "https://aka.doubaocdn.com/s/G5tNVajgyj",
-    "apk_cdn": "https://aka.doubaocdn.com/s/G5tNVajgyj",
-    "versionCode": 229,
-    "versionName": "2.2.0-beta153",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta154.apk",
+    "cdn": "https://aka.doubaocdn.com/s/Fq7N7WKThX",
+    "apk_cdn": "https://aka.doubaocdn.com/s/Fq7N7WKThX",
+    "versionCode": 230,
+    "versionName": "2.2.0-beta154",
     "size": 2152168,
-    "sha256": "1ab5296bb33676def691dd1e031924ce03c3aa5bdd708c120ae5c6e8ba8754b2",
-    "note": "beta153：统一客户端外壳，浮窗导航与顶栏各收为一套实现；删除恒不生效的账户卡旧代码；清掉 9 个从未加载的布局文件；颜色收敛到青绿 token；圆角统一为卡片 14、按钮与输入框 12；字号去掉半磅档；离线时块图标改为本地色块回退。",
+    "sha256": "503767bc880609241ede05dbc280e79bba82413eeeaca0ab5619439f10b47f8e",
+    "note": "beta154：远端预留通道接通——关闭开关（命中后进禁止进入页，页面带原因、错误码、恢复时间与重新检查）、维护时段自动禁入、最低版本强制更新、弹窗公告（按 id 去重，支持单次/每次/N 小时）、功能开关（AI 工具、下载、音乐、聊天室、投票可按服务端配置隐藏）；安装前校验安装包可解析且签名一致，文件损坏直接提示重新下载；页面恢复时按 90 秒节流复查远端配置。",
     "force": false
   },
   "disabled": {
@@ -25,9 +25,9 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta153"
+      "2.2.0-beta154"
     ],
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta153.apk"
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },
   "notice": {
     "level": "info",

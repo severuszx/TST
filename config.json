@@ -1,0 +1,35 @@
+{
+  "updated_at": "2026-12-30 22:45:00",
+  "gate": {
+    "on": false,
+    "mode": "block",
+    "title": "当前版本已停止使用",
+    "body": "该版本已从可用名单中移除。安装公告中的新版本后覆盖安装即可继续使用。",
+    "code": "GATE-DISABLED",
+    "until": "",
+    "contact": "客服邮箱 support@theslowtide.page",
+    "url": "https://theslowtide.pages.dev/dl/theslowtide-beta.apk",
+    "allow": []
+  },
+  "maintenance": {
+    "startAt": "",
+    "endAt": "",
+    "title": "服务维护中",
+    "body": "维护期间客户端在线功能暂停。维护结束后重新打开客户端即可恢复。",
+    "contact": "",
+    "url": ""
+  },
+  "forceUpdate": {
+    "minBuild": 0,
+    "note": "当前版本低于服务端要求的最低版本号，安装新版本后覆盖安装即可恢复。",
+    "url": "https://theslowtide.pages.dev/dl/theslowtide-beta.apk"
+  },
+  "notices": [],
+  "flags": {
+    "ai": true,
+    "download": true,
+    "music": true,
+    "vote": true,
+    "chat": true
+  }
+}
