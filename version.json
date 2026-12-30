@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:30:00",
+  "updated_at": "2026-12-30 22:32:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta152.apk",
-    "cdn": "https://aka.doubaocdn.com/s/03tZH9VMTu",
-    "apk_cdn": "https://aka.doubaocdn.com/s/03tZH9VMTu",
-    "versionCode": 228,
-    "versionName": "2.2.0-beta152",
-    "size": 2165132,
-    "sha256": "8f9c05a323786235e9b843c684ebf7ecc020a745d2be5eb77f6cf1eb64299695",
-    "note": "beta152：修复 beta151 安装包解析失败（resources.arsc 改为不压缩存储并重新对齐签名）；移除 Java 启动器全部实现与入口；退出登录清加密凭证；登录失效在首页与后台页内提示；崩溃上报增加回执；新增服务端禁用开关与接口域健康判定。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta153.apk",
+    "cdn": "https://aka.doubaocdn.com/s/G5tNVajgyj",
+    "apk_cdn": "https://aka.doubaocdn.com/s/G5tNVajgyj",
+    "versionCode": 229,
+    "versionName": "2.2.0-beta153",
+    "size": 2152168,
+    "sha256": "1ab5296bb33676def691dd1e031924ce03c3aa5bdd708c120ae5c6e8ba8754b2",
+    "note": "beta153：统一客户端外壳，浮窗导航与顶栏各收为一套实现；删除恒不生效的账户卡旧代码；清掉 9 个从未加载的布局文件；颜色收敛到青绿 token；圆角统一为卡片 14、按钮与输入框 12；字号去掉半磅档；离线时块图标改为本地色块回退。",
     "force": false
   },
   "disabled": {
@@ -25,9 +25,9 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta152"
+      "2.2.0-beta153"
     ],
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta152.apk"
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta153.apk"
   },
   "notice": {
     "level": "info",
