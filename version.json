@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 23:00:00",
+  "updated_at": "2026-12-30 21:55:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta149.apk",
-    "cdn": "https://aka.doubaocdn.com/s/VUcqUhwV15",
-    "apk_cdn": "https://aka.doubaocdn.com/s/VUcqUhwV15",
-    "versionCode": 225,
-    "versionName": "2.2.0-beta149",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta150.apk",
+    "cdn": "https://aka.doubaocdn.com/s/Uhx4dOxvwo",
+    "apk_cdn": "https://aka.doubaocdn.com/s/Uhx4dOxvwo",
+    "versionCode": 226,
+    "versionName": "2.2.0-beta150",
     "size": 2218428,
-    "sha256": "80c3a881df46ed840b361f71b32775b57218d58cd6109d70f143d8f90fdb389d",
-    "note": "beta149：回复正常服务。停服拦截改为开关，本版已关闭；站内邮件、下载与各页面回到停服前状态。",
+    "sha256": "cb8d1b773729935203a7d5a2eb2c10c923b3e0da8e3bc9690035169e1660c576",
+    "note": "beta150：按缺陷清单修复启动与下载链路。1.16 及更早不再假启动；试运行取到退出码即返回；库文件按索引逐个核对；文件中心按目录找回并给出失败原因；安装前查 arm64 与剩余空间；图形库解压前清旧库；设置页体积后台计算；游戏页持唤醒锁；续传不可用时提前说明；四个页面销毁 WebView；网络错误分无网、解析失败、服务端错误三档。",
     "force": false
   }
 }
