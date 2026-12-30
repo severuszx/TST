@@ -4,7 +4,10 @@
  *   { "kind": "notice" | "supplement", "to": "a@b.com" | [{ "email": "a@b.com", "name": "称呼" }] }
  * 鉴权沿用站内既有密钥：x-tst-key = env.TST_TOKEN || 公共后备值。
  * 发信走 Brevo：env.EMAIL_API_KEY → fbconfig.brevo_key；发件人 env.MAIL_FROM_ADDR → fbconfig.brevo_from → franklinlyons8866@outlook.com。
+ * 版式与其它对外邮件统一，渲染在 ../_mail.js，本文件只保留正文对象。
  */
+import { render as renderMail } from '../_mail.js';
+
 const KEY_FALLBACK = '0e18fe94d4f9259cb0eb3f59c44f6984a8a280ad399b1fb7';
 const SENDER_FALLBACK = 'franklinlyons8866@outlook.com';
 
@@ -65,54 +68,14 @@ const SUPPLEMENT = {
   closing: ['特此说明。']
 };
 
-function esc(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 function confGet(DB, name) {
   return DB.prepare('SELECT v FROM fbconfig WHERE k=?').bind(name).first()
     .then(function (r) { return (r && r.v) || ''; })
     .catch(function () { return ''; });
 }
 
-function buildText(tpl, name) {
-  const out = ['尊敬的 ' + name + '：', '', tpl.lead, ''];
-  tpl.blocks.forEach(function (b) {
-    out.push(b.head);
-    out.push('');
-    b.paras.forEach(function (line) { out.push(line); out.push(''); });
-  });
-  tpl.closing.forEach(function (line) { out.push(line); out.push(''); });
-  out.push('The Slow Tide 管理组');
-  out.push('2026 年 12 月 28 日');
-  out.push('');
-  out.push('联系方式：QQ 群 833470853');
-  return out.join('\n');
-}
-
-function buildHtml(tpl, name) {
-  let h = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
-    + '<meta name="viewport" content="width=device-width, initial-scale=1"></head>'
-    + '<body style="margin:0;padding:0;background:#ffffff;">'
-    + '<div style="max-width:640px;margin:0 auto;padding:32px 22px 28px;'
-    + 'font:15px/1.85 -apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;color:#1d1d1f;">';
-  h += '<p style="margin:0 0 18px;font-size:16px;color:#6b7280;">' + esc(tpl.title) + '</p>';
-  h += '<p style="margin:0 0 6px;">尊敬的 ' + esc(name) + '：</p>';
-  h += '<p style="margin:0 0 20px;">' + esc(tpl.lead) + '</p>';
-  tpl.blocks.forEach(function (b) {
-    h += '<p style="margin:22px 0 8px;font-weight:600;">' + esc(b.head) + '</p>';
-    b.paras.forEach(function (line) {
-      h += '<p style="margin:0 0 8px;">' + esc(line) + '</p>';
-    });
-  });
-  tpl.closing.forEach(function (line) {
-    h += '<p style="margin:20px 0 0;">' + esc(line) + '</p>';
-  });
-  h += '<p style="margin:20px 0 2px;">The Slow Tide 管理组</p>';
-  h += '<p style="margin:0 0 22px;color:#6b7280;">2026 年 12 月 28 日</p>';
-  h += '<p style="margin:0;padding-top:14px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:13px;">联系方式：QQ 群 833470853</p>';
-  h += '</div></body></html>';
-  return h;
+function mailOf(tpl, name, kind, subject) {
+  return renderMail(kind, { tpl: tpl, name: name, date: '2026 年 12 月 28 日', subject: subject });
 }
 
 function json(obj, status) {
@@ -146,6 +109,7 @@ export async function onRequestPost(context) {
   let body = {};
   try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_json' }, 400); }
   const kind = String((body && body.kind) || 'notice');
+  const kindKey = kind === 'supplement' ? 'notice_supplement' : 'notice_shutdown';
   const tpl = kind === 'supplement' ? SUPPLEMENT : NOTICE;
   const list = normList(body);
   if (!list.length) return json({ ok: false, error: 'no_recipient' }, 400);
@@ -158,6 +122,7 @@ export async function onRequestPost(context) {
   const results = [];
   for (const item of list) {
     try {
+      const mail = mailOf(tpl, item.name, kindKey, subject);
       const r = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
         headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
@@ -165,8 +130,8 @@ export async function onRequestPost(context) {
           sender: { email: fromAddr, name: 'The Slow Tide' },
           to: [{ email: item.email }],
           subject: subject,
-          htmlContent: buildHtml(tpl, item.name),
-          textContent: buildText(tpl, item.name)
+          htmlContent: mail.html,
+          textContent: mail.text
         })
       });
       const t = await r.text().catch(function () { return ''; });
