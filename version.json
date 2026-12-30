@@ -1,1 +1,37 @@
-__VERSION_JSON__
+{
+  "updated_at": "2026-12-30 22:20:00",
+  "release": {
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
+    "versionCode": 77,
+    "versionName": "2.1.1",
+    "note": "正式版：终闪退修复、Base64 入口恢复、音符盒试听、地图划分、载入动画。",
+    "force": false,
+    "size": 1013133,
+    "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
+  },
+  "beta": {
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk",
+    "cdn": "https://aka.doubaocdn.com/s/0AoUNoHwfY",
+    "apk_cdn": "https://aka.doubaocdn.com/s/0AoUNoHwfY",
+    "versionCode": 227,
+    "versionName": "2.2.0-beta151",
+    "size": 2216332,
+    "sha256": "32cf5248e9a27c70ecefe5ddcfc1c95157a7f1c5e3eaed1ff69d658361be3274",
+    "note": "beta151：退出登录清掉加密凭证（此前退出后仍判为已登录）；管理员等级统一由 /api/admin/users 的 whoami 取值，两条接口各自失败的问题消除；主题三档改为可分辨的青灰、墨绿、石青；新增服务端禁用开关，version.json 下发 disabled 后命中版本只进拦截页并给出原因、生效时间与下载出口。",
+    "force": false
+  },
+  "disabled": {
+    "on": false,
+    "since": "",
+    "reason": "",
+    "allow": [
+      "2.2.0-beta151"
+    ],
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
+  },
+  "notice": {
+    "level": "info",
+    "text": "",
+    "url": ""
+  }
+}
