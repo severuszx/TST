@@ -1,3 +1,5 @@
+import { render as renderMail, send as sendUnified } from '../_mail.js';
+
 const KEY_FALLBACK = '0e18fe94d4f9259cb0eb3f59c44f6984a8a280ad399b1fb7';
 const KINDS = ['问题反馈', '功能建议', '内容纠错', '申诉', '其他'];
 const STATUS = ['pending', 'reviewing', 'adopted', 'rejected', 'done'];
@@ -23,9 +25,6 @@ function json(obj, status, request) {
 
 function nowSec() { return Math.floor(Date.now() / 1000); }
 function clip(s, n) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
-function esc(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 function tokenOf(request) {
   const a = request.headers.get('authorization') || '';
   return (a.replace(/^Bearer\s+/i, '') || request.headers.get('x-tst-token') || '').trim();
@@ -97,94 +96,6 @@ function statusTextOf(st) {
   return { adopted: '已采纳', done: '已处理完成', rejected: '未采纳', reviewing: '处理中' }[st] || '已处理';
 }
 
-const FB_MAIL_TPL = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>反馈处理结果</title>
-</head>
-<body style="margin:0;padding:0;background:#f4f5f6;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#2b2f33;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f6;padding:28px 14px;">
-    <tr>
-      <td align="center">
-        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border:1px solid #e3e7ea;border-radius:8px;overflow:hidden;">
-
-          <tr>
-            <td style="padding:24px 28px 16px 28px;border-bottom:1px solid #edf0f2;">
-              <div style="font-size:17px;font-weight:700;color:#244b4a;letter-spacing:0.5px;">
-                The Slow Tide
-              </div>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:24px 28px 10px 28px;font-size:14px;line-height:1.8;color:#4a5157;">
-              本次提交的反馈已处理完毕，结果如下。
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:0 28px 18px 28px;font-size:12px;line-height:1.8;color:#7a838a;">
-              编号 #{{feedback_id}} &nbsp;·&nbsp; 提交时间 {{created_at}}（北京时间） &nbsp;·&nbsp; 处理状态 {{status_text}}
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:0 28px 18px 28px;">
-              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">你的反馈</div>
-              <div style="background:#f7f8f9;border-left:3px solid #8b9da1;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{feedback_content}}</div>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:0 28px 18px 28px;">
-              <div style="font-size:12px;color:#7a838a;margin-bottom:6px;">处理结果</div>
-              <div style="background:#f3f8f4;border-left:3px solid #6f9b7c;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.8;color:#3a4247;white-space:pre-wrap;word-break:break-word;">{{solution_content}}</div>
-            </td>
-          </tr>
-
-          <tr>
-            <td align="center" style="padding:6px 28px 20px 28px;">
-              <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
-                <tr>
-                  <td align="center" bgcolor="#244b4a" style="border-radius:6px;">
-                    <a href="https://theslowtide.pages.dev/?p=feedback" target="_blank" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:6px;">打开官网反馈页</a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:0 28px 18px 28px;font-size:13px;line-height:1.8;color:#7a838a;">
-              需要补充说明或追问，可在反馈页找到编号 #{{feedback_id}} 的反馈继续提交。
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:0 28px 22px 28px;font-size:12px;line-height:1.8;color:#9aa3aa;">
-              本邮件由系统自动发送，无需回复。邮箱地址仅用于账号验证与反馈通知，不用于营销推送；数据处理方式见<a href="https://theslowtide.pages.dev/?p=privacy" target="_blank" style="color:#6f9b7c;text-decoration:none;">《隐私政策》</a>。
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:14px 28px 20px 28px;border-top:1px solid #edf0f2;font-size:12px;line-height:1.8;color:#9aa3aa;">
-              <a href="https://theslowtide.pages.dev/" target="_blank" style="color:#7a838a;text-decoration:none;">官网</a>
-              &nbsp;·&nbsp; <a href="https://theslowtide.pages.dev/?p=feedback" target="_blank" style="color:#7a838a;text-decoration:none;">反馈页</a>
-              &nbsp;·&nbsp; <a href="https://theslowtide.pages.dev/?p=privacy" target="_blank" style="color:#7a838a;text-decoration:none;">隐私政策</a>
-              <br>
-              QQ群：833470853
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>`;
-
 function fmtTime(sec) {
   const n = Number(sec || 0);
   if (!n) return '';
@@ -193,17 +104,28 @@ function fmtTime(sec) {
   return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
 }
 
-function mailBody(row) {
+function mailVars(row) {
   const title = clip(row.title, 80);
   const body = clip(row.body, 600);
   const content = title ? ('标题：' + title + (body ? '\n' + body : '')) : body;
-  const solution = clip(row.reply, 300) || statusTextOf(row.status);
-  return FB_MAIL_TPL
-    .replace(/\{\{feedback_content\}\}/g, esc(content))
-    .replace(/\{\{solution_content\}\}/g, esc(solution))
-    .replace(/\{\{feedback_id\}\}/g, String(row.id || ''))
-    .replace(/\{\{created_at\}\}/g, esc(fmtTime(row.created)) || '—')
-    .replace(/\{\{status_text\}\}/g, esc(statusTextOf(row.status)));
+  return {
+    id: String(row.id || ''),
+    created: fmtTime(row.created) || '—',
+    status: statusTextOf(row.status),
+    kind: clip(row.kind, 24) || '其他',
+    content: content || '—',
+    solution: clip(row.reply, 300) || statusTextOf(row.status)
+  };
+}
+
+function mailSubject(row) {
+  const v = mailVars(row);
+  v.subject = '反馈处理结果：' + clip(row.title, 40) + '（' + statusTextOf(row.status) + '）';
+  return renderMail('feedback_reply', v).subject;
+}
+
+function mailBody(row) {
+  return renderMail('feedback_reply', mailVars(row)).html;
 }
 
 async function sendResend(env, row) {
@@ -217,7 +139,7 @@ async function sendResend(env, row) {
       body: JSON.stringify({
         from: from,
         to: [String(row.email).trim()],
-        subject: '反馈处理结果：' + clip(row.title, 40) + '（' + statusTextOf(row.status) + '）',
+        subject: mailSubject(row),
         html: mailBody(row)
       })
     });
@@ -243,7 +165,7 @@ async function sendBrevo(env, DB, row) {
       body: JSON.stringify({
         sender: { email: fromAddr, name: 'The Slow Tide' },
         to: [{ email: String(row.email).trim() }],
-        subject: '反馈处理结果：' + clip(row.title, 40) + '（' + statusTextOf(row.status) + '）',
+        subject: mailSubject(row),
         htmlContent: mailBody(row)
       })
     });
@@ -412,14 +334,7 @@ async function run(context) {
     let b = {};
     try { b = await request.json(); } catch (e) {}
     const to = clip(b.to || (await confGet(DB, 'brevo_from')) || BREVO_SENDER_FALLBACK, 120);
-    const mail = await sendMail(env, DB, {
-      email: to,
-      title: '邮件通道自检',
-      body: '这是一封自检邮件，用于确认反馈结果通知可以正常送达。',
-      kind: '系统',
-      status: 'done',
-      reply: '收到这封邮件即表示反馈结果通知可以正常发送。'
-    });
+    const mail = await sendUnified(env, DB, { kind: 'mailtest', to: to, vars: { via: 'brevo' } });
     return json({ ok: mail.state === 'sent', to: to, mail: mail.state, via: mail.via || '', detail: mail.detail || '' }, 200, request);
   }
 

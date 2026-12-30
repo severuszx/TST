@@ -1,0 +1,6 @@
+code_register	注册验证码 · The Slow Tide
+code_login	登录验证码 · The Slow Tide
+code_reset	重置密码验证码 · The Slow Tide
+password_changed	密码已修改 · The Slow Tide
+email_changed	登录邮箱已更换 · The Slow Tide
+mailtest	邮件通道自检 · The Slow Tide
