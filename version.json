@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:45:00",
+  "updated_at": "2026-12-30 22:50:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta154.apk",
-    "cdn": "https://aka.doubaocdn.com/s/Fq7N7WKThX",
-    "apk_cdn": "https://aka.doubaocdn.com/s/Fq7N7WKThX",
-    "versionCode": 230,
-    "versionName": "2.2.0-beta154",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta155.apk",
+    "cdn": "https://aka.doubaocdn.com/s/Xvo4YyPOiM",
+    "apk_cdn": "https://aka.doubaocdn.com/s/Xvo4YyPOiM",
+    "versionCode": 231,
+    "versionName": "2.2.0-beta155",
     "size": 2152168,
-    "sha256": "503767bc880609241ede05dbc280e79bba82413eeeaca0ab5619439f10b47f8e",
-    "note": "beta154：远端预留通道接通——关闭开关（命中后进禁止进入页，页面带原因、错误码、恢复时间与重新检查）、维护时段自动禁入、最低版本强制更新、弹窗公告（按 id 去重，支持单次/每次/N 小时）、功能开关（AI 工具、下载、音乐、聊天室、投票可按服务端配置隐藏）；安装前校验安装包可解析且签名一致，文件损坏直接提示重新下载；页面恢复时按 90 秒节流复查远端配置。",
+    "sha256": "0055b3b3b6a791cff3e1f24151cff36da028b3a6adc2bc5eaf0dba53eb446870",
+    "note": "beta155：修复应用内安装——安装包分享地址缺少目录标识导致安装器读不到文件而报解析失败，现改为 dl/ 目录并保留旧写法兼容，安装前先打开文件描述确认可读；崩溃日志导出的分享地址同步修正。",
     "force": false
   },
   "disabled": {
@@ -25,7 +25,7 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta154"
+      "2.2.0-beta155"
     ],
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },
