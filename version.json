@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:50:00",
+  "updated_at": "2026-12-30 23:00:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta155.apk",
-    "cdn": "https://aka.doubaocdn.com/s/Xvo4YyPOiM",
-    "apk_cdn": "https://aka.doubaocdn.com/s/Xvo4YyPOiM",
-    "versionCode": 231,
-    "versionName": "2.2.0-beta155",
-    "size": 2152168,
-    "sha256": "0055b3b3b6a791cff3e1f24151cff36da028b3a6adc2bc5eaf0dba53eb446870",
-    "note": "beta155：修复应用内安装——安装包分享地址缺少目录标识导致安装器读不到文件而报解析失败，现改为 dl/ 目录并保留旧写法兼容，安装前先打开文件描述确认可读；崩溃日志导出的分享地址同步修正。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta156.apk",
+    "cdn": "https://aka.doubaocdn.com/s/DFmCLVJ9wh",
+    "apk_cdn": "https://aka.doubaocdn.com/s/DFmCLVJ9wh",
+    "versionCode": 232,
+    "versionName": "2.2.0-beta156",
+    "size": 2148072,
+    "sha256": "531b5fdfe49f4f8c9985b8b13e708f824d8d81603e459dada03e4ef074dfec6b",
+    "note": "beta156：信息架构重构（五 tab 主壳：启动 / 服务器 / 资源 / 工具 / 我的，启动页重排为版本卡加条件行，首屏可点不超过 8 个；全局 Router；资源、规则、个人中心、文件四类重复页合并），界面布局开关改为真实判定（手动优先，自动按最小宽度 600dp，切换只在实际变化时重建）。",
     "force": false
   },
   "disabled": {
@@ -25,7 +25,7 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta155"
+      "2.2.0-beta156"
     ],
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },
