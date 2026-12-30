@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:55:00",
+  "updated_at": "2026-12-30 22:20:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,28 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta150.apk",
-    "cdn": "https://aka.doubaocdn.com/s/Uhx4dOxvwo",
-    "apk_cdn": "https://aka.doubaocdn.com/s/Uhx4dOxvwo",
-    "versionCode": 226,
-    "versionName": "2.2.0-beta150",
-    "size": 2218428,
-    "sha256": "cb8d1b773729935203a7d5a2eb2c10c923b3e0da8e3bc9690035169e1660c576",
-    "note": "beta150：按缺陷清单修复启动与下载链路。1.16 及更早不再假启动；试运行取到退出码即返回；库文件按索引逐个核对；文件中心按目录找回并给出失败原因；安装前查 arm64 与剩余空间；图形库解压前清旧库；设置页体积后台计算；游戏页持唤醒锁；续传不可用时提前说明；四个页面销毁 WebView；网络错误分无网、解析失败、服务端错误三档。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk",
+    "cdn": "https://aka.doubaocdn.com/s/9WjKQyX9zU",
+    "apk_cdn": "https://aka.doubaocdn.com/s/9WjKQyX9zU",
+    "versionCode": 227,
+    "versionName": "2.2.0-beta151",
+    "size": 2216332,
+    "sha256": "0dcb64d3fff34db01b93ab236720185d63763e7cc0a59b9fb348ff42503997f8",
+    "note": "beta151：退出登录清掉加密凭证（此前退出后仍判为已登录）；管理员等级统一由 /api/me 取值；主题三档改为可分辨的青灰、墨绿、石青；新增服务端禁用开关，version.json 下发 disabled 后命中版本只进拦截页并给出原因、生效时间与下载出口。",
     "force": false
+  },
+  "disabled": {
+    "on": false,
+    "since": "",
+    "reason": "",
+    "allow": [
+      "2.2.0-beta151"
+    ],
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
+  },
+  "notice": {
+    "level": "info",
+    "text": "",
+    "url": ""
   }
 }
