@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:20:00",
+  "updated_at": "2026-12-30 22:30:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk",
-    "cdn": "https://aka.doubaocdn.com/s/0AoUNoHwfY",
-    "apk_cdn": "https://aka.doubaocdn.com/s/0AoUNoHwfY",
-    "versionCode": 227,
-    "versionName": "2.2.0-beta151",
-    "size": 2216332,
-    "sha256": "32cf5248e9a27c70ecefe5ddcfc1c95157a7f1c5e3eaed1ff69d658361be3274",
-    "note": "beta151：退出登录清掉加密凭证（此前退出后仍判为已登录）；管理员等级统一由 /api/admin/users 的 whoami 取值，两条接口各自失败的问题消除；主题三档改为可分辨的青灰、墨绿、石青；新增服务端禁用开关，version.json 下发 disabled 后命中版本只进拦截页并给出原因、生效时间与下载出口。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta152.apk",
+    "cdn": "https://aka.doubaocdn.com/s/03tZH9VMTu",
+    "apk_cdn": "https://aka.doubaocdn.com/s/03tZH9VMTu",
+    "versionCode": 228,
+    "versionName": "2.2.0-beta152",
+    "size": 2165132,
+    "sha256": "8f9c05a323786235e9b843c684ebf7ecc020a745d2be5eb77f6cf1eb64299695",
+    "note": "beta152：修复 beta151 安装包解析失败（resources.arsc 改为不压缩存储并重新对齐签名）；移除 Java 启动器全部实现与入口；退出登录清加密凭证；登录失效在首页与后台页内提示；崩溃上报增加回执；新增服务端禁用开关与接口域健康判定。",
     "force": false
   },
   "disabled": {
@@ -25,9 +25,9 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta151"
+      "2.2.0-beta152"
     ],
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta152.apk"
   },
   "notice": {
     "level": "info",
