@@ -1,6 +1,6 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261223a';
+const V = '20261231a';
 const LIVE_TAG = '/vote-live.js?v=20261219e';
 const SKIN_GUARD = '<script>(function(){try{if(/(^|[?&])(embed|client|app)=1/.test(location.search))document.documentElement.className+=" tst-ai-client"}catch(e){}})();</script>\n'
   + '<style id="aiClientGuard">html.tst-ai-client body #ai .ai-head{visibility:hidden;animation:tstHeadIn 0s linear .6s forwards}'
@@ -18,15 +18,17 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/expo-promo.js?v=' + V + '"></script>\n'
   + '<script src="/expo-hash-sync.js?v=' + V + '"></script>\n'
   + '<script src="/feedback-page.js?v=' + V + '"></script>\n'
-  + '<script src="/ai-core.js?v=' + V + '"></script>\n'
-  + '<script src="/ai-page.js?v=' + V + '"></script>\n'
-  + '<script src="/ai-ui.js?v=' + V + '"></script>\n'
-  + '<script src="/ai-extra.js?v=' + V + '"></script>\n'
-  + '<script src="/ai-client.js?v=' + V + '"></script>\n'
+  + '<script src="/jubao-page.js?v=' + V + '"></script>\n'
   + '<script src="/chat-fix.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
   + '<script src="/event-fix.js?v=' + V + '"></script>\n'
   + '<script src="/mail-page.js?v=' + V + '"></script>\n';
+const AI_SCRIPTS = '<script src="/ai-core.js?v=' + V + '"></script>\n'
+  + '<script src="/ai-page.js?v=' + V + '"></script>\n'
+  + '<script src="/ai-lock.js?v=' + V + '"></script>\n'
+  + '<script src="/ai-ui.js?v=' + V + '"></script>\n'
+  + '<script src="/ai-extra.js?v=' + V + '"></script>\n'
+  + '<script src="/ai-client.js?v=' + V + '"></script>\n';
 
 function hash(s) {
   let h = 5381;
@@ -41,7 +43,7 @@ function injectLive(html) {
   return html.slice(0, i) + '<script src="' + LIVE_TAG + '"></script>\n' + html.slice(i);
 }
 
-function injectFont(html) {
+function injectFont(html, withAI) {
   if (html.indexOf('/font-state.js') >= 0) return html;
   let out = html;
   const m = /<head[^>]*>/i.exec(out);
@@ -50,7 +52,7 @@ function injectFont(html) {
     out = out.slice(0, at) + SKIN_GUARD + FONT_HEAD + out.slice(at);
   }
   const b = out.lastIndexOf('</body>');
-  if (b >= 0) out = out.slice(0, b) + FONT_BODY + out.slice(b);
+  if (b >= 0) out = out.slice(0, b) + FONT_BODY + (withAI ? AI_SCRIPTS : '') + out.slice(b);
   return out;
 }
 
@@ -59,7 +61,9 @@ export async function onRequest(context) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('text/html')) return res;
   try {
-    const html = injectFont(injectLive(fixCopy(await res.text())));
+    let isClientAI = false;
+    try { isClientAI = new URL(context.request.url).searchParams.get('client') === '1'; } catch (e) {}
+    const html = injectFont(injectLive(fixCopy(await res.text())), isClientAI);
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
