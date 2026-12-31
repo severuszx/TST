@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 22:20:00",
+  "updated_at": "2026-12-31 22:32:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta159.apk",
-    "cdn": "https://aka.doubaocdn.com/s/LCrlHFpCxJ",
-    "apk_cdn": "https://aka.doubaocdn.com/s/LCrlHFpCxJ",
-    "versionCode": 235,
-    "versionName": "2.2.0-beta159",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta160.apk",
+    "cdn": "https://aka.doubaocdn.com/s/ffConMhqKn",
+    "apk_cdn": "https://aka.doubaocdn.com/s/ffConMhqKn",
+    "versionCode": 236,
+    "versionName": "2.2.0-beta160",
     "size": 2156264,
-    "sha256": "43e75debb95b15346e7adaa7c91132654a6358657037ec23fa3971fe02bc253c",
-    "note": "beta159：恢复旧版首页（百宝箱/公告/设置悬浮导航）为启动页，恢复二级页悬浮导航（首页/目录/返回），撤掉五 tab 主壳作为启动页的改动。",
+    "sha256": "4ddaa64b20b4afc2fc5bbc326dece20a5463c6d1f8fc45c429d418927389405f",
+    "note": "beta160：重做底部导航条（白底顶部分隔线、图标加文字、三等分、停靠页面底部不遮挡内容）；修复二级页点「首页」误跳到五 tab 主壳的问题，改为回到旧版首页。",
     "force": false
   },
   "disabled": {
@@ -25,7 +25,7 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta159"
+      "2.2.0-beta160"
     ],
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },
