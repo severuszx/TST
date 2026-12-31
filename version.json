@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 23:00:00",
+  "updated_at": "2026-12-31 20:00:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta156.apk",
-    "cdn": "https://aka.doubaocdn.com/s/DFmCLVJ9wh",
-    "apk_cdn": "https://aka.doubaocdn.com/s/DFmCLVJ9wh",
-    "versionCode": 232,
-    "versionName": "2.2.0-beta156",
-    "size": 2148072,
-    "sha256": "531b5fdfe49f4f8c9985b8b13e708f824d8d81603e459dada03e4ef074dfec6b",
-    "note": "beta156：信息架构重构（五 tab 主壳：启动 / 服务器 / 资源 / 工具 / 我的，启动页重排为版本卡加条件行，首屏可点不超过 8 个；全局 Router；资源、规则、个人中心、文件四类重复页合并），界面布局开关改为真实判定（手动优先，自动按最小宽度 600dp，切换只在实际变化时重建）。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta157.apk",
+    "cdn": "https://aka.doubaocdn.com/s/tmUfW1IpCZ",
+    "apk_cdn": "https://aka.doubaocdn.com/s/tmUfW1IpCZ",
+    "versionCode": 233,
+    "versionName": "2.2.0-beta157",
+    "size": 2152168,
+    "sha256": "a87e0275a859a4bd037d1639d7d48f87606bc53c579889c25117a60b3ae32f65",
+    "note": "beta157：应用内安装改走 PackageInstaller 会话（本进程写入安装流，不依赖 content:// 授权），安装结果与失败原因由系统回调直接给出；官网举报页支持最多 3 张截图上传，后台新增举报处理（查看截图、写结论、向举报人邮箱发送处理结果）。",
     "force": false
   },
   "disabled": {
@@ -25,7 +25,7 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta156"
+      "2.2.0-beta157"
     ],
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },
