@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 20:12:00",
+  "updated_at": "2026-12-31 22:20:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta158.apk",
-    "cdn": "https://aka.doubaocdn.com/s/5U8SxbaeeF",
-    "apk_cdn": "https://aka.doubaocdn.com/s/5U8SxbaeeF",
-    "versionCode": 234,
-    "versionName": "2.2.0-beta158",
-    "size": 2152168,
-    "sha256": "19c634ad0772d2ae084f2ef764d5cfe77027227cc62225dc2563379e6f7bf323",
-    "note": "beta158：修复停服开关误拦截（SiteOff 域名判定未随 ON=false 放行，导致所有在线页面显示“官网服务已暂停”）；移除二级页悬浮胶囊「首页/目录/返回」，导航统一为五 tab 主壳底栏加顶栏返回。",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta159.apk",
+    "cdn": "https://aka.doubaocdn.com/s/LCrlHFpCxJ",
+    "apk_cdn": "https://aka.doubaocdn.com/s/LCrlHFpCxJ",
+    "versionCode": 235,
+    "versionName": "2.2.0-beta159",
+    "size": 2156264,
+    "sha256": "43e75debb95b15346e7adaa7c91132654a6358657037ec23fa3971fe02bc253c",
+    "note": "beta159：恢复旧版首页（百宝箱/公告/设置悬浮导航）为启动页，恢复二级页悬浮导航（首页/目录/返回），撤掉五 tab 主壳作为启动页的改动。",
     "force": false
   },
   "disabled": {
@@ -25,7 +25,7 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta158"
+      "2.2.0-beta159"
     ],
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },
