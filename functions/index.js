@@ -1,7 +1,7 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20270101a';
-const LIVE_TAG = '/vote-live.js?v=20270101a';
+const V = '20270101b';
+const LIVE_TAG = '/vote-live.js?v=20270101b';
 const SKIN_GUARD = '<script>(function(){try{if(/(^|[?&])(embed|client|app)=1/.test(location.search))document.documentElement.className+=" tst-ai-client"}catch(e){}})();</script>\n'
   + '<style id="aiClientGuard">html.tst-ai-client body #ai .ai-head{visibility:hidden;animation:tstHeadIn 0s linear .6s forwards}'
   + '@keyframes tstHeadIn{to{visibility:visible}}'
@@ -23,7 +23,8 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/chat-fix.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
   + '<script src="/event-fix.js?v=' + V + '"></script>\n'
-  + '<script src="/mail-page.js?v=' + V + '"></script>\n';
+  + '<script src="/mail-page.js?v=' + V + '"></script>\n'
+  + '<script src="/device-entry.js?v=' + V + '"></script>\n';
 const AI_SCRIPTS = '<script src="/ai-core.js?v=' + V + '"></script>\n'
   + '<script src="/ai-page.js?v=' + V + '"></script>\n'
   + '<script src="/ai-lock.js?v=' + V + '"></script>\n'
