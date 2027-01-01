@@ -73,7 +73,7 @@ const HTML = `<!DOCTYPE html>
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
 <link rel="stylesheet" href="/tst-ui.9845cd04.css">
 <link rel="stylesheet" href="/tst-ui-deai.css?v=20270101b">
-<link rel="stylesheet" href="/works-live.css?v=20270101h">
+<link rel="stylesheet" href="/works-live.css?v=20270101i">
 <script>(function(){try{var v=localStorage.getItem('tst-theme');var m=(v==='dark')?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
@@ -156,7 +156,7 @@ ${PANELS}
 </div>
 </footer>
 <div class="wk-toast" id="wkToast"></div>
-<script src="/works-live.js?v=20270101h"></script>
+<script src="/works-live.js?v=20270101i"></script>
 </body>
 </html>`;
 

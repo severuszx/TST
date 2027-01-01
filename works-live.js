@@ -98,7 +98,7 @@
         stage.appendChild(frame);
       }
       setState('加载中');
-      frame.src = previewUrl + (previewUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+      frame.src = previewUrl + (previewUrl.indexOf('?') >= 0 ? '&' : '?') + 'embed=1&t=' + Date.now();
     }
 
     Array.prototype.forEach.call(root.querySelectorAll('[data-act="preview"], [data-act="load"]'), function (btn) {
