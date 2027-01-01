@@ -27,19 +27,19 @@
       frame = document.createElement('iframe');
       frame.title = '汐岸站实时三维场景';
       frame.setAttribute('allow', 'fullscreen; autoplay');
-      frame.setAttribute('allowfullscreen', '');
       frame.addEventListener('load', function () {
+        if (!frame || !frame.getAttribute('src')) return;
         loaded = true;
         setState('已加载');
         var poster = document.getElementById('wkPoster');
         if (poster) poster.style.display = 'none';
+        var btn = document.getElementById('togglePreview');
+        if (btn) btn.textContent = '重新加载场景';
       });
       stage.appendChild(frame);
-      setState('加载中');
     }
-    if (!loaded) frame.src = PREVIEW_URL;
-    var btn = document.getElementById('togglePreview');
-    if (btn) btn.textContent = loaded ? '重新加载场景' : '加载实时场景';
+    setState('加载中');
+    frame.src = PREVIEW_URL + (PREVIEW_URL.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
   }
 
   function copyText(text, okMsg) {

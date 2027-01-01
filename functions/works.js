@@ -228,7 +228,7 @@ const HTML = `<!DOCTYPE html>
 </div>
 </footer>
 <div class="wk-toast" id="wkToast"></div>
-<script src="/works-live.js?v=20270101c"></script>
+<script src="/works-live.js?v=20270101d"></script>
 </body>
 </html>`;
 
