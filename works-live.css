@@ -1,0 +1,39 @@
+.wk-sec{padding:24px 0 8px}
+.wk-lead{font-size:13px;line-height:1.8;color:var(--text-secondary);margin:0 0 16px;max-width:760px}
+.wk-hero{padding:20px 22px;margin:0 0 14px}
+.wk-kicker{font-size:12px;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:6px}
+.wk-title{margin:0 0 10px;font-size:24px;line-height:1.35;font-weight:600;color:var(--text)}
+.wk-title span{display:block;font-size:12px;letter-spacing:.14em;font-weight:500;color:var(--text-secondary);margin-top:4px}
+.wk-desc{margin:0 0 14px;font-size:14px;line-height:1.85;color:var(--text);max-width:820px}
+.wk-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.wk-meta span{font-size:12.5px;line-height:1.5;padding:4px 10px;border:1px solid var(--border);border-radius:999px;color:var(--text-secondary);background:var(--card)}
+.wk-acts{display:flex;flex-wrap:wrap;gap:8px}
+.wk-viewer{margin:0 0 14px;padding:0;overflow:hidden}
+.wk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.wk-bar b{font-weight:600;color:var(--text)}
+.wk-state{font-size:12.5px}
+.wk-stage{position:relative;width:100%;aspect-ratio:16/9;background:#0f2424;overflow:hidden}
+.wk-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0f2424}
+.wk-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:#eaf3ef;background:radial-gradient(120% 90% at 50% 20%,#1c4d4a 0%,#0f2424 72%)}
+.wk-poster h3{margin:0;font-size:21px;font-weight:600;letter-spacing:.04em}
+.wk-poster p{margin:0;font-size:13px;line-height:1.8;color:rgba(234,243,239,.72);max-width:460px}
+.wk-poster .btn{border-color:rgba(234,243,239,.35);background:rgba(234,243,239,.1);color:#f3f8f5}
+.wk-poster .btn:hover{background:rgba(234,243,239,.18)}
+.wk-prompt{margin:0 0 14px;padding:0;overflow:hidden}
+.wk-prompt summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;font-size:14px;font-weight:600;color:var(--text)}
+.wk-prompt summary::-webkit-details-marker{display:none}
+.wk-prompt summary .wk-chev{font-size:12px;font-weight:400;color:var(--text-secondary)}
+.wk-prompt[open] summary{border-bottom:1px solid var(--border)}
+.wk-prompt[open] summary .wk-chev::before{content:'收起'}
+.wk-prompt summary .wk-chev::before{content:'展开'}
+.wk-prompt pre{margin:0;padding:16px;max-height:420px;overflow:auto;font:13px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;word-break:break-word;color:var(--text);background:var(--hover)}
+.wk-foot{font-size:12.5px;line-height:1.8;color:var(--text-secondary);margin:0 0 12px}
+.wk-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--primary);color:var(--card);font-size:13px;padding:9px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;z-index:1200}
+.wk-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){
+  .wk-sec{padding:18px 0 4px}
+  .wk-hero{padding:16px}
+  .wk-title{font-size:20px}
+  .wk-stage{aspect-ratio:4/3}
+  .wk-acts .btn{flex:1 1 auto;justify-content:center}
+}
