@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 22:32:00",
+  "updated_at": "2027-01-01 17:10:00",
   "release": {
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.1.1.apk",
     "versionCode": 77,
@@ -10,14 +10,14 @@
     "sha256": "0114809fe693da5115a502de17c96408b192470500315025e95f3413871a0d"
   },
   "beta": {
-    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta160.apk",
-    "cdn": "https://aka.doubaocdn.com/s/ffConMhqKn",
-    "apk_cdn": "https://aka.doubaocdn.com/s/ffConMhqKn",
-    "versionCode": 236,
-    "versionName": "2.2.0-beta160",
+    "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta161.apk",
+    "cdn": "https://aka.doubaocdn.com/s/VW95InH6l6",
+    "apk_cdn": "https://aka.doubaocdn.com/s/VW95InH6l6",
+    "versionCode": 237,
+    "versionName": "2.2.0-beta161",
     "size": 2156264,
-    "sha256": "4ddaa64b20b4afc2fc5bbc326dece20a5463c6d1f8fc45c429d418927389405f",
-    "note": "beta160：重做底部导航条（白底顶部分隔线、图标加文字、三等分、停靠页面底部不遮挡内容）；修复二级页点「首页」误跳到五 tab 主壳的问题，改为回到旧版首页。",
+    "sha256": "d89ed26962a0003e59178aa49519c3c7b6114b15e3052120827ed65025d2ac69",
+    "note": "beta161：按去 AI 味清单改版客户端：加载潮汐线叠在内容上方，加载前后页面不位移；站内邮件、公告、服务器动态改用与真实列表同结构的骨架屏；移除公告置顶、分类、管理组等装饰标签；邮件行整行可点；统一精简各页文案与错误提示。",
     "force": false
   },
   "disabled": {
@@ -25,7 +25,7 @@
     "since": "",
     "reason": "",
     "allow": [
-      "2.2.0-beta160"
+      "2.2.0-beta161"
     ],
     "url": "https://theslowtide.pages.dev/dl/TheSlowTide-2.2.0-beta151.apk"
   },

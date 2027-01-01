@@ -1,0 +1,8 @@
+/* 2027-01-01 去 AI 味清单：去彩色左边框、标签仅保留异常状态 */
+#wiki .wk2-note{background:#f8fafc!important;border-left:0!important;border-radius:8px}
+html[data-theme="dark"] #wiki .wk2-note{background:#161c24!important;border-left:0!important;color:#94a3b8}
+.plugin-tag{display:none!important}
+.eco-tag{border:0!important;background:none!important;padding:0!important;color:var(--text-secondary)}
+.x-tag.official,.x-tag.player{display:none!important}
+#wiki .wk2-tag{background:none!important;border:0!important;padding:0!important;color:var(--text-secondary)!important}
+.pinned-tag{display:none!important}

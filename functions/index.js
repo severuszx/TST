@@ -1,12 +1,13 @@
 import { fixCopy } from './_copy_fix.js';
 
-const V = '20261231b';
-const LIVE_TAG = '/vote-live.js?v=20261219e';
+const V = '20270101a';
+const LIVE_TAG = '/vote-live.js?v=20270101a';
 const SKIN_GUARD = '<script>(function(){try{if(/(^|[?&])(embed|client|app)=1/.test(location.search))document.documentElement.className+=" tst-ai-client"}catch(e){}})();</script>\n'
   + '<style id="aiClientGuard">html.tst-ai-client body #ai .ai-head{visibility:hidden;animation:tstHeadIn 0s linear .6s forwards}'
   + '@keyframes tstHeadIn{to{visibility:visible}}'
   + 'html.tst-ai-client body #ai .ai-head.tst-ready{visibility:visible;animation:none}</style>';
-const FONT_HEAD = '<script src="/content-fallback.js?v=' + V + '"></script>\n'
+const FONT_HEAD = '<link rel="stylesheet" href="/tst-ui-deai.css?v=' + V + '">\n'
+  + '<script src="/content-fallback.js?v=' + V + '"></script>\n'
   + '<script src="/expo-enter.js?v=' + V + '"></script>\n'
   + '<script src="/font-state.js?v=' + V + '"></script>';
 const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
