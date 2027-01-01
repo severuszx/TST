@@ -1,7 +1,7 @@
 /* AI 作品页交互：按需加载预览、复制提示词 */
 (function () {
   'use strict';
-  var PREVIEW_URL = 'https://aka.doubaocdn.com/s/WHGxV5e1Vc';
+  var PREVIEW_URL = '/works/haizhi';
   var frame = null;
   var loaded = false;
   var toastEl = document.getElementById('wkToast');

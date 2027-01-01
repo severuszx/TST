@@ -53,8 +53,8 @@ const HTML = `<!DOCTYPE html>
 <div class="wk-acts">
 <button class="btn btn-primary" type="button" id="togglePreview">加载实时场景</button>
 <button class="btn" type="button" id="copyPrompt">复制提示词</button>
-<a class="btn" href="https://aka.doubaocdn.com/s/WHGxV5e1Vc" target="_blank" rel="noopener">新窗口打开</a>
-<a class="btn" href="https://aka.doubaocdn.com/s/WHGxV5e1Vc" download="汐岸站.html">下载 HTML</a>
+<a class="btn" href="/works/haizhi" target="_blank" rel="noopener">新窗口打开</a>
+<a class="btn" href="/works/haizhi?download=1">下载 HTML</a>
 </div>
 </article>
 
@@ -228,7 +228,7 @@ const HTML = `<!DOCTYPE html>
 </div>
 </footer>
 <div class="wk-toast" id="wkToast"></div>
-<script src="/works-live.js?v=20270101d"></script>
+<script src="/works-live.js?v=20270101e"></script>
 </body>
 </html>`;
 
