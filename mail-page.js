@@ -5,8 +5,8 @@
 
   var CSS = ''
     + '.mail-card .mail-head{display:flex;align-items:center;gap:10px;}'
-    + '.mail-badge{font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;background:var(--hover,rgba(0,0,0,.05));color:var(--text-secondary,#69766F);}'
-    + '.mail-badge.on{background:#182522;color:#EEF4F1;}'
+    + '.mail-badge{display:none;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;background:#182522;color:#EEF4F1;}'
+    + '.mail-badge.on{display:inline-block;}'
     + '.mail-recent{margin:10px 0 12px;display:flex;flex-direction:column;}'
     + '.mail-hint{color:var(--text-secondary,#69766F);font-size:13px;line-height:1.9;margin:2px 0;}'
     + '.mail-line{display:flex;align-items:baseline;gap:8px;padding:8px 4px;border-bottom:1px solid var(--border,#E6EDE8);font-size:13px;cursor:pointer;}'
@@ -27,7 +27,7 @@
     + '.mail-tabs button.on{background:#182522;border-color:#182522;color:#EEF4F1;}'
     + '.mail-body{flex:1;overflow:auto;padding:12px 16px 32px;}'
     + '.mail-item{display:flex;gap:10px;padding:12px;border:1px solid var(--border,#E6EDE8);border-radius:12px;background:var(--card,#fff);margin-bottom:8px;cursor:pointer;animation:mailIn .26s ease both;}'
-    + '.mail-item.unread{box-shadow:inset 3px 0 0 #2F7D63;}'
+    + '.mail-item.unread .from::before{content:\'\';display:inline-block;width:6px;height:6px;border-radius:50%;background:#2F7D63;margin-right:6px;vertical-align:middle;}'
     + '.mail-item .top{display:flex;gap:8px;align-items:baseline;}'
     + '.mail-item .from{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
     + '.mail-item .time{margin-left:auto;font-size:12px;color:var(--text-secondary,#69766F);flex:none;}'
@@ -46,7 +46,11 @@
     + '.mail-form .count{font-size:12px;color:var(--text-secondary,#69766F);margin-right:auto;}'
     + '.mail-form .err{font-size:12px;color:#B4232A;min-height:16px;}'
     + '.mail-empty{padding:28px 8px;text-align:center;color:var(--text-secondary,#69766F);font-size:13px;line-height:1.9;}'
-    + '.mail-skel{height:64px;border-radius:12px;background:linear-gradient(90deg,#EEF2EF,#F8FAF8,#EEF2EF);background-size:200% 100%;animation:mailSk 1.1s linear infinite;margin-bottom:8px;}'
+    + '.mail-skel{box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:12px;height:84px;border:1px solid var(--border,#E6EDE8);border-radius:12px;background:var(--card,#fff);margin-bottom:8px;}'
+    + '.mail-skel i{display:block;border-radius:4px;background:linear-gradient(90deg,#EEF2EF,#F6F9F7,#EEF2EF);background-size:200% 100%;animation:mailSk 1.1s linear infinite;}'
+    + '.mail-skel .sk-top{width:42%;height:14px;}'
+    + '.mail-skel .sk-sub{width:100%;height:12px;}'
+    + '.mail-skel .sk-prev{width:64%;height:10px;}'
     + '@keyframes mailSk{from{background-position:200% 0;}to{background-position:-60% 0;}}'
     + 'body.mail-open{overflow:hidden;}'
     + '.mail-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,#E6EDE8);background:var(--card,#fff);color:var(--text,#182522);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;}'
@@ -55,8 +59,8 @@
     + '.mail-btn[disabled]{opacity:.6;cursor:default;}';
 
   var CARD = '<div class="card mail-card" id="mailCard" style="margin-top:14px;">'
-    + '<div class="mail-head"><h3 style="margin:0;">站内邮件</h3><span class="mail-badge" id="mailBadge">读取中</span></div>'
-    + '<div class="mail-recent" id="mailRecent"><p class="mail-hint">正在读取收件箱…</p></div>'
+    + '<div class="mail-head"><h3 style="margin:0;">站内邮件</h3><span class="mail-badge" id="mailBadge"></span></div>'
+    + '<div class="mail-recent" id="mailRecent"><div class="mail-skel"><i class="sk-top"></i><i class="sk-sub"></i><i class="sk-prev"></i></div></div>'
     + '<div class="mail-foot"><button class="mail-btn primary" type="button" id="mailOpen">打开邮箱</button>'
     + '<button class="mail-btn" type="button" id="mailWrite">写邮件</button></div>'
     + '</div>';
@@ -111,13 +115,13 @@
   function setBadge(n) {
     if (!badge) return;
     if (n > 0) { badge.textContent = n + ' 封未读'; badge.className = 'mail-badge on'; }
-    else { badge.textContent = '无未读'; badge.className = 'mail-badge'; }
+    else { badge.textContent = ''; badge.className = 'mail-badge'; }
   }
 
   function renderRecent(items) {
     if (!recent) return;
     if (!token()) {
-      recent.innerHTML = '<p class="mail-hint">登录后可收发站内邮件，官方通知也会送到这里。</p>';
+      recent.innerHTML = '<p class="mail-hint">登录后读取站内邮件。</p>';
       return;
     }
     if (!items || !items.length) {
@@ -147,7 +151,7 @@
 
   function sketch(n) {
     var h = '', i;
-    for (i = 0; i < n; i++) h += '<div class="mail-skel"></div>';
+    for (i = 0; i < n; i++) h += '<div class="mail-skel"><i class="sk-top"></i><i class="sk-sub"></i><i class="sk-prev"></i></div>';
     return h;
   }
 
@@ -161,8 +165,8 @@
   function renderList(items) {
     if (!items.length) {
       bodyEl.innerHTML = '<div class="mail-empty">' + (box === 'inbox'
-        ? '收件箱没有邮件。官方通知与玩家来信都会出现在这里。'
-        : '还没有发出去的邮件。') + '</div>';
+        ? '收件箱没有邮件。'
+        : '没有已发送邮件。') + '</div>';
       return;
     }
     var html = '', i, m, who;

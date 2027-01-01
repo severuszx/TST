@@ -62,13 +62,12 @@
     sec.id = 'servers';
     sec.className = 'page';
     sec.innerHTML = ''
-      + '<style>#servers a.btn,#servers button.btn{text-decoration:none;}#servers .x-facts div b{white-space:nowrap;}#servers .sv-note{font-size:13px;color:var(--text-secondary);margin:10px 0 0;line-height:1.8}</style>'
+      + '<style>#servers a.btn,#servers button.btn{text-decoration:none;}#servers .x-facts div b{white-space:nowrap;}</style>'
       + '<div class="container">'
       + '<div class="section-title">其他服务器</div>'
-      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">本栏目收录 The Slow Tide 之外的服务器入口。以下两个条目均由 The Slow Tide 运营，规则、账号与封禁申诉按本站流程处理；每张卡片单独标注开放期限与进入方式。</p>'
       + '<div class="card-grid">'
       + '<div class="card"><h3>亡者世界 · 整合包山头</h3>'
-      + '<div class="content">网易版整合包山头，承载整合包玩法与联机进度。</div>'
+      + '<div class="content">网易版整合包联机服务器。</div>'
       + '<div class="x-facts" style="margin-top:12px;">'
       + '<div><b>版本</b><span>网易版《我的世界》</span></div>'
       + '<div><b>运营方</b><span>The Slow Tide（本站）</span></div>'
@@ -78,7 +77,7 @@
       + '<button class="btn btn-primary" type="button" id="copyRealms">复制 Realms 链接</button>'
       + '<a class="btn" href="' + REALMS + '" target="_blank" rel="noopener">查看链接原文</a></div></div>'
       + '<div class="card"><h3>生存租赁服</h3>'
-      + '<div class="content">独立的网易版生存租赁服，与亡者世界没有隶属关系，服号 ' + CODE + '。</div>'
+      + '<div class="content">网易版生存租赁服，服号 ' + CODE + '。</div>'
       + '<div class="x-facts" style="margin-top:12px;">'
       + '<div><b>版本</b><span>网易版《我的世界》</span></div>'
       + '<div><b>运营方</b><span>The Slow Tide（本站）</span></div>'
@@ -87,7 +86,6 @@
       + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">'
       + '<button class="btn btn-primary" type="button" id="copyRealmCode">复制服号</button></div></div>'
       + '</div>'
-      + '<p class="sv-note">以上条目由 The Slow Tide 运营，账号、封禁与纠纷按站内反馈渠道处理。</p>'
       + '</div>';
     var anchor = document.getElementById('event') || document.querySelector('.page');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);

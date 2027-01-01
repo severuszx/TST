@@ -38,10 +38,10 @@
 
   /* ---------------- 投票页 ---------------- */
   var ERR = {
-    login_required: '投票记到账号上，先登录再投。',
+    login_required: '投票需登录账号。',
     closed: '本投票已结束。',
     not_found: '该选项已不存在，刷新页面后重新选择。',
-    db_error: '写入失败，稍后重试。',
+    db_error: '写入失败，请重试。',
     too_many: '每人只能提交一个自提选项。',
     dup_label: '已有同名选项。'
   };
@@ -56,7 +56,7 @@
       '#vote .lv-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}',
       '#vote .lv-t{font-size:22px;line-height:1.35;font-weight:600;margin:0}',
       '#vote .lv-meta{font-size:12px;opacity:.62;margin:8px 0 14px;letter-spacing:.02em}',
-      '#vote .lv-note{font-size:13px;line-height:1.7;opacity:.78;border-left:2px solid currentColor;padding:2px 0 2px 12px;margin:0 0 18px}',
+      '#vote .lv-note{font-size:13px;line-height:1.7;opacity:.78;padding:0;margin:0 0 18px}',
       '#vote .lv-list{display:flex;flex-direction:column;gap:10px}',
       '#vote .lv-opt{position:relative;display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid rgba(128,128,128,.28);border-radius:12px;background:transparent;cursor:pointer;overflow:hidden;color:inherit;font:inherit;transition:border-color .15s,background .15s}',
       '#vote .lv-opt:hover{border-color:rgba(128,128,128,.5)}',
@@ -73,7 +73,9 @@
       '#vote .lv-btn[disabled]{opacity:.45;cursor:not-allowed}',
       '#vote .lv-msg{font-size:13px;line-height:1.6;margin-top:12px}',
       '#vote .lv-msg.bad{color:#d1524a}',
-      '#vote .lv-skel{height:64px;border-radius:12px;background:rgba(128,128,128,.1)}',
+      '#vote .lv-skel{box-sizing:border-box;height:78px;border:1px solid rgba(128,128,128,.14);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}',
+      '#vote .lv-skel i{display:block;height:12px;border-radius:4px;background:rgba(128,128,128,.14)}',
+      '#vote .lv-skel i+i{width:38%;height:10px}',
       '.suggest-box .suggest-item{padding:9px 14px}',
       '.suggest-box .sg-txt{flex:1}',
       '.suggest-box .sg-kind{margin-left:8px;font-size:11px;line-height:1.5;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:0 4px;flex:none}',
@@ -96,10 +98,10 @@
 
   function render(sec) {
     sec.innerHTML = '<div class="lv-wrap">' +
-      '<div class="lv-h"><h2 class="lv-t" id="lvTitle">加载中</h2></div>' +
+      '<div class="lv-h"><h2 class="lv-t" id="lvTitle"></h2></div>' +
       '<div class="lv-meta" id="lvMeta"></div>' +
       '<p class="lv-note" id="lvNote" hidden></p>' +
-      '<div class="lv-list" id="lvList"><div class="lv-skel"></div></div>' +
+      '<div class="lv-list" id="lvList"><div class="lv-skel"><i></i><i></i></div><div class="lv-skel"><i></i><i></i></div><div class="lv-skel"><i></i><i></i></div></div>' +
       '<div class="lv-foot" id="lvFoot"></div>' +
       '<div class="lv-msg" id="lvMsg"></div>' +
       '</div>';
@@ -121,7 +123,7 @@
       list.innerHTML = '';
       foot.innerHTML = '';
       msg.className = 'lv-msg bad';
-      msg.textContent = '统计接口没有返回数据，稍后刷新重试。';
+      msg.textContent = '投票数据读取失败，请刷新页面重试。';
       return;
     }
 
@@ -192,7 +194,7 @@
       if (!d || !d.ok) {
         var sec = document.getElementById('vote');
         var msg = sec && sec.querySelector('#lvMsg');
-        if (msg) { msg.className = 'lv-msg bad'; msg.textContent = ERR[d && d.error] || '提交失败，稍后重试。'; }
+        if (msg) { msg.className = 'lv-msg bad'; msg.textContent = ERR[d && d.error] || '提交失败，请重试。'; }
         paint();
         return;
       }
@@ -206,7 +208,7 @@
       paint();
       var sec = document.getElementById('vote');
       var msg = sec && sec.querySelector('#lvMsg');
-      if (msg) { msg.className = 'lv-msg bad'; msg.textContent = '网络中断，票未写入，重试即可。'; }
+      if (msg) { msg.className = 'lv-msg bad'; msg.textContent = '网络请求未送达，票数未写入，请重试。'; }
     });
   }
 
@@ -293,8 +295,7 @@
       items = list || [];
       act = -1;
       if (!items.length) {
-        var e = el('div', 'suggest-empty', '没有匹配项。回车检索全文，或到站内搜索页提问。');
-        box.appendChild(e);
+        box.appendChild(el('div', 'suggest-empty', '无匹配项。'));
         open();
         return;
       }
