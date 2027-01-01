@@ -50,15 +50,12 @@
       + '<style>' + CSS + '</style>'
       + '<div class="container">'
       + '<div class="section-title">违规举报</div>'
-      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">举报服务器内的建筑破坏、辱骂刷屏、违规使用指令、冒充管理员与树洞违规。提交需要登录官网账号，可附最多 3 张截图；系统附带被举报玩家最近 30 条聊天记录一并交给管理员。处理结论发送到账号绑定邮箱。</p></div>'
       + '<div id="jbBody"></div>'
       + '<div class="card" style="margin-top:14px">'
       + '<div style="font-size:15px;font-weight:600;color:var(--text);margin:0 0 4px">受理说明</div>'
       + '<ul class="jb-rules">'
       + '<li><b>处理时限</b>举报进入管理后台队列，48 小时内给出结论。</li>'
-      + '<li><b>重复举报</b>同一事件多次提交只保留第一条，重复提交不会加快处理。</li>'
       + '<li><b>证据</b>说明中写明发生时间、所在位置与具体行为；涉及建筑破坏时写出坐标。</li>'
-      + '<li><b>处罚异议</b>对被处罚有异议时走「封禁申诉」，不通过本页提交。</li>'
       + '</ul>'
       + '</div>'
       + '</div>';
@@ -66,7 +63,7 @@
   }
 
   function needLogin(box) {
-    box.innerHTML = '<div class="card"><div class="jb-empty">提交举报需要登录官网账号。登录后可填写举报对象与说明，未登录时提交不会被受理。<br><br>'
+    box.innerHTML = '<div class="card"><div class="jb-empty">提交举报需登录官网账号。<br><br>'
       + '<a class="btn btn-primary" href="/login" style="text-decoration:none;display:inline-block">去登录</a></div></div>';
   }
 
@@ -111,12 +108,12 @@
       + KINDS.map(function (k) { return '<option value="' + k + '">' + k + '</option>'; }).join('')
       + '</select></div>'
       + '<div class="jb-field"><label for="jbReason">说明</label><textarea id="jbReason" maxlength="240" placeholder="写明发生时间、所在位置与具体行为；指令违规附上原话。"></textarea>'
-      + '<div class="jb-hint">说明不超过 240 字，类型作为前缀一并提交。</div></div>'
+      + '</div>'
       + '<div class="jb-field"><label>截图</label>'
       + '<div class="jb-thumbs" id="jbThumbs"></div>'
       + '<button class="btn btn-ghost" type="button" id="jbAdd" style="font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer">添加截图（0/3）</button>'
       + '<input type="file" id="jbFile" accept="image/*" multiple style="display:none">'
-      + '<div class="jb-hint">最多 3 张，单张不超过 3 MB；上传前在本机压缩为 JPG。点缩略图右上角可移除。</div></div>'
+      + '<div class="jb-hint">最多 3 张，单张不超过 3 MB。</div></div>'
       + '<button class="btn btn-primary" type="button" id="jbSend">提交举报</button>'
       + '<div class="jb-msg" id="jbMsg"></div>'
       + '</div>';

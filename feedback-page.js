@@ -13,6 +13,11 @@
   function token() {
     try { return localStorage.getItem('tst_token') || ''; } catch (e) { return ''; }
   }
+  function skeleton() {
+    var h = '';
+    for (var i = 0; i < 2; i++) h += '<div class="fb-skel"><i></i><i></i><i></i></div>';
+    return h;
+  }
   function when(sec) {
     var n = Number(sec || 0);
     if (!n) return '-';
@@ -39,10 +44,14 @@
     + '#feedback .fb-item .meta{font-size:12.5px;color:var(--text-secondary);margin:0 0 8px}'
     + '#feedback .fb-item p.body{margin:0 0 8px;font-size:14px;line-height:1.8;white-space:pre-wrap}'
     + '#feedback .fb-item .reply{font-size:13px;line-height:1.8;padding:10px 12px;border-radius:10px;background:var(--hover,rgba(24,37,34,.04))}'
-    + '#feedback .fb-tag{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-secondary);font-weight:400}'
-    + '#feedback .fb-tag.st-ok{border-color:#3F6F52;color:#3F6F52}'
-    + '#feedback .fb-tag.st-no{border-color:#8E5B52;color:#8E5B52}'
-    + '#feedback .fb-tag.st-doing{border-color:#6B6A3E;color:#6B6A3F}'
+    + '#feedback .fb-tag{font-size:12px;color:var(--text-secondary);font-weight:400}'
+    + '#feedback .fb-tag.st-ok{color:var(--text-secondary)}'
+    + '#feedback .fb-tag.st-no{color:#8E5B52}'
+    + '#feedback .fb-tag.st-doing{color:var(--text-secondary)}'
+    + '#feedback .fb-skel{box-sizing:border-box;height:118px;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}'
+    + '#feedback .fb-skel i{display:block;height:12px;border-radius:4px;background:var(--hover,rgba(24,37,34,.07))}'
+    + '#feedback .fb-skel i+i{width:46%;height:10px}'
+    + '#feedback .fb-skel i+i+i{width:82%;height:12px}'
     + '#feedback .fb-empty{font-size:13.5px;color:var(--text-secondary);line-height:1.9}';
 
   function shell() {
@@ -61,7 +70,6 @@
       + '<style>' + CSS + '</style>'
       + '<div class="container">'
       + '<div class="section-title">反馈</div>'
-      + '<div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:14px;line-height:1.9;color:var(--text-secondary);">提交问题、建议、内容纠错与申诉均在本页完成。发布反馈需要登录官网账号；处理结果发送到账号绑定的邮箱，同时保留在本页「我的反馈」中。</p></div>'
       + '<div class="fb-tabs" id="fbTabs">'
       + '<button type="button" data-tab="write" class="on">提交反馈</button>'
       + '<button type="button" data-tab="mine">我的反馈</button>'
@@ -86,7 +94,7 @@
   }
 
   function needLogin(box) {
-    box.innerHTML = '<div class="card"><div class="fb-empty">发布反馈需要登录官网账号。登录后可提交问题与建议，并在「我的反馈」查看处理进度与结果。<br><br>'
+    box.innerHTML = '<div class="card"><div class="fb-empty">发布反馈需登录官网账号。<br><br>'
       + '<a class="btn btn-primary" href="/login" style="text-decoration:none;display:inline-block">去登录</a></div></div>';
   }
 
@@ -102,7 +110,7 @@
       + '<div class="fb-field"><label for="fbTitle">标题</label><input id="fbTitle" type="text" maxlength="80" placeholder="一句话说明问题或建议"></div>'
       + '</div>'
       + '<div class="fb-field"><label for="fbBody">详细描述</label><textarea id="fbBody" maxlength="1200" placeholder="写清发生时间、所在位置、客户端版本与具体现象；建议类写清使用场景与期望效果。"></textarea></div>'
-      + '<div class="fb-field"><label><input type="checkbox" id="fbPub" style="width:auto;margin-right:6px">允许处理完成后公开显示（仅标题、类型与处理说明，不含邮箱）</label></div>'
+      + '<div class="fb-field"><label><input type="checkbox" id="fbPub" style="width:auto;margin-right:6px">处理完成后公开（仅标题、类型与处理说明）</label></div>'
       + '<div class="fb-field"><label>处理结果接收邮箱</label><div id="fbMail" class="fb-hint">正在读取账号邮箱…</div></div>'
       + '<button class="btn btn-primary" type="button" id="fbSend">提交反馈</button>'
       + '<div class="fb-msg" id="fbMsg"></div>'
@@ -120,15 +128,15 @@
         if (!el) return;
         if (d && d.ok) {
           el.textContent = d.email
-            ? ('账号邮箱：' + d.email + '，处理结果发送到此地址。')
-            : '账号未填写邮箱。请先在账号设置补充邮箱，否则处理结果只能在本页查看。';
+            ? ('处理结果发送至 ' + d.email)
+            : '账号未填写邮箱。请在账号设置补充邮箱，否则处理结果仅在本页显示。';
         } else {
-          el.textContent = '邮箱读取失败。仍可提交，处理结果可在「我的反馈」查看。';
+          el.textContent = '邮箱读取失败，处理结果可在「我的反馈」查看。';
         }
       })
       .catch(function () {
         var el = document.getElementById('fbMail');
-        if (el) el.textContent = '邮箱读取失败。仍可提交，处理结果可在「我的反馈」查看。';
+        if (el) el.textContent = '邮箱读取失败，处理结果可在「我的反馈」查看。';
       });
     document.getElementById('fbSend').addEventListener('click', function () {
       var btn = this;
@@ -186,7 +194,7 @@
     var box = document.getElementById('fbMine');
     if (!box) return;
     if (!token()) { needLogin(box); return; }
-    box.innerHTML = '<div class="card"><div class="fb-empty">正在读取…</div></div>';
+    box.innerHTML = skeleton();
     fetch('/api/fb?mine=1', { headers: { Authorization: 'Bearer ' + token() }, cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -197,7 +205,7 @@
           return;
         }
         if (!d.list.length) {
-          box.innerHTML = '<div class="card"><div class="fb-empty">还没有提交过反馈。在「提交反馈」填写后可在此查看处理进度。</div></div>';
+          box.innerHTML = '<div class="card"><div class="fb-empty">暂无提交记录。</div></div>';
           return;
         }
         box.innerHTML = d.list.map(function (r) { return item(r, false); }).join('');
@@ -210,16 +218,16 @@
   function loadOpen() {
     var box = document.getElementById('fbOpen');
     if (!box) return;
-    box.innerHTML = '<div class="card"><div class="fb-empty">正在读取…</div></div>';
+    box.innerHTML = skeleton();
     fetch('/api/fb?list=1', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok || !d.list) {
-          box.innerHTML = '<div class="card"><div class="fb-empty">读取失败，稍后重试。</div></div>';
+          box.innerHTML = '<div class="card"><div class="fb-empty">读取失败，请重试。</div></div>';
           return;
         }
         if (!d.list.length) {
-          box.innerHTML = '<div class="card"><div class="fb-empty">暂无公开的处理结果。提交时勾选公开，且被采纳或处理完成后，会显示在此。</div></div>';
+          box.innerHTML = '<div class="card"><div class="fb-empty">暂无公开处理结果。</div></div>';
           return;
         }
         box.innerHTML = d.list.map(function (r) { return item(r, true); }).join('');
