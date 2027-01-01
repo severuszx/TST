@@ -24,6 +24,7 @@ const HTML = `<!DOCTYPE html>
 <a class="nav-link" href="/?p=rule">玩家公约</a>
 <a class="nav-link" href="/wiki">服务器 Wiki</a>
 <a class="nav-link active" href="/device">设备检测</a>
+<a class="nav-link" href="/works">AI 作品</a>
 </nav>
 <div class="header-right">
 <a class="feedback-btn" href="/profile">我的</a>
@@ -77,6 +78,7 @@ const HTML = `<!DOCTYPE html>
 <li><a href="/?p=appeal">封禁申诉</a></li>
 <li><a href="/?p=report">月度报告</a></li>
 <li><a href="/device">设备检测</a></li>
+<li><a href="/works">AI 作品</a></li>
 </ul>
 </div>
 <div class="footer-col">

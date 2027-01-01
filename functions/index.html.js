@@ -23,7 +23,9 @@ const FONT_BODY = '<script src="/font-live.js?v=' + V + '"></script>\n'
   + '<script src="/chat-fix.js?v=' + V + '"></script>\n'
   + '<script src="/servers-page.js?v=' + V + '"></script>\n'
   + '<script src="/event-fix.js?v=' + V + '"></script>\n'
-  + '<script src="/mail-page.js?v=' + V + '"></script>\n';
+  + '<script src="/mail-page.js?v=' + V + '"></script>\n'
+  + '<script src="/device-entry.js?v=' + V + '"></script>\n'
+  + '<script src="/works-entry.js?v=' + V + '"></script>\n';
 const AI_SCRIPTS = '<script src="/ai-core.js?v=' + V + '"></script>\n'
   + '<script src="/ai-page.js?v=' + V + '"></script>\n'
   + '<script src="/ai-lock.js?v=' + V + '"></script>\n'
