@@ -23,29 +23,28 @@ function renderPanel(w, i) {
 <div class="wk-kicker">${esc(w.index)} · ${esc(w.kind)}</div>
 <h2 class="wk-title">${esc(w.title)}<span>${esc(w.en)}</span></h2>
 <p class="wk-desc">${esc(w.summary)}</p>
-<div class="wk-meta">
-<span>生成模型 ${esc(w.model)}</span>
-<span>生成日期 ${esc(w.date)}</span>
-<span>推理强度 ${esc(w.effort)}</span>
-<span>${esc(w.tokens)}</span>
-<span>${esc(w.runtime)}</span>
-<span>单文件 ${esc(w.size)}</span>
-</div>
+<dl class="wk-specs">
+<div><dt>生成模型</dt><dd>${esc(w.model)}</dd></div>
+<div><dt>生成日期</dt><dd>${esc(w.date)}</dd></div>
+<div><dt>推理强度</dt><dd>${esc(w.effort)}</dd></div>
+<div><dt>Token 消耗</dt><dd>${esc(w.tokens)}</dd></div>
+<div><dt>运行环境</dt><dd>${esc(w.runtime)}</dd></div>
+<div><dt>文件大小</dt><dd>${esc(w.size)}</dd></div>
+</dl>
 <div class="wk-acts">
 <button class="btn btn-primary" type="button" data-act="preview">加载实时场景</button>
 <button class="btn" type="button" data-act="copy">复制提示词</button>
-<a class="btn" href="${esc(w.preview)}" target="_blank" rel="noopener">新窗口打开</a>
 <a class="btn" href="${esc(w.source)}">下载 HTML 源码</a>
 </div>
 </article>
 
 <section class="card wk-viewer">
-<div class="wk-bar"><b>实时预览</b><span class="wk-state">未加载</span></div>
+<div class="wk-bar"><b>实时预览</b><span class="wk-bar-right"><a class="wk-open" href="${esc(w.preview)}" target="_blank" rel="noopener">新窗口打开</a><span class="wk-state">未加载</span></span></div>
 <div class="wk-stage">
 <div class="wk-poster">
 <h3>${esc(w.title)} · ${esc(w.en)}</h3>
-<p>浏览器需支持 WebGL 与硬件加速。点击加载后在本页运行实时场景，也可新窗口打开获取完整画面。</p>
-<button class="btn" type="button" data-act="load">加载实时场景</button>
+<p>浏览器需支持 WebGL 与硬件加速。场景载入后可拖拽旋转、滚轮缩放、右键平移，按空格开关电影运镜。</p>
+<button class="btn btn-primary" type="button" data-act="load">加载实时场景</button>
 </div>
 </div>
 </section>
@@ -56,7 +55,6 @@ function renderPanel(w, i) {
 ${esc(w.prompt)}
 </pre>
 </details>
-<div class="wk-prompt-acts"><button class="btn" type="button" data-act="copy">复制提示词全文</button></div>
 <div class="wk-foot">${esc(w.note)}</div>
 </article>`;
 }
@@ -75,7 +73,7 @@ const HTML = `<!DOCTYPE html>
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
 <link rel="stylesheet" href="/tst-ui.9845cd04.css">
 <link rel="stylesheet" href="/tst-ui-deai.css?v=20270101b">
-<link rel="stylesheet" href="/works-live.css?v=20270101g">
+<link rel="stylesheet" href="/works-live.css?v=20270101h">
 <script>(function(){try{var v=localStorage.getItem('tst-theme');var m=(v==='dark')?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
@@ -103,7 +101,7 @@ const HTML = `<!DOCTYPE html>
 <main class="section wk-sec">
 <div class="container">
 <div class="section-title">AI 作品</div>
-<div class="wk-lead">站内收录的 AI 生成交互作品。从目录选择作品，查看实时预览、复制提示词或下载单文件 HTML 源码。当前收录 ${WORKS.length} 件。</div>
+<div class="wk-lead">站内 AI 生成的可交互作品，共 ${WORKS.length} 件。</div>
 
 <div class="wk-layout">
 <aside class="wk-side card">
@@ -158,7 +156,7 @@ ${PANELS}
 </div>
 </footer>
 <div class="wk-toast" id="wkToast"></div>
-<script src="/works-live.js?v=20270101g"></script>
+<script src="/works-live.js?v=20270101h"></script>
 </body>
 </html>`;
 
