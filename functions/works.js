@@ -4,9 +4,21 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function renderWork(w) {
+function renderNav(w, i) {
+  return `<button class="wk-nav-item${i === 0 ? ' on' : ''}" type="button" role="tab" data-target="${esc(w.id)}" aria-selected="${i === 0 ? 'true' : 'false'}">
+<span class="wk-nav-idx">${esc(w.index)}</span>
+<span class="wk-nav-main">
+<b>${esc(w.title)}</b>
+<em>${esc(w.en)}</em>
+<small>${esc(w.model)} · ${esc(w.date)}</small>
+<small>${esc(w.tokens)} · ${esc(w.size)}</small>
+</span>
+</button>`;
+}
+
+function renderPanel(w, i) {
   const n = w.prompt.length.toLocaleString('en-US');
-  return `<article class="wk-work" data-work="${esc(w.id)}" data-preview="${esc(w.preview)}">
+  return `<article class="wk-panel" data-panel="${esc(w.id)}" data-preview="${esc(w.preview)}"${i === 0 ? '' : ' hidden'}>
 <article class="card wk-hero">
 <div class="wk-kicker">${esc(w.index)} · ${esc(w.kind)}</div>
 <h2 class="wk-title">${esc(w.title)}<span>${esc(w.en)}</span></h2>
@@ -49,7 +61,8 @@ ${esc(w.prompt)}
 </article>`;
 }
 
-const BODY = WORKS.map(renderWork).join('\n\n');
+const NAV = WORKS.map(renderNav).join('\n');
+const PANELS = WORKS.map(renderPanel).join('\n\n');
 
 const HTML = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -62,7 +75,7 @@ const HTML = `<!DOCTYPE html>
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
 <link rel="stylesheet" href="/tst-ui.9845cd04.css">
 <link rel="stylesheet" href="/tst-ui-deai.css?v=20270101b">
-<link rel="stylesheet" href="/works-live.css?v=20270101f">
+<link rel="stylesheet" href="/works-live.css?v=20270101g">
 <script>(function(){try{var v=localStorage.getItem('tst-theme');var m=(v==='dark')?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
@@ -90,9 +103,19 @@ const HTML = `<!DOCTYPE html>
 <main class="section wk-sec">
 <div class="container">
 <div class="section-title">AI 作品</div>
-<div class="wk-lead">站内收录的 AI 生成交互作品。每件作品提供实时预览、完整提示词，单文件 HTML 源码可直接下载并在本地运行。当前收录 ${WORKS.length} 件。</div>
+<div class="wk-lead">站内收录的 AI 生成交互作品。从目录选择作品，查看实时预览、复制提示词或下载单文件 HTML 源码。当前收录 ${WORKS.length} 件。</div>
 
-${BODY}
+<div class="wk-layout">
+<aside class="wk-side card">
+<div class="wk-side-head"><b>作品目录</b><span>${WORKS.length} 件</span></div>
+<div class="wk-list" role="tablist" aria-label="作品目录">
+${NAV}
+</div>
+</aside>
+<div class="wk-detail" id="wkDetail">
+${PANELS}
+</div>
+</div>
 </div>
 </main>
 
@@ -135,7 +158,7 @@ ${BODY}
 </div>
 </footer>
 <div class="wk-toast" id="wkToast"></div>
-<script src="/works-live.js?v=20270101f"></script>
+<script src="/works-live.js?v=20270101g"></script>
 </body>
 </html>`;
 
