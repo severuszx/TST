@@ -5,12 +5,12 @@ function fmtGB(n){ if(n==null||isNaN(n)) return null; return (Math.round(n*10)/1
 function bytes(n){ if(n==null||isNaN(n)) return null; var u=['B','KB','MB','GB','TB'],i=0; while(n>=1024&&i<u.length-1){n/=1024;i++;} return (i>=2?(Math.round(n*100)/100):Math.round(n))+' '+u[i]; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function $(id){ return document.getElementById(id); }
-function skeleton(n){ var h=''; for(var i=0;i<n;i++) h+='<div class="sk-row"><i class="sk-bar sk-k"></i><i class="sk-bar sk-v"></i></div>'; return '<div class="skel">'+h+'</div>'; }
+function skeleton(n){ var h=''; for(var i=0;i<n;i++) h+='<div class="dv-sk-row"><i class="dv-sk k"></i><i class="dv-sk v"></i></div>'; return '<div class="dv-skel">'+h+'</div>'; }
 function rows(cardId,title,list){
   var c = document.getElementById(cardId); if(!c) return;
-  var h = '<h2>'+esc(title)+'</h2>';
+  var h = '<h3>'+esc(title)+'</h3>';
   list.forEach(function(it){
-    h += '<div class="row"><span class="k">'+esc(it[0])+'</span><span class="v'+(it[2]?' '+it[2]:'')+'" data-k="'+esc(it[0])+'">'+esc(it[1])+'</span></div>';
+    h += '<div class="dv-row"><span class="dv-k">'+esc(it[0])+'</span><span class="dv-v'+(it[2]?' '+it[2]:'')+'" data-k="'+esc(it[0])+'">'+esc(it[1])+'</span></div>';
   });
   c.innerHTML = h;
   c.removeAttribute('data-pending');
@@ -139,7 +139,7 @@ function refreshRate(){
 }
 
 function toast(t){
-  var el = $('toast'); if(!el) return;
+  var el = $('dvToast'); if(!el) return;
   el.textContent = t; el.classList.add('on');
   clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove('on'); }, 1800);
 }
@@ -266,8 +266,8 @@ function collect(){
       has('蓝牙', !!(navigator.bluetooth));
       has('震动', !!(navigator.vibrate));
       has('设备方向', !!window.DeviceOrientationEvent);
-      var fh = '<h2>浏览器能力</h2><div class="tags">';
-      feats.forEach(function(f){ fh += '<span class="tag ' + (f[1] ? 'ok' : 'no') + '">' + esc(f[0]) + ' · ' + (f[1] ? '支持' : '不支持') + '</span>'; });
+      var fh = '<h3>浏览器能力</h3><div class="dv-tags">';
+      feats.forEach(function(f){ fh += '<span class="dv-tag ' + (f[1] ? 'ok' : 'no') + '">' + esc(f[0]) + ' · ' + (f[1] ? '支持' : '不支持') + '</span>'; });
       fh += '</div>';
       var fc = $('card-feat'); if(fc){ fc.innerHTML = fh; fc.removeAttribute('data-pending'); report = report.filter(function(r){ return r.card !== 'card-feat'; }); feats.forEach(function(f){ report.push({card:'card-feat',k:f[0],v:f[1]?'支持':'不支持'}); }); }
     });
@@ -305,14 +305,14 @@ function copyAll(){
 }
 
 function start(){
-  var msg = $('msg'); if(msg){ msg.textContent=''; msg.className='msg'; }
+  var msg = $('msg'); if(msg){ msg.textContent=''; msg.className='dv-msg'; }
   report = [];
-  var sk = document.querySelectorAll('.card .skel');
+  var sk = document.querySelectorAll('.dv-grid .dv-skel');
   Array.prototype.forEach.call(sk, function(s){
     var n = parseInt(s.getAttribute('data-skel') || '3', 10);
     s.outerHTML = skeleton(n);
   });
-  try { collect(); } catch(e){ if(msg){ msg.className='msg bad'; msg.textContent='设备检测失败：' + (e && e.message ? e.message : '脚本异常') + '。刷新页面后重试。'; } }
+  try { collect(); } catch(e){ if(msg){ msg.className='dv-msg bad'; msg.textContent='设备检测失败：' + (e && e.message ? e.message : '脚本异常') + '。刷新页面后重试。'; } }
 }
 
 $('copyAll').addEventListener('click', copyAll);
@@ -320,4 +320,19 @@ $('again').addEventListener('click', start);
 window.addEventListener('online', function(){ if($('card-net') && $('card-net').getAttribute('data-pending')) start(); });
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
+
+function initTheme(){
+  var root = document.documentElement;
+  function state(){ try { var v = localStorage.getItem('tst-theme'); return (v==='light'||v==='dark')?v:'light'; } catch(e){ return 'light'; } }
+  function apply(){ root.setAttribute('data-theme', state()); }
+  apply();
+  var b = document.getElementById('themeToggle');
+  if(b) b.addEventListener('click', function(){
+    var cur = state();
+    var next = cur === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('tst-theme', next); } catch(e){}
+    apply();
+  });
+}
+initTheme();
 })();
