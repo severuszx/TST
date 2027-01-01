@@ -37,3 +37,7 @@
   .wk-stage{aspect-ratio:4/3}
   .wk-acts .btn{flex:1 1 auto;justify-content:center}
 }
+.wk-work{margin:0 0 30px}
+.wk-work:last-child{margin-bottom:0}
+.wk-prompt-acts{margin:0 0 14px}
+.wk-prompt-acts .btn{text-decoration:none}
