@@ -1,4 +1,4 @@
-/* AI 作品页交互：每件作品独立加载预览、复制提示词 */
+/* AI 作品页交互：目录切换、按需加载预览、复制提示词 */
 (function () {
   'use strict';
   var toastEl = document.getElementById('wkToast');
@@ -30,7 +30,46 @@
     } else fallback();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.wk-work'), function (root) {
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.wk-nav-item'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.wk-panel'));
+
+  function selectWork(id, scrollToDetail) {
+    var found = false;
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-panel') === id;
+      p.hidden = !on;
+      if (on) found = true;
+    });
+    if (!found) return;
+    navItems.forEach(function (b) {
+      var on = b.getAttribute('data-target') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (history.replaceState) history.replaceState(null, '', '#w=' + encodeURIComponent(id));
+    if (scrollToDetail && window.innerWidth <= 860) {
+      var detail = document.getElementById('wkDetail');
+      if (detail && detail.scrollIntoView) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  navItems.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectWork(btn.getAttribute('data-target'), true);
+    });
+  });
+
+  if (panels.length) {
+    var m = /[#&]w=([^&]+)/.exec(location.hash || '');
+    var initial = m ? decodeURIComponent(m[1]) : panels[0].getAttribute('data-panel');
+    selectWork(initial, false);
+  }
+  window.addEventListener('hashchange', function () {
+    var m = /[#&]w=([^&]+)/.exec(location.hash || '');
+    if (m) selectWork(decodeURIComponent(m[1]), false);
+  });
+
+  panels.forEach(function (root) {
     var previewUrl = root.getAttribute('data-preview') || '';
     if (!previewUrl) return;
     var frame = null;
