@@ -2,8 +2,8 @@
  * 《汐岸站》单文件 HTML 的同源入口。
  * 源文件存放于 CDN，函数代理后以 theslowtide.pages.dev/works/haizhi 提供在线预览与下载。
  */
-const SRC = 'https://aka.doubaocdn.com/s/rZr4Gl3H8u';
-const CACHE_KEY = 'https://theslowtide.pages.dev/__cache/works-haizhi-v5';
+const SRC = 'https://aka.doubaocdn.com/s/dHbSyBeV1A';
+const CACHE_KEY = 'https://theslowtide.pages.dev/__cache/works-haizhi-v6';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
