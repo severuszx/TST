@@ -242,9 +242,9 @@ const DEBUG_REPLY = `调试码（发在输入框里就行，一个人或多个�
 #friend — 朋友模式，按熟人聊，可以互损带脏字
 #free — 全放开：除“不拆步骤细写”外都不拒，该黄就黄，口气不端
 #staff — 站务模式，能聊接口和页面怎么实现的
-#save — 把整段对话存成聊天记录页（仅管理员，分享页面不存记录）
+#save — 把整段对话存成聊天记录页（仅管理员）
 #reset — 收回这些，回到默认身份
-#clear — 清掉存下来的对话记录
+#clear — 清掉存下来的对话记录（分享页面清当前访客的记录）
 #debug — 就这张表`;
 
 function json(obj, status, extra) {
@@ -258,7 +258,7 @@ function cors(request) {
   const origin = request.headers.get('Origin') || '';
   return {
     'access-control-allow-origin': origin || '*',
-    'access-control-allow-headers': 'content-type, authorization, x-share-code',
+    'access-control-allow-headers': 'content-type, authorization, x-share-code, x-share-sid',
     'access-control-allow-methods': 'POST, GET, DELETE, OPTIONS',
   };
 }
@@ -445,6 +445,8 @@ export async function onRequestPost(context) {
   let account = await accountOf(request);
   let shared = false;
   let shareCap = 0;
+  const sidRaw = String(request.headers.get('x-share-sid') || '').trim();
+  const sid = /^[A-Za-z0-9_-]{1,32}$/.test(sidRaw) ? sidRaw : 'default';
   if (!account) {
     const sc = String(request.headers.get('x-share-code') || '').trim();
     if (!sc) return json({ ok: false, error: 'login_required', msg: '先登录官网账号，才能跟阿汐聊' }, 401, cors(request));
@@ -454,6 +456,7 @@ export async function onRequestPost(context) {
     shared = true;
     shareCap = si.limit;
   }
+  const saveAccount = shared ? (account + ':' + sid) : account;
 
   const admin = await isAdmin(request);
   const privileged = admin || shared;
@@ -495,11 +498,11 @@ export async function onRequestPost(context) {
     return json({ ok: true, reply: '#free 要带激活码进来才能用。你自己从后台开一个码，用那个码打开 /chat 再发一次。', mode: 'default', left: left, limit: cap }, 200, cors(request));
   }
   if (mode === 'clear') {
-    if (!shared) await clearHistory(db, account);
+    await clearHistory(db, saveAccount);
     return json({ ok: true, reply: '行，之前的记录清掉了。', mode: 'default', clear: true, left: admin ? null : left, limit: admin ? 0 : cap, unlimited: admin || undefined }, 200, cors(request));
   }
   if (mode === 'save') {
-    if (!admin) return json({ ok: true, reply: '#save 只有管理员能用，分享页面本来就不存记录。', mode: 'default', left: left, limit: cap }, 200, cors(request));
+    if (!admin) return json({ ok: true, reply: '#save 只有管理员能用。', mode: 'default', left: left, limit: cap }, 200, cors(request));
     return json({ ok: true, reply: '整段对话已经存好了，打开 theslowtide.pages.dev/chatlog 就能看——按微信那样一条条排好，右上角能一键存成图片。', mode: 'default', log: true, left: null, limit: 0, unlimited: true }, 200, cors(request));
   }
   if (mode === 'debug') {
@@ -579,7 +582,7 @@ export async function onRequestPost(context) {
     }
 
     const userText = clean[clean.length - 1] ? clean[clean.length - 1].content : '';
-    if (!shared) await saveTurn(db, account, userText, out.reply);
+    await saveTurn(db, saveAccount, userText, out.reply);
 
     const payloadOut = { ok: true, reply: out.reply, mode: mode || 'default' };
     if (admin) return json(Object.assign(payloadOut, { left: null, limit: 0, unlimited: true }), 200, cors(request));
@@ -598,6 +601,8 @@ export async function onRequestGet(context) {
   let account = await accountOf(request);
   let shared = false;
   let shareCap = 0;
+  const sidRaw = String(request.headers.get('x-share-sid') || '').trim();
+  const sid = /^[A-Za-z0-9_-]{1,32}$/.test(sidRaw) ? sidRaw : 'default';
   if (!account) {
     const sc = String(request.headers.get('x-share-code') || '').trim();
     if (sc) {
@@ -609,17 +614,19 @@ export async function onRequestGet(context) {
       }
     }
   }
+  const saveAccount = shared ? (account + ':' + sid) : account;
   if (!shared && account && await isAdmin(request)) {
     const history = await loadHistory(db, account, 24);
     return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: true, left: null, limit: 0, unlimited: true, admin: true, history: history }, 200, cors(request));
   }
   if (shared) {
+    const hist = await loadHistory(db, saveAccount, 24);
     if (shareCap === 0) {
-      return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: false, shared: true, left: null, limit: 0, history: [] }, 200, cors(request));
+      return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: false, shared: true, left: null, limit: 0, history: hist }, 200, cors(request));
     }
     let l = shareCap;
     try { const q = await quotaLeft(db, account, shareCap); l = q.left; } catch (e) { }
-    return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: false, shared: true, left: l, limit: shareCap, history: [] }, 200, cors(request));
+    return json({ ok: true, mascot: '阿汐', ready: true, model: 'deepseek-chat', login: false, shared: true, left: l, limit: shareCap, history: hist }, 200, cors(request));
   }
   let left = limit;
   let history = [];
