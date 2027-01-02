@@ -7,6 +7,11 @@ const HTML_PATHS = new Set(['/', '/index.html']);
 const LOGIN_PATHS = new Set(['/login', '/login.html']);
 const DEADLINE_TAG = '/vote-deadline.js?v=3';
 
+function fixAvatar(html) {
+  if (html.indexOf('DvzS7BLilW') < 0 && html.indexOf('ZGySxop070') < 0) return html;
+  return html.split('https://aka.doubaocdn.com/s/DvzS7BLilW').join('/axi-avatar').split('https://aka.doubaocdn.com/s/ZGySxop070').join('/axi-avatar');
+}
+
 function patchLogin(html) {
   const oldBlock = "if(!tsToken){ $('loginHint').textContent='请先完成上方人机验证'; renderTs(); return; }";
   const newBlock = "if(!tsToken && !window.__tsDown){ $('loginHint').textContent='人机验证还没出来，稍后重试；持续不出则直接输入密码登录'; renderTs(); return; }";
@@ -49,7 +54,7 @@ const BUSY_HTML = `<style>
 @keyframes tstSpin{to{transform:rotate(360deg);}}
 @media (prefers-reduced-motion: reduce){#tstBusy .ring{animation:none;}}
 </style>
-<div id="tstBusy" role="status" aria-live="polite"><div class="bx"><img src="https://aka.doubaocdn.com/s/ZGySxop070" alt=""><div class="ring"></div><div><b id="tstBusyT">处理中…</b><em>别关页面，马上好</em></div></div></div>
+<div id="tstBusy" role="status" aria-live="polite"><div class="bx"><img src="/axi-avatar" alt=""><div class="ring"></div><div><b id="tstBusyT">处理中…</b><em>别关页面，马上好</em></div></div></div>
 <script>window.tstBusy=function(on,t){var e=document.getElementById('tstBusy');if(!e)return;if(on){var b=document.getElementById('tstBusyT');if(t&&b)b.textContent=t;e.classList.add('on');}else{e.classList.remove('on');}};window.tstBusy(0);</script>`;
 
 function injectBusy(html) {
@@ -185,7 +190,22 @@ export async function onRequest(context) {
     }
   }
 
-  if (!HTML_PATHS.has(pathname)) return next();
+  if (!HTML_PATHS.has(pathname)) {
+    const r0 = await next();
+    const c0 = r0.headers.get('content-type') || '';
+    if (!c0.includes('text/html')) return r0;
+    try {
+      const raw = await r0.text();
+      const fixed = fixAvatar(raw);
+      if (fixed === raw) return new Response(raw, { status: r0.status, statusText: r0.statusText, headers: r0.headers });
+      const h0 = new Headers(r0.headers);
+      h0.delete('content-length');
+      h0.set('content-type', 'text/html; charset=utf-8');
+      return new Response(fixed, { status: r0.status, statusText: r0.statusText, headers: h0 });
+    } catch (e) {
+      return r0;
+    }
+  }
 
   const res = await next();
   const ct = res.headers.get('content-type') || '';
@@ -193,7 +213,7 @@ export async function onRequest(context) {
 
   try {
     let html = await res.text();
-    html = patchPost(injectBusy(injectEvent(injectHero(stripVote(html)))));
+    html = fixAvatar(patchPost(injectBusy(injectEvent(injectHero(stripVote(html))))));
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.set('content-type', 'text/html; charset=utf-8');
