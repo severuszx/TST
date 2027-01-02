@@ -281,14 +281,37 @@ textarea#msg::placeholder{color:var(--text-secondary)}
       .catch(function(){ return null; });
   }
 
+  function sid(){
+    var v = '';
+    try { v = localStorage.getItem('tst_share_sid') || ''; } catch(e) { v = ''; }
+    if (!v) {
+      v = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem('tst_share_sid', v); } catch(e) {}
+    }
+    return v;
+  }
+
+  function paintHistory(list){
+    log.innerHTML = '';
+    history = [];
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string') continue;
+      history.push({ role: m.role, content: m.content });
+      row(m.role === 'user' ? 'me' : 'ai', m.content);
+    }
+    if (history.length) start.classList.add('hide');
+  }
+
   function boot(c){
     code = c;
-    return fetch(AXI, { cache: 'no-store', headers: { 'x-share-code': c } })
+    return fetch(AXI, { cache: 'no-store', headers: { 'x-share-code': c, 'x-share-sid': sid() } })
       .then(function(r){ return r.json().then(function(d){ return { s: r.status, d: d }; }); })
       .then(function(o){
         if (o.s === 200 && o.d && o.d.ok) {
           left = (typeof o.d.left === 'number') ? o.d.left : null;
           renderLeft();
+          if (Array.isArray(o.d.history) && o.d.history.length) paintHistory(o.d.history);
           showChat();
           return true;
         }
@@ -318,7 +341,7 @@ textarea#msg::placeholder{color:var(--text-secondary)}
     fetch(AXI, {
       method: 'POST',
       cache: 'no-store',
-      headers: { 'content-type': 'application/json', 'x-share-code': code },
+      headers: { 'content-type': 'application/json', 'x-share-code': code, 'x-share-sid': sid() },
       body: JSON.stringify({ messages: history.slice(-10) })
     })
     .then(function(r){ return r.json().then(function(d){ return { s: r.status, d: d }; }); })
